@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { brandLogos, navigation, site } from '@/lib/site';
+import { brandLogos, navigation, resolveNavigationHref, site } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/button-link';
 import { useHomeSurface } from '@/components/theme/home-theme';
 import { useInternalTheme } from '@/components/theme/internal-theme';
@@ -53,13 +53,13 @@ export function Header({ solid = false }: { solid?: boolean }) {
         </span>
       </a>
       <nav className="desktop-nav" aria-label="Navegação principal">
-        {navigation.map(item => <Link key={item.label} href={item.href === site.catalog || item.href === '/contato' ? `${item.href}#conteudo` : item.href} scroll aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>)}
+        {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>)}
       </nav>
       <ButtonLink href={site.contact} className="header__contact" arrow={false}>Fale com a gente</ButtonLink>
       <details ref={menu} className="mobile-menu" onToggle={event => setOpen(event.currentTarget.open)}>
         <summary aria-label={open ? 'Fechar menu' : 'Abrir menu'}><span /><span /><span /></summary>
         <nav aria-label="Navegação mobile">
-          {navigation.map(item => <Link key={item.label} href={item.href === site.catalog || item.href === '/contato' ? `${item.href}#conteudo` : item.href} scroll aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{item.label}</Link>)}
+          {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{item.label}</Link>)}
           <a href={site.contact}>Fale com a gente <span aria-hidden="true">↗</span></a>
         </nav>
       </details>

@@ -19,3 +19,7 @@ export const navigation = [
   { label: 'Anunciar imóvel', href: '/anuncie' },
   { label: 'Contato', href: '/contato' },
 ] as const;
+
+export function resolveNavigationHref(href: string) {
+  return href === site.catalog || href === '/contato' ? `${href}#conteudo` : href;
+}
