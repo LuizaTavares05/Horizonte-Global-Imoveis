@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.qa/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+playwright-report/
+test-results/

@@ -1,0 +1,70 @@
+.sales-highlights { background: transparent; color: inherit; }
+.header[data-surface] { transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out), border-color 560ms var(--ease-out); }
+.brand__artwork { position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%); display: block; width: 100%; aspect-ratio: 2720 / 1814; }
+.brand .brand__logo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity 560ms var(--ease-out); }
+.brand__logo--dark { opacity: 1; }
+.brand__logo--light { opacity: 0; }
+.header[data-surface='light'] .brand__logo--dark { opacity: 0; }
+.header[data-surface='light'] .brand__logo--light { opacity: 1; }
+.header[data-surface] .header__contact { transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out), border-color 560ms var(--ease-out), transform var(--duration-fast); }
+.header[data-surface='light'] { --color-navigation-active-background: var(--color-navigation-active-background-on-light); --color-navigation-active-text: var(--color-text-on-featured); background: var(--color-background-featured); color: var(--color-text-on-featured); border-color: var(--color-border-on-featured); }
+.header[data-surface='light'] .desktop-nav a:is(:hover, :focus-visible) { color: var(--color-text-on-featured); }
+.header[data-surface='light'] .desktop-nav a:is(:hover, :focus-visible),
+.header[data-surface='light'] .mobile-menu nav a:is(:hover, :focus-visible) { background: var(--color-border-on-featured); }
+.header[data-surface='light'] :focus-visible { outline-color: var(--color-text-on-featured); }
+.header[data-surface='light'] .mobile-menu summary { border-color: var(--color-border-on-featured); }
+.header[data-surface='light'] .mobile-menu nav { background: var(--color-background-featured); color: var(--color-text-on-featured); border-color: var(--color-border-on-featured); }
+.sales-highlights__heading { text-align: center; max-width: 56rem; margin: 0 auto var(--space-14); }
+.sales-highlights__heading h2 { font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 5.5rem); font-weight: 500; line-height: 1.02; letter-spacing: -.025em; margin: 0 0 var(--space-6); }
+.sales-highlights__heading > p:not(.eyebrow) { color: var(--color-text-secondary); line-height: 1.8; font-size: .9375rem; margin: 0; }
+.sales-highlights .eyebrow, .sales-highlights .text-link { color: var(--color-text-primary); }
+.sales-highlights .demo-notice { color: var(--color-text-secondary); margin-block: var(--space-6) var(--space-14); }
+.sales-highlights .demo-notice__label { color: var(--color-text-primary); border-color: var(--color-border-subtle); }
+.highlight-group + .highlight-group { margin-top: var(--section-spacing); }
+.highlight-group__heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-8); }
+.highlight-group__heading h3 { margin: 0 0 var(--space-2); font-size: 1.25rem; font-weight: 600; }
+.highlight-group__heading p { margin: 0; color: var(--color-text-secondary); font-size: .875rem; }
+.highlight-group__heading .text-link { font-size: .8125rem; white-space: nowrap; }
+.highlight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); }
+.sales-highlights .property-card { border: 0; border-radius: 0; background: transparent; color: inherit; }
+.sales-highlights .property-card__media { aspect-ratio: 1.45; border-radius: var(--radius-card); }
+.sales-highlights .property-card__body { padding: var(--space-6) 0 0; }
+.sales-highlights .property-card__location, .sales-highlights .property-card__specs, .sales-highlights .property-card__price small { color: var(--color-text-secondary); }
+.sales-highlights .property-card__title { font-size: 2.375rem; }
+.sales-highlights .property-card__price { border-color: var(--color-border-subtle); }
+.sales-highlights :focus-visible { outline-color: var(--color-text-primary); }
+.site-footer__columns { display: grid; grid-template-columns: 1.6fr .75fr .85fr 1.2fr; gap: clamp(1.5rem, 3vw, 3rem); padding-bottom: var(--space-10); }
+.site-footer__columns > * { min-width: 0; }
+.site-footer__columns h2 { margin: 0 0 var(--space-5); font-size: .8125rem; font-weight: 600; color: var(--color-text-primary); }
+.site-footer__institution p { font-size: .75rem; line-height: 1.85; color: var(--color-text-secondary); margin: 0 0 var(--space-4); }
+.site-footer__columns nav { display: flex; flex-direction: column; align-items: start; font-size: .75rem; }
+.site-footer__contact { font-size: .75rem; color: var(--color-text-secondary); }
+.site-footer__contact p { margin: 0 0 var(--space-2); }
+.site-footer__contact a { display: block; padding-block: var(--space-3); overflow-wrap: anywhere; }
+.site-footer__contact address { font-style: normal; line-height: 1.8; margin-top: var(--space-4); }
+.about-company { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; padding-bottom: var(--section-spacing); }
+.about-company .eyebrow { color: var(--color-accent-primary); }
+.about-company h1 { margin-bottom: var(--space-8); font-size: clamp(3.5rem, 6vw, 6rem); }
+.about-company__lead { color: var(--color-text-primary); font-size: 1.0625rem; line-height: 1.8; margin: 0 0 var(--space-8); }
+.about-company__motto { font-family: var(--font-display); font-size: 2.25rem; font-weight: 500; line-height: 1.1; color: var(--color-accent-light); margin: var(--space-10) 0 0; }
+.about-team { position: sticky; top: calc(var(--header-height) + 9px); margin: 0; }
+.about-team img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 70%; border-radius: var(--radius-card); }
+.about-team figcaption { font-size: .75rem; color: var(--color-text-secondary); margin-top: var(--space-4); }
+.about-page .contact-cta .button { margin-top: var(--space-8); }
+@media (max-width: 1000px) {
+  .site-footer__columns { grid-template-columns: 1.3fr 1fr; gap: var(--space-10); }
+  .about-company { gap: var(--space-8); }
+  .highlight-grid { gap: var(--space-6); }
+}
+@media (max-width: 700px) {
+  .sales-highlights__heading { text-align: left; margin-bottom: var(--space-8); }
+  .sales-highlights__heading h2 { font-size: 3rem; }
+  .highlight-group__heading { flex-direction: column; align-items: start; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .highlight-grid { grid-template-columns: 1fr; gap: var(--space-10); }
+  .sales-highlights .property-card__title { font-size: 2rem; }
+  .site-footer__columns { grid-template-columns: 1fr; gap: var(--space-8); }
+  .about-company { grid-template-columns: 1fr; }
+  .about-company h1 { font-size: 3.5rem; }
+  .about-company__lead { font-size: 1rem; }
+  .about-team { position: static; }
+}

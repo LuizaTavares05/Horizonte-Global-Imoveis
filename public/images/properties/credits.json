@@ -1,0 +1,26 @@
+[
+  {
+    "file": "casa-jardim",
+    "provider": "Unsplash",
+    "imageSource": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9",
+    "usage": "Imagem ilustrativa de imóvel fictício, sem associação a uma oferta real."
+  },
+  {
+    "file": "casa-contemporanea",
+    "provider": "Unsplash",
+    "imageSource": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+    "usage": "Imagem ilustrativa de imóvel fictício, sem associação a uma oferta real."
+  },
+  {
+    "file": "casa-refugio",
+    "provider": "Unsplash",
+    "imageSource": "https://images.unsplash.com/photo-1613977257363-707ba9348227",
+    "usage": "Imagem ilustrativa de imóvel fictício, sem associação a uma oferta real."
+  },
+  {
+    "file": "interior",
+    "provider": "Unsplash",
+    "imageSource": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+    "usage": "Imagem ilustrativa de imóvel fictício, sem associação a uma oferta real."
+  }
+]
