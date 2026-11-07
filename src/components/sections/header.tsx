@@ -6,12 +6,15 @@ import { usePathname } from 'next/navigation';
 import { brandLogos, navigation, site } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/button-link';
 import { useHomeSurface } from '@/components/theme/home-theme';
+import { useInternalTheme } from '@/components/theme/internal-theme';
 
 export function Header({ solid = false }: { solid?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const surface = useHomeSurface();
+  const homeSurface = useHomeSurface();
+  const internalSurface = useInternalTheme();
+  const surface = internalSurface ? 'light' : homeSurface;
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {

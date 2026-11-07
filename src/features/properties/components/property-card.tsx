@@ -3,7 +3,7 @@ import { Arrow } from '@/components/ui/arrow';
 import { formatPrice, propertyImage } from '../format';
 import type { Property } from '../types';
 
-export function PropertyCard({ property, headingLevel = 'h3' }: { property: Property; headingLevel?: 'h3' | 'h4' }) {
+export function PropertyCard({ property, headingLevel = 'h3' }: { property: Property; headingLevel?: 'h2' | 'h3' | 'h4' }) {
   const Heading = headingLevel;
   return <article className="property-card">
     <Link href={`/imoveis/${property.slug}`} className="property-card__link" aria-label={`${property.title} — imóvel demonstrativo`}>

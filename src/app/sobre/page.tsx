@@ -5,7 +5,8 @@ import { Reveal } from '@/components/ui/reveal';
 import { ButtonLink } from '@/components/ui/button-link';
 import { aboutContent } from '@/lib/content';
 import { site } from '@/lib/site';
-import { PageTheme } from '@/components/theme/home-theme';
+import { InternalTheme } from '@/components/theme/internal-theme';
+import { MountainLandscape } from '@/components/decorative/mountain-landscape';
 
 export const metadata: Metadata = { title: 'Sobre nós | Horizonte Global Imóveis', description: aboutContent.intro, alternates: { canonical: '/sobre' }, openGraph: { title: 'Sobre nós | Horizonte Global Imóveis', url: '/sobre', images: [{ url: aboutContent.team.src, width: 720, height: 1280, alt: aboutContent.team.alt }] } };
 
@@ -18,8 +19,9 @@ function AboutValueIcon({ name }: { name: 'care' | 'region' | 'security' }) {
 }
 
 export default function AboutPage() {
-  return <PageTheme surface="light"><Header solid /><main id="conteudo" className="inner-page about-page">
-    <section className="about-company container" aria-labelledby="about-heading">
+  return <InternalTheme variant="light"><Header solid /><main id="conteudo" className="inner-page about-page">
+    <section className="internal-about-section internal-landscape-section" aria-labelledby="about-heading">
+      <div className="about-company container internal-landscape-content">
       <div className="about-company__copy">
         <h1 id="about-heading">{aboutContent.title}</h1>
         <p className="about-company__lead">{aboutContent.lead}</p>
@@ -28,7 +30,9 @@ export default function AboutPage() {
         <details className="about-history"><summary className="button button--primary">{aboutContent.historyLabel}<span className="about-history__toggle" aria-hidden="true">+</span></summary><div className="about-history__body editorial-copy">{aboutContent.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<p>{aboutContent.motto}</p></div></details>
       </div>
       <figure className="about-team">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={aboutContent.team.src} width={aboutContent.team.width} height={aboutContent.team.height} alt={aboutContent.team.alt} fetchPriority="high" /></figure>
+      </div>
+      <MountainLandscape />
     </section>
     <section className="contact-cta section-space" aria-labelledby="about-contact-heading"><Reveal className="container"><p className="eyebrow">Contate-nos</p><h2 id="about-contact-heading">Planeje sua próxima<br />transação.</h2><ButtonLink href={site.contact}>Converse com a equipe</ButtonLink></Reveal></section>
-  </main><SiteFooter /></PageTheme>;
+  </main><SiteFooter /></InternalTheme>;
 }
