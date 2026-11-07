@@ -43,6 +43,11 @@ A combinação tipográfica em teste é Cormorant Garamond (títulos, pesos 400/
 - `/sobre`: apresentação editorial, valores e regiões, no sistema visual do novo site.
 - `/imoveis`: catálogo mock com filtros e estado sem resultados.
 - `/imoveis/[slug]`: detalhes dos cinco imóveis fictícios. Slugs desconhecidos retornam 404.
+- `/busca`: acesso pelo caminho original; reutiliza o catálogo de `/imoveis`.
+- `/anuncie`: primeira versão da apresentação e formulário para proprietários.
+- `/contato`: canais da empresa e formulário de contato.
+
+Busca, anúncio e contato foram adaptados na primeira versão descrita em `docs/page-migration.md`. O cadastro de `/anuncie` foi ligado ao Apps Script fornecido pelo usuário; contrato e limites em `docs/cadastro-planilha.md`. Fotos e anexos precisam ser enviados diretamente pelo WhatsApp. O formulário de Contato continua preparando mensagem para WhatsApp. Nenhum build, teste ou envio à planilha foi executado nessa etapa.
 
 O carrossel usa scroll-snap nativo (toque/trackpad), setas e teclas direcionais quando a faixa está em foco. Não tem autoplay. Seções usam CSS e Intersection Observer; a intro usa GSAP. O conteúdo renderizado no servidor continua disponível sem JavaScript, e movimento reduzido desliga reveals e o zoom animado.
 

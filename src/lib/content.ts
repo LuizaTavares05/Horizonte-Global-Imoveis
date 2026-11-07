@@ -1,8 +1,15 @@
-// Original institutional wording, migrated from the company's /sobre page.
+// Concise presentation based on the original institutional wording.
+// The full story is preserved in the expandable history section.
 export const aboutContent = {
-  eyebrow: 'Sobre a nossa empresa',
   title: 'Quem nós somos',
-  intro: 'A Horizonte Global Imóveis é uma empresa especializada em vendas, locações e consultoria imobiliária, com atuação em Petrópolis, Itaipava e toda a Região Serrana do Rio de Janeiro.',
+  lead: 'Mais do que imóveis, conectamos pessoas a novos horizontes.',
+  intro: 'Vendas, locações e consultoria imobiliária em Petrópolis, Itaipava e na Região Serrana do Rio de Janeiro.',
+  values: [
+    { icon: 'care', title: 'Atendimento próximo' },
+    { icon: 'region', title: 'Conhecimento regional' },
+    { icon: 'security', title: 'Estratégia e segurança' },
+  ],
+  historyLabel: 'Conheça nossa história',
   story: [
     'Nascemos com a missão de oferecer um atendimento humano, transparente e eficiente, unindo tecnologia, estratégias modernas de mercado e profundo conhecimento da região.',
     'Valorizamos cada cliente como único. Por isso, trabalhamos com foco em entender necessidades, perfis e objetivos, seja para comprar, vender, investir ou alugar.',

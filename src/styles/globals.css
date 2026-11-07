@@ -4,6 +4,7 @@
 @import './intro.css';
 @import './institutional.css';
 @import './home-theme.css';
+@import './services.css';
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 24px); overflow-x: clip; }

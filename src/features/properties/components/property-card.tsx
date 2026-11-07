@@ -15,6 +15,7 @@ export function PropertyCard({ property, headingLevel = 'h3' }: { property: Prop
       </div>
       <div className="property-card__body">
         <p className="property-card__location">{property.location}</p>
+        <p className="property-card__reference">Ref.: {property.id}</p>
         <Heading className="property-card__title">{property.title}</Heading>
         <ul className="property-card__specs" aria-label="Características ilustrativas">
           <li>{property.area} m²</li><li>{property.bedrooms} quartos</li><li>{property.parking} vagas</li>

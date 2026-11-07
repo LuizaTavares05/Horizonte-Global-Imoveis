@@ -11,5 +11,5 @@ export default async function PropertiesPage({ searchParams }: { searchParams: P
   const properties = await getProperties();
   const { finalidade } = await searchParams;
   const initialPurpose = finalidade === 'venda' || finalidade === 'aluguel' ? finalidade : 'todos';
-  return <><Header solid /><main id="conteudo" className="inner-page catalog-page container"><p className="eyebrow">Seu próximo horizonte</p><h1>Um lugar para<br />cada possibilidade.</h1><DemoNotice /><PropertyCatalog key={initialPurpose} properties={properties} initialPurpose={initialPurpose} /></main><SiteFooter /></>;
+  return <><Header solid /><main id="conteudo" className="inner-page catalog-page container"><header className="service-page__heading"><h1>Encontre seu próximo horizonte.</h1><p>Explore a seleção por finalidade, região e características. Um primeiro olhar para o lugar que você procura.</p></header><DemoNotice /><PropertyCatalog key={initialPurpose} properties={properties} initialPurpose={initialPurpose} /></main><SiteFooter /></>;
 }

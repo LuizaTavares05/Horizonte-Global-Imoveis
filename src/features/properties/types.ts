@@ -6,6 +6,12 @@ export interface Property {
   title: string;
   region: string;
   location: string;
+  category?: string;
+  city?: string;
+  neighborhood?: string;
+  suites?: number;
+  totalArea?: number;
+  privateArea?: number;
   purpose: PropertyPurpose;
   price: number;
   currency: 'BRL' | 'EUR';

@@ -11,11 +11,11 @@ export const brandLogos = {
   light: '/brand/logo-horizonte-global-fundo-claro.svg',
 } as const;
 
-// About and catalog are local mock experiences; other destinations remain existing.
+// Main navigation uses local routes; the property catalog remains demonstrative.
 export const navigation = [
   { label: 'Home', href: '/' },
   { label: 'Sobre nós', href: '/sobre' },
   { label: 'Buscar imóvel', href: site.catalog },
-  { label: 'Anunciar imóvel', href: `${site.url}/anuncie` },
-  { label: 'Contato', href: `${site.url}/contato` },
+  { label: 'Anunciar imóvel', href: '/anuncie' },
+  { label: 'Contato', href: '/contato' },
 ] as const;
