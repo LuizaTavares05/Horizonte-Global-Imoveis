@@ -13,6 +13,10 @@ const bodyFont = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  icons: {
+    icon: { url: '/brand/favicon-logo-circulo-vinho.svg?v=2', type: 'image/svg+xml', sizes: 'any' },
+    shortcut: '/brand/favicon-logo-circulo-vinho.svg?v=2',
+  },
   title: 'Horizonte Global Imóveis | Seu novo horizonte começa aqui',
   description: site.description,
   alternates: { canonical: '/' },

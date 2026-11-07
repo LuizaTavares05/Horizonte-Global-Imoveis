@@ -20,7 +20,7 @@ npm run build
 npm start
 ```
 
-Para repetir a verificação visual no Windows com Chrome instalado, execute `node scripts/check-browser.mjs` com o servidor na porta 3000. As capturas e os resultados ficam em `.qa/` (ignorado pelo Git).
+As verificações visuais atuais estão em `scripts/check-intro.mjs` e `scripts/check-home-refresh.mjs`, com Chrome instalado no Windows. As capturas e os resultados ficam em `.qa/` (ignorado pelo Git). Só executar com autorização.
 
 - `src/app`: rotas e metadata.
 - `src/components`: navegação, seções e elementos reutilizáveis.
@@ -46,7 +46,7 @@ A combinação tipográfica em teste é Cormorant Garamond (títulos, pesos 400/
 
 O carrossel usa scroll-snap nativo (toque/trackpad), setas e teclas direcionais quando a faixa está em foco. Não tem autoplay. Seções usam CSS e Intersection Observer; a intro usa GSAP. O conteúdo renderizado no servidor continua disponível sem JavaScript, e movimento reduzido desliga reveals e o zoom animado.
 
-O teste `scripts/check-browser.mjs` foi usado para a home anterior à intro. Para o novo fluxo, use `scripts/check-intro.mjs`, que testa a entrada, mesma imagem, enquadramento, áudio, sessão, pular e movimento reduzido. Usa Chrome instalado no Windows, sem dependência adicional. `QA_BASE_URL` seleciona o servidor (padrão da intro: `http://localhost:3001`). Evidências ficam em `.qa/intro/`. Executar npm e navegador depende da autorização do usuário.
+O teste da home anterior à intro foi removido por depender de seções descontinuadas. Para o fluxo atual, use `scripts/check-intro.mjs`, que testa a entrada, mesma imagem, enquadramento, áudio, sessão, pular e movimento reduzido. Usa Chrome instalado no Windows, sem dependência adicional. `QA_BASE_URL` seleciona o servidor (padrão da intro: `http://localhost:3001`). Evidências ficam em `.qa/intro/`. Executar npm e navegador depende da autorização do usuário.
 
 ## Próxima integração: Strapi
 
@@ -58,7 +58,7 @@ O arquivo fornecido `dany_photo-forestbirds-319791.mp3` está em `public/audio/f
 
 Só toca no topo da home (`scrollY <= 0`), com fotografia carregada, hero cobrindo a altura visível e aba ativa. A largura total é garantida pelo CSS; a altura aceita tolerância de 1 px para arredondamentos do navegador. Ativar o som leva a página ao topo sem animação para evitar que um pequeno scroll impeça o início. Qualquer scroll para baixo pausa, mesmo que o hero seja maior que a tela. Voltar ao topo retoma se o visitante manteve o som ativado. Sair da aba, sair da página ou desativar o som também pausa. Recarregar começa silencioso. Não usa a porcentagem de interseção do hero, pois em celulares ele pode ser maior que a viewport.
 
-`scripts/check-hero-audio.mjs` documenta a validação anterior ao fluxo de intro. O modo `--analyze` mede o sinal da gravação sem alterar o arquivo; ele tem aproximadamente 61,66 segundos e uma abertura de baixo volume. Para o fluxo atual, a verificação é `scripts/check-intro.mjs`. A audição no dispositivo do visitante ainda precisa ser confirmada.
+O teste de áudio do hero anterior foi removido por depender da interface antiga. A análise histórica da gravação indicou aproximadamente 61,66 segundos e uma abertura de baixo volume. Para o fluxo atual, a verificação é `scripts/check-intro.mjs`. A audição no dispositivo do visitante ainda precisa ser confirmada.
 
 ## Intro cinematográfica — fluxo completo
 

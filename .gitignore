@@ -1,10 +1,48 @@
+# Dependências e caches
 node_modules/
 .npm-cache/
-.qa/
+.cache/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+
+# Build e hospedagem local
 .next/
 out/
-*.tsbuildinfo
-.env*
-!.env.example
+dist/
+build/
+.vercel/
+.netlify/
+
+# Evidências, relatórios e perfis de navegador gerados
+.qa/
+coverage/
+.nyc_output/
 playwright-report/
 test-results/
+blob-report/
+
+# Segredos locais (manter exemplos sem credenciais versionados)
+.env*
+!.env.example
+!.env.*.example
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Configurações pessoais e arquivos do sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
