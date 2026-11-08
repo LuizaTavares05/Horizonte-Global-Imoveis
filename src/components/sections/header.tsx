@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { brandLogos, navigation, resolveNavigationHref, site } from '@/lib/site';
-import { ButtonLink } from '@/components/ui/button-link';
+import { brandLogos, navigation, resolveNavigationHref } from '@/lib/site';
 import { useCopy, useLocaleHref } from '@/i18n/copy';
 import { internalPathname } from '@/i18n/routing';
 import { LanguageSwitcher } from './language-switcher';
+import { PropertiesMenu } from './properties-menu';
 
 export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; surface?: 'light' | 'dark' }) {
   const pathname = internalPathname(usePathname());
@@ -42,7 +42,7 @@ export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; s
     return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', outside); };
   }, [open]);
 
-  return <header data-surface={surface} className={`header ${solid || scrolled || open ? 'header--solid' : ''}`}>
+  return <header data-surface={surface} className={`header ${solid || scrolled ? 'header--solid' : ''}`}>
     <div className="header__inner container">
       <a href={href('/#home-hero')} className="brand" aria-label={copy.common.homeLabel}>
         <span className="brand__artwork" aria-hidden="true">
@@ -56,12 +56,11 @@ export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; s
       <nav className="desktop-nav" aria-label={copy.header.mainNav}>
         {navigation.map((item, index) => <Link key={item.href} href={href(resolveNavigationHref(item.href))} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined}>{labels[index]}</Link>)}
       </nav>
-      <div className="header__actions"><ButtonLink href={site.originalUrl} target="_blank" rel="noopener noreferrer" className="header__contact" arrow={false}>{copy.header.properties} ↗</ButtonLink><LanguageSwitcher /></div>
+      <div className="header__actions"><PropertiesMenu /><LanguageSwitcher /></div>
       <details ref={menu} className="mobile-menu" onToggle={event => setOpen(event.currentTarget.open)}>
         <summary aria-label={open ? copy.header.close : copy.header.open}><span /><span /><span /></summary>
         <nav aria-label={copy.header.mobileNav}>
           {navigation.map((item, index) => <Link key={item.href} href={href(resolveNavigationHref(item.href))} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{labels[index]}</Link>)}
-          <a href={site.originalUrl} target="_blank" rel="noopener noreferrer">{copy.common.portal} <span aria-hidden="true">↗</span></a>
         </nav>
       </details>
     </div>

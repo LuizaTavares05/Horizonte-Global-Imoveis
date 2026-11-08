@@ -1,5 +1,8 @@
 const originalUrl = 'https://horizonteglobalnegocios.com.br';
 
+// Keep both on the current portal until the Portugal destination is defined.
+export const propertyDestinations = { brazil: originalUrl, portugal: originalUrl } as const;
+
 export const site = {
   name: 'Horizonte Global',
   url: 'https://horizolteglobalimoveislp.com',

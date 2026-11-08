@@ -47,7 +47,8 @@ a:hover > .arrow { transform: translateX(3px); }
 .hero__content { text-align: center; padding-top: clamp(200px, 25vh, 290px); padding-bottom: 170px; }
 .eyebrow { margin: 0 0 var(--space-6); text-transform: uppercase; font-size: .6875rem; font-weight: 500; letter-spacing: .19em; }
 .hero h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 500; letter-spacing: -.025em; line-height: .98; text-wrap: balance; }
-.hero__description { margin: var(--space-8) auto 0; font-size: clamp(1rem, 1.35vw, 1.1875rem); line-height: 1.6; max-width: 35rem; color: var(--color-text-primary); }
+.hero .eyebrow { font-weight: 600; }
+.hero__description { margin: var(--space-8) auto 0; font-size: clamp(1rem, 1.35vw, 1.1875rem); font-weight: 500; line-height: 1.6; max-width: 35rem; color: var(--color-text-primary); }
 .hero__actions { display: flex; justify-content: center; gap: var(--space-3); margin-top: var(--space-8); animation: reveal var(--duration-reveal) var(--ease-out) both; }
 .hero .hero__actions .button { background: var(--color-hero-button-glass); color: var(--color-hero-button-text); border: 1px solid var(--color-hero-button-border); -webkit-backdrop-filter: blur(var(--hero-button-blur)); backdrop-filter: blur(var(--hero-button-blur)); }
 .hero .hero__actions .button:is(:hover, :focus-visible) { background: var(--color-hero-button-glass-hover); border-color: var(--color-hero-button-text); }

@@ -22,7 +22,7 @@ export function LanguageSwitcher() {
     document.addEventListener('pointerdown', close); document.addEventListener('keydown', escape);
     return () => { window.removeEventListener('hashchange', update); document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', escape); };
   }, [pathname]);
-  return <details className="language-switcher" ref={details}>
+  return <details className="language-switcher" ref={details} name="header-selectors">
     <summary aria-label={`${copy.language}: ${copy[labels[locale]]}`} title={copy.language}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/flags/${flags[locale]}.svg`} width="44" height="44" alt="" />
