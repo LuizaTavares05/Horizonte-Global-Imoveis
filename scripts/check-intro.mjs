@@ -118,6 +118,20 @@ try {
   if (!noScript.visible || !noScript.notInert || !noScript.entryHidden) throw new Error(`Fallback sem JS inválido: ${JSON.stringify(noScript)}`);
   results.push({ noScript });
   await send('Emulation.setScriptExecutionDisabled', { value: false });
+  // Conversion paths: local-only message preparation; never open WhatsApp or submit leads.
+  for (const width of [1440, 390, 320]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 });
+    await send('Page.navigate', { url: `${baseUrl}/contato#conteudo` });
+    await wait("!!document.querySelector('.inquiry-form button:not(:disabled)')");
+    const contact = await evaluate("(()=>{const f=document.querySelector('.inquiry-form');const direct=document.querySelector('.service-page__heading a');return{overflow:document.documentElement.scrollWidth>innerWidth,direct:direct?.href,emailOptional:!f.elements.email.required,phoneOptional:!f.elements.phone.required};})()");
+    if (contact.overflow || !contact.direct?.startsWith('https://wa.me/') || !contact.emailOptional || !contact.phoneOptional) throw new Error(`Contato inválido: ${JSON.stringify(contact)}`);
+    await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.name.value='Teste local';f.elements.interest.value='Comprar um imóvel';f.requestSubmit();return true;})()");
+    await wait("!!document.querySelector('.inquiry-form__handoff a')");
+    const prepared = await evaluate("(()=>{const u=new URL(document.querySelector('.inquiry-form__handoff a').href);return{text:u.searchParams.get('text'),host:u.hostname};})()");
+    if (prepared.host !== 'wa.me' || !prepared.text.includes('Comprar um imóvel') || /Email:|Telefone:/.test(prepared.text)) throw new Error('Mensagem opcional inválida.');
+    await capture(`contact-${width}`);
+    results.push({ contactViewport: width, directWhatsApp: true, optionalFields: true, messagePreparedWithoutSending: true, overflow: contact.overflow });
+  }
   if (exceptions.length) throw new Error(`Exceções no navegador: ${JSON.stringify(exceptions)}`);
   await writeFile(path.join(directory, 'flow-results.json'), JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results, null, 2));

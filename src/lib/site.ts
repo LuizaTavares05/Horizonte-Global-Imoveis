@@ -2,8 +2,8 @@ const originalUrl = 'https://horizonteglobalnegocios.com.br';
 
 export const site = {
   name: 'Horizonte Global',
-  url: 'https://horizonteglobalnegocios.com.br',
-  description: 'Conheça a Horizonte Global: nossa equipe, nossos valores e um atendimento próximo, com raízes na Região Serrana e conexões entre Brasil e Portugal.',
+  url: 'https://horizolteglobalimoveislp.com',
+  description: 'Conheça a Horizonte Global Imóveis, com atuação em Petrópolis, Itaipava e Araras. Atendimento próximo para comprar, vender ou alugar. Converse com a equipe.',
   originalUrl,
   contact: 'https://wa.me/5524993292162',
   catalog: `${originalUrl}/busca`,

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Header } from '@/components/sections/header';
 import { SiteFooter } from '@/components/sections/site-footer';
 import { InternalTheme } from '@/components/theme/internal-theme';
@@ -6,12 +6,7 @@ import { NewsletterCarousel } from '@/components/sections/newsletter-carousel';
 import { NewsletterForm } from '@/components/forms/newsletter-form';
 import { newsletterSlides } from '@/lib/newsletter';
 
-export const metadata: Metadata = {
-  title: 'Novidades | Horizonte Global',
-  description: 'Cadastre seu email para acompanhar as novidades da Horizonte Global.',
-  alternates: { canonical: '/novidades' },
-  openGraph: { title: 'Novidades | Horizonte Global', url: '/novidades' },
-};
+export const metadata = pageMetadata('Novidades em Itaipava e na serra | Horizonte Global', 'Acompanhe as novidades da Horizonte Global Imóveis e conheça o lançamento Studios Locanda em Itaipava. Cadastre seu email para receber novidades.', '/novidades');
 
 export default function NewsPage() {
   return <InternalTheme><Header surface="light" solid />

@@ -8,6 +8,7 @@ import { ConsultantContactIcon } from '@/components/ui/consultant-contact-icon';
 import { teamMembers } from '@/lib/team';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'Equipe | Horizonte Global',
   description: 'Conheça a proposta de atendimento e relacionamento da equipe Horizonte Global. Página de apresentação com perfis ilustrativos.',
   alternates: { canonical: '/equipe' },

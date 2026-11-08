@@ -3,7 +3,7 @@
 export const aboutContent = {
   title: 'Quem nós somos',
   lead: 'Mais do que imóveis,\nconectamos pessoas a novos horizontes.',
-  intro: 'Somos a Horizonte Global. Uma equipe com raízes na Região Serrana, que acredita na escuta, na confiança e no cuidado com cada pessoa.',
+  intro: 'Somos a Horizonte Global Imóveis. Atuamos em Petrópolis, Itaipava e Araras, na Região Serrana do Rio de Janeiro, com atendimento para compra, venda e locação. Nossa forma de trabalhar começa pela escuta e pelo cuidado com cada pessoa.',
   values: [
     { icon: 'care', title: 'Atendimento próximo' },
     { icon: 'region', title: 'Conhecimento regional' },
@@ -17,7 +17,7 @@ export const aboutContent = {
     'Acreditamos que um novo horizonte começa com uma boa escolha, e estamos aqui para garantir que cada decisão seja tomada com clareza, cuidado e apoio profissional.',
   ],
   motto: 'Seu novo horizonte começa aqui.',
-  team: { src: '/images/equipe-horizonte-global.webp', width: 720, height: 1280, alt: 'Equipe da Horizonte Global reunida em sua sede' },
+  team: { src: '/images/equipe-horizonte-global.webp', width: 941, height: 1672, alt: 'Equipe da Horizonte Global reunida em sua sede' },
 } as const;
 
 export const brandContent = {
