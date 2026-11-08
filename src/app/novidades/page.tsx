@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function NewsPage() {
-  return <InternalTheme variant="light"><Header surface="light" solid />
+  return <InternalTheme><Header surface="light" solid />
     <main id="conteudo" className="inner-page newsletter-page container">
       <div className={`newsletter-feature${newsletterSlides.length === 0 ? ' newsletter-feature--without-image' : ''}`}>
         <NewsletterCarousel slides={newsletterSlides} />

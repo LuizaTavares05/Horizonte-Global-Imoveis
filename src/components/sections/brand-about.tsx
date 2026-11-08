@@ -3,7 +3,7 @@ import { Reveal } from '@/components/ui/reveal';
 import { aboutContent } from '@/lib/content';
 
 export function BrandAbout() {
-  return <section id="sobre-nos" data-theme-trigger="light" className="sales-highlights brand-about section-space" aria-labelledby="about-heading">
+  return <section id="sobre-nos" data-theme-trigger="light" className="brand-about section-space" aria-labelledby="about-heading">
       <div className="about-company container">
         <Reveal className="about-company__copy">
           <h2 id="about-heading">{aboutContent.title}</h2>

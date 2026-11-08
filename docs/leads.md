@@ -4,7 +4,7 @@
 
 Copie `.env.example` para `.env.local` e preencha `NEXT_PUBLIC_LEADS_URL` com o endereço `/exec` do Apps Script publicado. O endereço fornecido foi configurado em `.env.local`, ignorado pelo Git. A variável é pública e o Next a incorpora ao bundle no build: alterações exigem reiniciar o servidor de desenvolvimento ou gerar um novo build de produção.
 
-O Apps Script e a planilha ficam fora do repositório. A integração não usa nem modifica `/api/cadastro`, que pertence ao formulário de imóveis.
+O Apps Script e a planilha ficam fora do repositório. O endpoint legado `/api/cadastro` foi removido junto com o antigo formulário de imóveis; a newsletter atual não depende dele.
 
 ## Decisões
 

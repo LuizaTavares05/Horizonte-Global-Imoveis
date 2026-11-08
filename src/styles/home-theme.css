@@ -18,23 +18,12 @@ html[data-home-theme='light'] body { background-color: var(--color-background-li
 .home-theme[data-theme='light'] .home-experience::before { opacity: 1; }
 .home-theme .home-after-hero,
 .home-theme .home-experience .site-footer,
-.home-theme .sales-highlights,
 .home-theme .contact-cta { background: transparent; color: inherit; }
 .home-theme .eyebrow, .home-theme .text-link { color: var(--home-accent); }
-.home-theme .demo-notice__label { color: var(--home-accent); }
-.home-theme .property-card { transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out), border-color 560ms var(--ease-out); }
-.home-theme :is(.eyebrow, .text-link, .demo-notice, .demo-notice__label, .property-card__location, .property-card__specs, .property-card__price, .property-card__price small, .intro__body p, .highlight-group__heading p, .sales-highlights__heading > p, .site-footer__institution p, .site-footer__columns h2, .site-footer__contact, .site-footer__bottom) { transition: color 560ms var(--ease-out), border-color 560ms var(--ease-out); }
+.home-theme :is(.eyebrow, .text-link, .site-footer__columns h2, .site-footer__contact, .site-footer__bottom) { transition: color 560ms var(--ease-out), border-color 560ms var(--ease-out); }
 .home-theme[data-theme='light'] .button--primary { background: var(--color-background-primary); color: var(--color-text-on-dark); }
-.home-theme[data-theme='light'] .property-card__open { background: var(--color-background-primary); color: var(--color-text-on-photo); }
 .home-theme[data-theme='light'] :focus-visible { outline-color: var(--color-text-on-featured); }
 .page-theme { min-height: 100svh; }
-.page-theme[data-theme='light'] { --color-background-elevated: color-mix(in srgb, var(--color-background-featured) 88%, white); }
-.page-theme[data-theme='light'] .service-page__heading .eyebrow,
-.page-theme[data-theme='light'] .property-submission legend { color: var(--color-text-on-featured); }
-.page-theme[data-theme='light'] .about-company__motto,
-.page-theme[data-theme='light'] .site-footer a:hover { color: var(--color-text-on-featured); }
-.home-theme .property-card__tag,
-.home-theme .image-caption,
 .home-theme .intro-sound-control__button,
 .home-theme .intro-sound-control__status { color: var(--color-text-on-photo); }
 /* Photograph overlays keep their own contrast while the page canvas changes. */

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function TeamPage() {
-  return <InternalTheme variant="light">
+  return <InternalTheme>
     <Header surface="light" solid />
     <main id="conteudo" className="inner-page team-page container">
       <header className="team-page__heading">

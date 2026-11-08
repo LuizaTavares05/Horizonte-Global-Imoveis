@@ -46,7 +46,7 @@ Decisões confirmadas: reunir apenas Sobre nós na home, manter Contato como pá
 
 Redirecionamentos são temporários (307). Não se convertem slugs fictícios nem filtros locais em parâmetros do catálogo real. Botões para o portal abrem nova aba com `noopener noreferrer`. Os links de seção e Contato permanecem na mesma aba.
 
-Os módulos antigos de catálogo e cadastro ficam preservados no código, mas não são renderizados nas páginas públicas. O endpoint de cadastro e sua integração existente não foram alterados nem acionados.
+O catálogo demonstrativo, o formulário de anúncio e o endpoint `/api/cadastro` foram removidos: não havia páginas públicas atuais usando esses fluxos. Os redirecionamentos para o portal original continuam ativos. Caso algum consumidor externo ainda use `/api/cadastro`, ele precisará migrar para a integração vigente antes de ser reativado.
 
 Antes da publicação, configurar `site.url` com o domínio efetivo desta landing, diferente do portal original. Esse valor já era usado para metadados e permanece preservado nesta edição local. A revisão continua com `noindex`, conforme a configuração existente.
 
@@ -54,7 +54,7 @@ Antes da publicação, configurar `site.url` com o domínio efetivo desta landin
 
 - TypeScript e build de produção passaram.
 - Verificação local no Chrome em 1440, 820, 390 e 320 px: sem overflow horizontal, links diretos para Sobre nós, retorno de Contato para a seção, carrossel por botões e teclado, história expansível e menu/Escape.
-- Confirmado um único título principal, ausência de cards de catálogo e um único SVG de montanhas dentro de Sobre nós.
+- A landing não apresenta cards mock de imóveis nem decoração de montanhas.
 - Formulário de Contato preparou corretamente a mensagem para o WhatsApp. Nenhuma mensagem foi enviada e a planilha não foi acionada.
 - Confirmados os cinco redirecionamentos por status 307 e cabeçalho `Location`, sem seguir as rotas externas.
 - Conteúdo disponível sem JavaScript; nenhuma exceção de JavaScript na verificação da landing.

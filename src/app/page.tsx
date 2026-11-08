@@ -12,7 +12,7 @@ export default function Home() {
     <div id="header-sentinel" aria-hidden="true" />
     <Header surface="dark" />
     <main id="conteudo">
-      <Hero cinematic />
+      <Hero />
       <div className="home-after-hero">
       <BrandCarousel />
       <BrandAbout />
