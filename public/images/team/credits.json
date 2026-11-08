@@ -1,0 +1,14 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "generatedOn": "2026-11-08",
+  "fictional": true,
+  "use": "Illustrative portraits for the Horizonte Global team page prototype",
+  "promptConstruction": "Concatenate commonPrompt and the subject of each portrait to reproduce the final prompt.",
+  "commonPrompt": "Use case: photorealistic-natural. Asset type: individual portrait for a Brazilian premium company team directory website prototype. An entirely fictional adult person, not based on any real person or celebrity. Photorealistic professional editorial portrait, waist-up, facing camera with a relaxed sincere smile, natural skin texture, hands out of frame. Seamless warm ivory studio background, soft window daylight, quiet refined business casual clothing, no necktie, no text, no logos, no watermark. Vertical portrait orientation, centered head with comfortable margin above hair, shoulders and upper torso fully visible. This is one single-person photograph, not a collage. ",
+  "portraits": [
+    { "file": "marina-duarte.png", "subject": "Subject: fictional Brazilian woman approximately 36, medium brown skin, shoulder-length natural dark curls, understated jewelry, deep burgundy blazer over ivory blouse." },
+    { "file": "rafael-costa.png", "subject": "Subject: fictional Brazilian man approximately 40, olive skin, short dark brown hair, neatly trimmed beard, navy jacket over open-collar white shirt." },
+    { "file": "camila-rocha.png", "subject": "Subject: fictional Brazilian woman approximately 32, light skin, straight dark brown hair just below shoulders, cream blazer over muted taupe top, subtle jewelry." },
+    { "file": "andre-martins.png", "subject": "Subject: fictional Brazilian man approximately 47, Black, closely cropped salt-and-pepper hair, clean shaven, warm charcoal blazer over ivory open-collar shirt." }
+  ]
+}

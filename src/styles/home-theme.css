@@ -1,7 +1,8 @@
 /* One canvas for the entire home. Sections only declare activation points. */
-.home-theme { --home-canvas: var(--color-background-primary); --home-accent: var(--color-accent-primary); background-color: var(--home-canvas); color: var(--color-text-primary); transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out); }
+.home-theme { --home-canvas: var(--color-background-primary); --home-accent: var(--color-accent-primary); background-color: var(--home-canvas); color: var(--color-text-primary); transition: color 560ms var(--ease-out); }
 .home-theme[data-theme='light'] {
-  --home-canvas: var(--color-background-featured);
+  --color-background-featured: var(--color-background-light);
+  --home-canvas: var(--color-background-light);
   --home-accent: var(--color-text-on-featured);
   --color-text-primary: var(--color-text-on-featured);
   --color-text-secondary: var(--color-text-on-featured-muted);
@@ -9,10 +10,12 @@
   --color-surface-soft: rgb(60 0 9 / 4%);
   --color-navigation-hover: rgb(60 0 9 / 10%);
 }
-html[data-home-theme] body { transition: background-color 560ms var(--ease-out); }
 html[data-home-theme='dark'] body { background-color: var(--color-background-primary); }
-html[data-home-theme='light'] body { background-color: var(--color-background-featured); }
-.home-theme .home-experience { background: var(--home-canvas); color: inherit; transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out); }
+html[data-home-theme='light'] body { background-color: var(--color-background-light); }
+.home-theme .home-experience { background: var(--home-canvas); color: inherit; transition: color 560ms var(--ease-out); }
+/* Canvas and light atmosphere switch immediately with the active section. */
+.home-theme .home-experience::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--gradient-background-light); opacity: 0; }
+.home-theme[data-theme='light'] .home-experience::before { opacity: 1; }
 .home-theme .home-after-hero,
 .home-theme .home-experience .site-footer,
 .home-theme .sales-highlights,

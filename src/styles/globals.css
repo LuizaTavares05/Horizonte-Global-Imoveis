@@ -6,6 +6,11 @@
 @import './home-theme.css';
 @import './services.css';
 @import './internal-themes.css';
+@import './brand-landing.css';
+@import './team.css';
+@import './footer.css';
+@import './header.css';
+@import './newsletter.css';
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 24px); overflow-x: clip; }

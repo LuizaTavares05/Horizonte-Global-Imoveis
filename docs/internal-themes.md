@@ -1,5 +1,7 @@
 # Contextos visuais das páginas internas
 
+> Histórico da versão com páginas internas de catálogo. A estrutura atual está em `docs/brand-landing.md`: Sobre nós foi incorporado à home e os acessos comerciais redirecionam ao portal original. O script `check-internal-themes.mjs` corresponde à versão anterior e não valida a landing atual.
+
 ## Referências e escopo
 
 Direção atual aprovada pelo usuário: **Champagne Editorial** no corpo de `light` e fundo vinho nas variantes escuras. `light` e `dark` usam header marfim `#F9EBDA`; `dark-2` usa header dourado claro `#F0D095`. A captura editorial fornecida orienta as montanhas e a composição; `design/DESIGN.md` contribui com profundidade por superfícies e contenção de efeitos. A paleta e as fontes permanecem as da Horizonte.

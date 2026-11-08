@@ -1,0 +1,41 @@
+/* Header colors belong to its explicit surface prop, never to page themes. */
+.header[data-surface='dark'] {
+  --header-background: #3C0009;
+  --header-text: #F9EBDA;
+  --header-border: rgb(222 182 122 / 24%);
+  --header-active: rgb(222 182 122 / 20%);
+  --header-active-text: #F0D095;
+  --header-hover: rgb(222 182 122 / 12%);
+  --header-cta-background: rgb(249 235 218 / 8%);
+  --header-cta-hover: rgb(249 235 218 / 16%);
+  --header-cta-border: #CCA260;
+  color-scheme: dark;
+}
+.header[data-surface='light'] {
+  --header-background: #F9EBDA;
+  --header-text: #3C0009;
+  --header-border: rgb(60 0 9 / 16%);
+  --header-active: rgb(60 0 9 / 7%);
+  --header-active-text: #3C0009;
+  --header-hover: rgb(60 0 9 / 7%);
+  --header-cta-background: rgb(60 0 9 / 8%);
+  --header-cta-hover: rgb(60 0 9 / 18%);
+  --header-cta-border: #B78859;
+  color-scheme: light;
+}
+.header[data-surface] {
+  --color-navigation-active-background: var(--header-active);
+  --color-navigation-active-text: var(--header-active-text);
+  background: var(--header-background);
+  color: var(--header-text);
+  border-color: var(--header-border);
+  backdrop-filter: none;
+}
+.header[data-surface='dark']:not(.header--solid) { background: linear-gradient(rgb(0 0 0 / 30%), transparent); border-color: transparent; }
+.header[data-surface] :is(.desktop-nav, .mobile-menu nav) a[aria-current='page'] { background: var(--header-active); color: var(--header-active-text); }
+.header[data-surface] :is(.desktop-nav, .mobile-menu nav) a:is(:hover, :focus-visible) { background: var(--header-hover); color: var(--header-text); }
+.header[data-surface] a.header__contact { background: var(--header-cta-background); color: var(--header-text); border-color: var(--header-cta-border); backdrop-filter: blur(12px); }
+.header[data-surface] a.header__contact:is(:hover, :focus-visible) { background: var(--header-cta-hover); color: var(--header-text); border-color: var(--header-cta-border); }
+.header[data-surface] .mobile-menu nav { background: var(--header-background); color: var(--header-text); border-color: var(--header-border); }
+.header[data-surface] .mobile-menu summary { border-color: var(--header-cta-border); }
+.header[data-surface] :focus-visible { outline-color: var(--header-text); }

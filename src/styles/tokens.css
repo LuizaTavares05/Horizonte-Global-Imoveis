@@ -10,6 +10,9 @@
   --color-accent-light: #f0d095;
   --color-accent-deep: #cca260;
   --color-accent-muted: #b78859;
+  /* Shared light canvas for internal themes and the home's scroll transition. */
+  --color-background-light: var(--color-text-on-dark);
+  --gradient-background-light: radial-gradient(ellipse at 0% 10%, color-mix(in srgb, var(--color-accent-light) 45%, transparent), transparent 60%), linear-gradient(145deg, transparent 25%, color-mix(in srgb, var(--color-accent-primary) 23%, transparent) 100%);
   --color-background-featured: var(--color-accent-primary);
   --color-text-on-featured: var(--color-background-primary);
   --color-text-on-featured-muted: color-mix(in srgb, var(--color-background-primary) 78%, var(--color-background-featured));

@@ -15,17 +15,16 @@ export function Hero({ cinematic = false }: { cinematic?: boolean }) {
     </div>}
     {!cinematic && <HeroSound />}
     <div className="hero__content container">
-      <p className="eyebrow">Um novo olhar para o seu próximo lugar</p>
+      <p className="eyebrow">Pessoas. Confiança. Novos caminhos.</p>
       <h1 id="hero-heading" tabIndex={-1}>Seu novo horizonte<br />começa aqui.</h1>
-      <p className="hero__description">Entre a serra e novas possibilidades.<br className="desktop-break" /> Encontre o imóvel que faz sentido para a sua vida.</p>
+      <p className="hero__description">Uma equipe próxima. Um olhar atento.<br className="desktop-break" /> Relações que abrem novos horizontes.</p>
       <div className="hero__actions">
-        <ButtonLink href={site.catalog} arrow={false}>Encontre seu imóvel</ButtonLink>
-        <ButtonLink href={site.contact} variant="secondary" arrow={false}>Converse com a equipe</ButtonLink>
+        <ButtonLink href="#sobre-nos" arrow={false}>Conheça a Horizonte</ButtonLink>
+        <ButtonLink href={site.originalUrl} target="_blank" rel="noopener noreferrer" variant="secondary" arrow={false}>Acesse nosso portal ↗</ButtonLink>
       </div>
     </div>
     <div className="hero__bottom container">
       <p>Petrópolis <span>·</span> Itaipava <span>·</span> Araras <span>·</span> Portugal</p>
-      <a href="#imoveis-destaque" className="explore">Explore novos horizontes <span aria-hidden="true">↓</span></a>
     </div>
   </section>;
 }

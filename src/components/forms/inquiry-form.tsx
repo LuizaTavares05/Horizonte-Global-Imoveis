@@ -24,13 +24,13 @@ export function InquiryForm({ variant = 'contact' }: { variant?: 'contact' | 'pr
   }
 
   return <form className="inquiry-form" method="post" onSubmit={prepareMessage} onChange={() => setMessageUrl('')}>
-    <div className="inquiry-form__heading"><p className="eyebrow">{owner ? 'Seu imóvel, um novo horizonte' : 'Contate-nos'}</p><h2>{owner ? 'Conte sobre seu imóvel.' : 'Planeje sua próxima transação.'}</h2></div>
+    <div className="inquiry-form__heading"><p className="eyebrow">{owner ? 'Seu imóvel, um novo horizonte' : 'Contate-nos'}</p><h2>{owner ? 'Conte sobre seu imóvel.' : 'Vamos conversar.'}</h2></div>
     <p className="inquiry-form__hint">Campos com * são obrigatórios.</p>
     <div className="inquiry-form__grid">
       <label className="inquiry-form__wide" htmlFor="inquiry-name">Seu nome *<input id="inquiry-name" name="name" autoComplete="name" required maxLength={120} /></label>
       <label htmlFor="inquiry-email">Email *<input id="inquiry-email" name="email" type="email" autoComplete="email" required maxLength={200} /></label>
       <label htmlFor="inquiry-phone">Seu telefone *<input id="inquiry-phone" name="phone" type="tel" autoComplete="tel" required maxLength={30} /></label>
-      <label className="inquiry-form__wide" htmlFor="inquiry-interest">Interesse *<select id="inquiry-interest" name="interest" defaultValue="" required><option value="" disabled>Selecione uma opção</option>{(owner ? ['Vender meu imóvel', 'Alugar meu imóvel', 'Vender ou alugar meu imóvel'] : ['Comprar um imóvel', 'Alugar um imóvel', 'Anunciar meu imóvel', 'Investimentos', 'Outros assuntos']).map(option => <option key={option}>{option}</option>)}</select></label>
+      <label className="inquiry-form__wide" htmlFor="inquiry-interest">Interesse *<select id="inquiry-interest" name="interest" defaultValue="" required><option value="" disabled>Selecione uma opção</option>{(owner ? ['Vender meu imóvel', 'Alugar meu imóvel', 'Vender ou alugar meu imóvel'] : ['Conhecer a Horizonte Global', 'Falar com a equipe', 'Parcerias', 'Outros assuntos']).map(option => <option key={option}>{option}</option>)}</select></label>
       {owner && <>
         <label htmlFor="inquiry-type">Tipo de imóvel *<select id="inquiry-type" name="propertyType" defaultValue="" required><option value="" disabled>Selecione</option>{['Casa', 'Casa em condomínio', 'Apartamento', 'Cobertura', 'Studio', 'Terreno', 'Comercial', 'Outro'].map(option => <option key={option}>{option}</option>)}</select></label>
         <label htmlFor="inquiry-location">Bairro e cidade *<input id="inquiry-location" name="location" placeholder="Ex.: Itaipava, Petrópolis" required maxLength={180} /></label>

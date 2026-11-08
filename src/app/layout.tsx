@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { site } from '@/lib/site';
+import { LeadAttribution } from '@/components/analytics/lead-attribution';
 import '@/styles/globals.css';
 
 const displayFont = Cormorant_Garamond({
@@ -17,14 +19,14 @@ export const metadata: Metadata = {
     icon: { url: '/brand/favicon-logo-circulo-vinho.svg?v=2', type: 'image/svg+xml', sizes: 'any' },
     shortcut: '/brand/favicon-logo-circulo-vinho.svg?v=2',
   },
-  title: 'Horizonte Global Imóveis | Seu novo horizonte começa aqui',
+  title: 'Horizonte Global | Seu novo horizonte começa aqui',
   description: site.description,
   alternates: { canonical: '/' },
   // This first milestone is a review version. Enable indexing at launch.
   robots: { index: false, follow: false },
-  openGraph: { title: site.name, description: site.description, type: 'website', locale: 'pt_BR', url: '/', images: [{ url: '/images/casa-serra-1672.webp', width: 1672, height: 941, alt: 'Casa na serra — Horizonte Global Imóveis' }] },
+  openGraph: { title: site.name, description: site.description, type: 'website', locale: 'pt_BR', url: '/', images: [{ url: '/images/equipe-horizonte-global.webp', width: 720, height: 1280, alt: 'Equipe da Horizonte Global' }] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR" className={`${displayFont.variable} ${bodyFont.variable}`}><body><a className="skip-link" href="#conteudo">Pular para o conteúdo</a>{children}</body></html>;
+  return <html lang="pt-BR" className={`${displayFont.variable} ${bodyFont.variable}`}><body><Suspense fallback={null}><LeadAttribution /></Suspense><a className="skip-link" href="#conteudo">Pular para o conteúdo</a>{children}</body></html>;
 }

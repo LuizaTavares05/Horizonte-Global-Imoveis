@@ -13,7 +13,6 @@
 .home-experience .hero--cinematic { background: transparent; }
 .home-experience .hero--cinematic .hero__actions { animation: none; }
 .home-after-hero, .home-experience .site-footer { background: var(--color-background-primary); }
-.home-experience .site-footer { width: 100%; max-width: none; padding-inline: max(var(--page-gutter), calc((100% - var(--page-max-width)) / 2)); }
 .home-intro-entry { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--space-6); overflow-y: auto; overscroll-behavior: contain; background: var(--color-intro-entry-shade); }
 .home-experience[data-intro-phase='boot'] .home-intro-entry { visibility: hidden; }
 .home-intro-entry__panel { text-align: center; width: 100%; max-width: 52rem; padding-block: var(--space-6); }

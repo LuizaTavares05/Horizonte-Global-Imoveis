@@ -1,3 +1,2 @@
-// Preserve access through the original site's search path without duplicating
-// the implementation. Metadata retains /imoveis as the canonical catalog URL.
-export { default, metadata } from '../imoveis/page';
+// Both previous catalog paths now lead to the original commercial portal.
+export { default } from '../imoveis/page';

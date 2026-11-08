@@ -97,7 +97,15 @@ export function HomeIntro({ children }: { children: ReactNode }) {
     fitScene();
     let seen = false;
     try { seen = sessionStorage.getItem(introConfig.sessionKey) === '1'; } catch { /* Continue without persistence. */ }
-    if (seen) finish();
+    // A direct section link (including from Contact) should reach its content
+    // even when this is the visitor's first landing-page visit.
+    let section: HTMLElement | null = null;
+    try { section = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch { /* Ignore malformed URL fragments. */ }
+    const sectionEntry = section && section.id !== 'home-hero' ? section : null;
+    if (seen || sectionEntry) {
+      finish();
+      if (sectionEntry) requestAnimationFrame(() => { if (!disposed) sectionEntry.scrollIntoView({ behavior: 'instant' }); });
+    }
     else {
       // Reserve space inside the content, rather than a painted root gutter.
       // The fixed photograph keeps covering the complete viewport throughout.

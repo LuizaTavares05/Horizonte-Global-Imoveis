@@ -1,9 +1,12 @@
+const originalUrl = 'https://horizonteglobalnegocios.com.br';
+
 export const site = {
-  name: 'Horizonte Global Imóveis',
+  name: 'Horizonte Global',
   url: 'https://horizonteglobalnegocios.com.br',
-  description: 'Imóveis em Petrópolis, Itaipava e Araras, além de oportunidades em Portugal. Encontre seu próximo horizonte com atendimento personalizado.',
+  description: 'Conheça a Horizonte Global: nossa equipe, nossos valores e um atendimento próximo, com raízes na Região Serrana e conexões entre Brasil e Portugal.',
+  originalUrl,
   contact: 'https://wa.me/5524993292162',
-  catalog: '/imoveis',
+  catalog: `${originalUrl}/busca`,
 } as const;
 
 export const brandLogos = {
@@ -11,15 +14,14 @@ export const brandLogos = {
   light: '/brand/logo-horizonte-global-fundo-claro.svg',
 } as const;
 
-// Main navigation uses local routes; the property catalog remains demonstrative.
+// The brand lives here; commercial services remain on the original portal.
 export const navigation = [
-  { label: 'Home', href: '/' },
-  { label: 'Sobre nós', href: '/sobre' },
-  { label: 'Buscar imóvel', href: site.catalog },
-  { label: 'Anunciar imóvel', href: '/anuncie' },
+  { label: 'Home', href: '/#home-hero' },
+  { label: 'Equipe', href: '/equipe' },
   { label: 'Contato', href: '/contato' },
+  { label: 'Novidades', href: '/novidades' },
 ] as const;
 
 export function resolveNavigationHref(href: string) {
-  return href === site.catalog || href === '/contato' ? `${href}#conteudo` : href;
+  return href === '/contato' || href === '/equipe' || href === '/novidades' ? `${href}#conteudo` : href;
 }

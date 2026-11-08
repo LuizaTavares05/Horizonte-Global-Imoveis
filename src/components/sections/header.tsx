@@ -5,16 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { brandLogos, navigation, resolveNavigationHref, site } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/button-link';
-import { useHomeSurface } from '@/components/theme/home-theme';
-import { useInternalTheme } from '@/components/theme/internal-theme';
 
-export function Header({ solid = false }: { solid?: boolean }) {
+export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; surface?: 'light' | 'dark' }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const homeSurface = useHomeSurface();
-  const internalSurface = useInternalTheme();
-  const surface = internalSurface ? 'light' : homeSurface;
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -43,7 +38,7 @@ export function Header({ solid = false }: { solid?: boolean }) {
 
   return <header data-surface={surface} className={`header ${solid || scrolled || open ? 'header--solid' : ''}`}>
     <div className="header__inner container">
-      <a href="/" className="brand" aria-label="Horizonte Global Imóveis — início">
+      <a href="/#home-hero" className="brand" aria-label="Horizonte Global — início">
         <span className="brand__artwork" aria-hidden="true">
           {/* Official transparent variants; their internal colors are unchanged. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,14 +48,14 @@ export function Header({ solid = false }: { solid?: boolean }) {
         </span>
       </a>
       <nav className="desktop-nav" aria-label="Navegação principal">
-        {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>)}
+        {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined}>{item.label}</Link>)}
       </nav>
-      <ButtonLink href={site.contact} className="header__contact" arrow={false}>Fale com a gente</ButtonLink>
+      <ButtonLink href={site.originalUrl} target="_blank" rel="noopener noreferrer" className="header__contact" arrow={false}>Imóveis ↗</ButtonLink>
       <details ref={menu} className="mobile-menu" onToggle={event => setOpen(event.currentTarget.open)}>
         <summary aria-label={open ? 'Fechar menu' : 'Abrir menu'}><span /><span /><span /></summary>
         <nav aria-label="Navegação mobile">
-          {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{item.label}</Link>)}
-          <a href={site.contact}>Fale com a gente <span aria-hidden="true">↗</span></a>
+          {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{item.label}</Link>)}
+          <a href={site.originalUrl} target="_blank" rel="noopener noreferrer">Acesse nosso portal <span aria-hidden="true">↗</span></a>
         </nav>
       </details>
     </div>

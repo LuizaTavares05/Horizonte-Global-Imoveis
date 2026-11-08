@@ -1,5 +1,5 @@
-/* Page-scoped contexts. No :root/html/body rules: the cinematic home keeps
-   its original palette, selectors, markup and animation behavior. */
+/* Scoped reusable visual contexts for pages.
+   No :root/html/body mutations or changes to the cinematic animation. */
 .internal-theme {
   --brand-burgundy: #3C0009;
   --brand-burgundy-rgb: 60 0 9;
@@ -15,15 +15,8 @@
   --brand-bronze-rgb: 183 136 89;
   --internal-gold-gradient: linear-gradient(110deg, var(--brand-gold-light), var(--brand-gold-medium) 55%, var(--brand-gold-deep));
 
-  --page-background: var(--brand-ivory);
-  --page-atmosphere: radial-gradient(ellipse at 0% 10%, rgb(var(--brand-gold-light-rgb) / 45%), transparent 60%), linear-gradient(145deg, rgb(var(--brand-ivory-rgb) / 0%) 25%, rgb(var(--brand-gold-medium-rgb) / 23%) 100%);
-  --header-background: var(--brand-ivory);
-  --header-text: var(--brand-burgundy);
-  --header-active: var(--header-hover);
-  --header-active-text: var(--brand-burgundy);
-  --header-hover: rgb(var(--brand-burgundy-rgb) / 7%);
-  --header-cta-hover: rgb(var(--brand-burgundy-rgb) / 18%);
-  --header-cta-border: var(--brand-bronze);
+  --page-background: var(--color-background-light);
+  --page-atmosphere: var(--gradient-background-light);
   --surface-primary: rgb(var(--brand-ivory-rgb) / 72%);
   --surface-secondary: #FFF8EE;
   --text-primary: var(--brand-burgundy);
@@ -53,7 +46,6 @@
   --color-accent-light: var(--brand-gold-light);
   --color-accent-deep: var(--brand-gold-deep);
   --color-accent-muted: var(--brand-bronze);
-  --color-navigation-hover: var(--header-hover);
   --gradient-accent: var(--internal-gold-gradient);
 
   position: relative;
@@ -63,7 +55,7 @@
   color-scheme: light;
 }
 
-/* The dark canvas is shared; dark-2 overrides the header to gold. */
+/* Dark page variants share the canvas; headers choose their own surface. */
 .internal-theme[data-internal-theme='dark'],
 .internal-theme[data-internal-theme='dark-2'] {
   --page-background: var(--brand-burgundy);
@@ -86,48 +78,20 @@
   color-scheme: dark;
 }
 
-.internal-theme[data-internal-theme='dark-2'] {
-  --header-background: var(--brand-gold-light);
-  --header-hover: rgb(var(--brand-burgundy-rgb) / 16%);
-  --header-active: var(--header-hover);
-  --header-cta-hover: var(--header-hover);
-}
-
-.internal-theme .header[data-surface] {
-  color-scheme: light;
-  --color-navigation-active-background: var(--header-active);
-  --color-navigation-active-text: var(--header-active-text);
-  background: var(--header-background);
-  color: var(--header-text);
-  border-color: rgb(var(--brand-burgundy-rgb) / 16%);
-  backdrop-filter: none;
-}
-.internal-theme .header :is(.desktop-nav, .mobile-menu nav) a[aria-current='page'] { background: var(--header-active); color: var(--header-active-text); }
-.internal-theme .header :is(.desktop-nav, .mobile-menu nav) a:is(:hover, :focus-visible) { background: var(--header-hover); color: var(--header-text); }
-.internal-theme .header[data-surface] .header__contact {
-  background: rgb(var(--brand-burgundy-rgb) / 8%);
-  color: var(--header-text);
-  border-color: var(--header-cta-border);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-.internal-theme .header[data-surface] .header__contact:is(:hover, :focus-visible) { background: var(--header-cta-hover); color: var(--header-text); border-color: var(--header-cta-border); }
-.internal-theme .header .mobile-menu nav { background: var(--header-background); color: var(--header-text); border-color: rgb(var(--brand-burgundy-rgb) / 16%); }
-.internal-theme .header .mobile-menu summary { border-color: var(--header-cta-border); }
 .internal-theme .eyebrow, .internal-theme .text-link { color: var(--label-color); }
 .internal-theme .demo-notice__label { color: var(--label-color); }
 .internal-theme .button--primary { background: var(--button-background); color: var(--button-text); }
 .internal-theme .button--secondary { background: transparent; border-color: var(--accent-primary); color: var(--text-primary); }
 .internal-theme .button--secondary:hover { background: var(--surface-secondary); }
 .internal-theme :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; }
-.internal-theme .header :focus-visible { outline-color: var(--header-text); }
 .internal-theme .site-footer a:hover { color: var(--accent-primary); }
 .internal-theme .site-footer { background: transparent; }
 .internal-theme .footer-brand__dark { opacity: 0; }
 .internal-theme .footer-brand__light { opacity: 1; }
-.internal-theme[data-internal-theme='dark'] .footer-brand__dark { opacity: 1; }
-.internal-theme[data-internal-theme='dark'] .footer-brand__light { opacity: 0; }
+.internal-theme:is([data-internal-theme='dark'], [data-internal-theme='dark-2']) .footer-brand__dark { opacity: 1; }
+.internal-theme:is([data-internal-theme='dark'], [data-internal-theme='dark-2']) .footer-brand__light { opacity: 0; }
 .internal-theme .contact-cta { background: transparent; }
+.internal-theme .home-experience, .internal-theme .home-after-hero { background: transparent; color: inherit; }
 .internal-theme .about-company__values svg { color: var(--label-color); }
 .internal-theme .search-filters { --filter-border: var(--border-subtle); background: var(--surface-primary); color: var(--text-primary); }
 .internal-theme .search-filters :is(input, select), .internal-theme .search-filters__purposes button, .internal-theme .search-filters__formatted, .internal-theme .search-filters__error { color: var(--text-primary); }
