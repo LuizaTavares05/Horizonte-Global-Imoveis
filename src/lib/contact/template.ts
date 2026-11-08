@@ -1,4 +1,5 @@
 import type { Contact } from './validation';
+import messages from '../../../messages/pt-BR.json' with { type: 'json' };
 
 const colors = {
   wine: '#3C0009',
@@ -26,7 +27,7 @@ export function escapeHtml(value: string) {
 
 function replyLink(contact: Contact) {
   if (contact.email) {
-    const subject = encodeURIComponent(`Re: Novo contato — ${contact.interest}`);
+    const subject = encodeURIComponent(`Re: Novo contato — ${messages.contact.options[contact.interest as keyof typeof messages.contact.options]}`);
     const [local, domain] = contact.email.split('@');
     return { label: 'Responder ao interessado', href: `mailto:${encodeURIComponent(local)}@${encodeURIComponent(domain)}?subject=${subject}` };
   }
@@ -51,7 +52,7 @@ export function contactEmail(contact: Contact, receivedAt: Date) {
   const phoneValue = contact.phone || 'Não informado';
   const messageValue = contact.message || 'Não informada';
   const reply = replyLink(contact);
-  const subject = `[Horizonte Global] Novo contato — ${contact.interest}`;
+  const subject = `[Horizonte Global] Novo contato — ${messages.contact.options[contact.interest as keyof typeof messages.contact.options]}`;
   const text = [
     'NOVO CONTATO RECEBIDO',
     'Uma nova oportunidade chegou pelo landing page.',
@@ -60,7 +61,7 @@ export function contactEmail(contact: Contact, receivedAt: Date) {
     `Nome: ${contact.name}`,
     `E-mail: ${emailValue}`,
     `Telefone: ${phoneValue}`,
-    `Interesse: ${contact.interest}`,
+    `Interesse: ${messages.contact.options[contact.interest as keyof typeof messages.contact.options]}`,
     '',
     'MENSAGEM',
     messageValue,
@@ -115,7 +116,7 @@ export function contactEmail(contact: Contact, receivedAt: Date) {
         <h2 style="margin:0 0 18px;color:${colors.wine};font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:normal;line-height:27px">Dados do interessado</h2>
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse">
           <tr>${valueCell('Nome', contact.name)}${valueCell('E-mail', emailValue, contact.email ? { href: `mailto:${encodeURIComponent(contact.email.split('@')[0])}@${encodeURIComponent(contact.email.split('@')[1])}` } : {})}</tr>
-          <tr>${valueCell('Telefone', phoneValue, contact.phone ? { href: `tel:${contact.phone.trim().startsWith('+') || contact.phone.replace(/\D/g, '').length > 11 ? '+' : '+55'}${contact.phone.replace(/\D/g, '')}` } : {})}${valueCell('Interesse', contact.interest)}</tr>
+          <tr>${valueCell('Telefone', phoneValue, contact.phone ? { href: `tel:${contact.phone.trim().startsWith('+') || contact.phone.replace(/\D/g, '').length > 11 ? '+' : '+55'}${contact.phone.replace(/\D/g, '')}` } : {})}${valueCell('Interesse', messages.contact.options[contact.interest as keyof typeof messages.contact.options])}</tr>
         </table>
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse"><tr><td style="padding:6px 0 20px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="1" bgcolor="${colors.divider}" style="height:1px;background-color:${colors.divider};font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr></table>
         <h2 style="margin:0 0 10px;color:${colors.wine};font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:normal;line-height:27px">Mensagem</h2>

@@ -9,11 +9,14 @@
     "typecheck": "tsc --noEmit",
     "check:seo": "node scripts/check-seo.mjs",
     "check:contact": "node scripts/check-contact.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:i18n:browser": "node scripts/check-i18n-browser.mjs",
     "assets": "node scripts/prepare-assets.mjs"
   },
   "dependencies": {
     "gsap": "3.15.1",
     "next": "latest",
+    "next-intl": "^4.14.9",
     "nodemailer": "^10.4.0",
     "react": "latest",
     "react-dom": "latest"

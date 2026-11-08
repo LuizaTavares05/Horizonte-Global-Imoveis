@@ -58,7 +58,7 @@ const sitemap = await read('/sitemap.xml');
 assert.equal(sitemap.response.status, 200);
 assert.match(sitemap.response.headers.get('content-type') || '', /xml/);
 const locations = [...sitemap.html.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.deepEqual(locations.sort(), (indexable ? paths.map(path => new URL(path, origin).href) : []).sort());
+assert.deepEqual(locations.sort(), (indexable ? ['/', '/contato', '/novidades', '/pt-PT', '/pt-PT/contacto', '/pt-PT/novidades', '/en', '/en/contact', '/en/news'].map(path => new URL(path, origin).href) : []).sort());
 assert.ok(!sitemap.html.includes('<lastmod>'));
 for (const path of ['/busca', '/imoveis', '/anuncie']) {
   const { response } = await read(path);

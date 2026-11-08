@@ -136,7 +136,7 @@ try {
     const contact = await evaluate("(()=>{const f=document.querySelector('.inquiry-form');const direct=document.querySelector('.service-page__heading a');return{overflow:document.documentElement.scrollWidth>innerWidth,direct:direct?.href,emailRequired:f.elements.email.required,phoneRequired:f.elements.phone.required};})()");
     if (contact.overflow || !contact.direct?.startsWith('https://wa.me/') || !contact.emailRequired || !contact.phoneRequired) throw new Error(`Contato inválido: ${JSON.stringify(contact)}`);
     if (!await evaluate("document.querySelector('#inquiry-contact-check').disabled && document.querySelector('#inquiry-contact-check').autocomplete==='off' && !document.querySelector('[name=website]')")) throw new Error('Honeypot sem proteção contra autofill.');
-    await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.name.value='Teste local';f.elements.interest.value='Comprar um imóvel';f.elements.contact_check.value='autofill';f.requestSubmit();return true;})()");
+    await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.name.value='Teste local';f.elements.interest.value='buy';f.elements.contact_check.value='autofill';f.requestSubmit();return true;})()");
     await wait("document.querySelector('#inquiry-feedback').textContent.includes('Informe seu email.')");
     if (!await evaluate("document.activeElement.id==='inquiry-email'")) throw new Error('Erro de contato não recebeu foco.');
     await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.email.value='teste@example.com';f.requestSubmit();return true;})()");
@@ -154,7 +154,7 @@ try {
     await capture(`contact-${width}`);
     results.push({ contactViewport: width, directWhatsApp: true, requiredEmailAndPhone: true, contactValidationAndFocus: true, smtpMocked: true, fieldsResetAfterConfirmation: true, overflow: contact.overflow });
   }
-  await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.name.value='Teste de falha';f.elements.email.value='teste@example.com';f.elements.phone.value='(24) 99329-2162';f.elements.interest.value='Outros assuntos';f.requestSubmit();return true;})()");
+  await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.name.value='Teste de falha';f.elements.email.value='teste@example.com';f.elements.phone.value='(24) 99329-2162';f.elements.interest.value='other';f.requestSubmit();return true;})()");
   for (let attempt = 0; !contactRequests.length && attempt < 50; attempt++) await new Promise(resolve => setTimeout(resolve, 100));
   await fulfillContact(503);
   await wait("document.querySelector('#inquiry-feedback').textContent.includes('Não foi possível confirmar')");

@@ -1,0 +1,28 @@
+{
+  "/": "/",
+  "/contato": {
+    "pt-BR": "/contato",
+    "pt-PT": "/contacto",
+    "en": "/contact"
+  },
+  "/equipe": {
+    "pt-BR": "/equipe",
+    "pt-PT": "/equipa",
+    "en": "/team"
+  },
+  "/novidades": {
+    "pt-BR": "/novidades",
+    "pt-PT": "/novidades",
+    "en": "/news"
+  },
+  "/sobre": {
+    "pt-BR": "/sobre",
+    "pt-PT": "/sobre",
+    "en": "/about"
+  },
+  "/previa-intro": "/previa-intro",
+  "/busca": "/busca",
+  "/anuncie": "/anuncie",
+  "/imoveis": "/imoveis",
+  "/imoveis/[slug]": "/imoveis/[slug]"
+}

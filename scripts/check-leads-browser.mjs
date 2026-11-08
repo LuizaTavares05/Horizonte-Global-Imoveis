@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const base = process.env.QA_BASE_URL || 'http://localhost:3016';
 const live = process.argv.includes('--live');
-const directory = path.resolve('.qa/leads');
+const locale = process.env.QA_LOCALE || 'pt-BR';
+assert.ok(['pt-BR', 'pt-PT', 'en'].includes(locale));
+const copy = JSON.parse(await readFile(`messages/${locale}.json`, 'utf8'));
+const homePath = { 'pt-BR': '/', 'pt-PT': '/pt-PT', en: '/en' }[locale];
+const newsPath = { 'pt-BR': '/novidades', 'pt-PT': '/pt-PT/novidades', en: '/en/news' }[locale];
+const directory = path.resolve('.qa/leads', locale);
 await mkdir(directory, { recursive: true });
 const chrome = process.env.QA_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=9237', `--user-data-dir=${path.join(directory, 'chrome-profile')}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
@@ -67,12 +72,12 @@ try {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await send('Page.addScriptToEvaluateOnNewDocument', { source: "sessionStorage.setItem('serra_intro_seen','1');sessionStorage.removeItem('horizonte.leads.utm.v1');window.__leadFetches=[];const nativeFetch=window.fetch;window.fetch=async function(...args){const r=await nativeFetch.apply(this,args);if(String(args[0]).includes('script.google.com')){try{window.__leadFetches.push(await r.clone().json())}catch{}}return r;}" });
   await send('Fetch.enable', { patterns: [{ urlPattern: 'https://script.google.com/*', requestStage: 'Request' }] });
-  await send('Page.navigate', { url: `${base}/?utm_source=teste&utm_medium=cpc&utm_campaign=aceite` });
+  await send('Page.navigate', { url: `${base}${homePath}?utm_source=teste&utm_medium=cpc&utm_campaign=aceite` });
   await wait("document.querySelector('.home-experience')?.dataset.introPhase==='complete'&&sessionStorage.getItem('horizonte.leads.utm.v1')!==null");
-  await evaluate("document.querySelector('header a[href=\"/novidades#conteudo\"]').click()");
-  await wait("location.pathname==='/novidades'&&!document.querySelector('.newsletter-form button').disabled");
+  await evaluate(`document.querySelector('header a[href="${newsPath}#conteudo"]').click()`);
+  await wait(`location.pathname==='${newsPath}'&&!document.querySelector('.newsletter-form button').disabled`);
   assert.equal(await evaluate("location.search"), '', 'Navigation should remove URL UTMs while retaining attribution');
-  assert.ok(await evaluate("(()=>{const e=document.querySelector('[name=website]'),w=e.parentElement;return e.tabIndex===-1&&e.autocomplete==='off'&&w.getAttribute('aria-hidden')==='true'&&getComputedStyle(w).display!=='none'&&w.getBoundingClientRect().right<0;})()"));
+  assert.ok(await evaluate("(()=>{const e=document.querySelector('[name=newsletter_check]'),w=e.parentElement;e.value='browser-autofill';return e.disabled&&e.tabIndex===-1&&e.autocomplete==='off'&&w.getAttribute('aria-hidden')==='true'&&getComputedStyle(w).display!=='none'&&w.getBoundingClientRect().right<0&&!new FormData(document.querySelector('.newsletter-form')).has('newsletter_check');})()"));
   await fill('invalid'); await submit();
   assert.equal(await evaluate("document.querySelector('.newsletter-form').checkValidity()"), false);
   assert.equal(paused.length, 0);
@@ -80,17 +85,17 @@ try {
   await fill('qa@example.com'); await submit();
   const failed = await waitPaused();
   assert.deepEqual(JSON.parse(failed.request.postData), { email: 'qa@example.com', website: '', origem: 'novidades', utm_source: 'teste', utm_medium: 'cpc', utm_campaign: 'aceite' });
-  assert.ok(await evaluate("document.querySelector('.newsletter-form button').disabled&&document.querySelector('#newsletter-email').disabled&&document.querySelector('.newsletter-form button').textContent.includes('Enviando...')"));
+  assert.ok(await evaluate(`document.querySelector('.newsletter-form button').disabled&&document.querySelector('#newsletter-email').disabled&&document.querySelector('.newsletter-form button').textContent.includes(${JSON.stringify(copy.news.sending)})`));
   await submit();
   assert.equal(paused.length, 0, 'Double click must not start another request');
   await fulfill(failed, { ok: false, erro: 'Falha ao salvar' });
-  await wait("document.querySelector('.newsletter-form button').textContent.includes('Tentar novamente')");
+  await wait(`document.querySelector('.newsletter-form button').textContent.includes(${JSON.stringify(copy.common.retry)})`);
   assert.equal(await evaluate("document.querySelector('#newsletter-email').value"), 'qa@example.com');
   results.checks.push('UTMs preserved across SPA navigation', 'payload contract', 'sending state and double-click guard', 'error preserves email and offers retry');
   await submit();
   const retry = await waitPaused();
   await fulfill(retry, { ok: true, repetido: true });
-  await wait("document.querySelector('#newsletter-feedback').textContent.includes('Pronto!')");
+  await wait(`document.querySelector('#newsletter-feedback').textContent===${JSON.stringify(copy.news.success)}`);
   assert.equal(await evaluate("document.querySelector('#newsletter-email').value"), '');
   results.checks.push('duplicate response treated as success');
   if (live) {

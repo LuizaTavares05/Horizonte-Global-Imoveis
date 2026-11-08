@@ -16,7 +16,7 @@ const { createContactHandler } = await import(pathToFileURL(path.join(directory,
 const { contactEmail } = await import(pathToFileURL(path.join(directory, 'template.mjs')));
 const { validateContact } = await import(pathToFileURL(path.join(directory, 'validation.mjs')));
 const { createSmtpDelivery, smtpConfig } = await import(pathToFileURL(path.join(directory, 'smtp.mjs')));
-const valid = { name: 'Teste local', email: 'teste@example.com', phone: '(24) 99329-2162', interest: 'Comprar um imóvel', message: 'Mensagem de teste', website: '' };
+const valid = { name: 'Teste local', email: 'teste@example.com', phone: '(24) 99329-2162', interest: 'buy', message: 'Mensagem de teste', website: '' };
 const logs = [];
 const make = options => createContactHandler({ deliver: async () => ({ id: 'mock-smtp-id' }), log: entry => logs.push(entry), ...options });
 function request(data = valid, key = randomUUID(), overrides = {}) {

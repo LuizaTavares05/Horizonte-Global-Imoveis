@@ -39,3 +39,31 @@
 .header[data-surface] .mobile-menu nav { background: var(--header-background); color: var(--header-text); border-color: var(--header-border); }
 .header[data-surface] .mobile-menu summary { border-color: var(--header-cta-border); }
 .header[data-surface] :focus-visible { outline-color: var(--header-text); }
+.header__actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+@media (min-width: 1201px) {
+  .header__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .header__inner > .brand { justify-self: start; width: var(--header-logo-width); }
+  .header__inner > .desktop-nav { justify-self: center; }
+  .header__inner > .header__actions { justify-self: end; margin-left: 0; }
+}
+.language-switcher { position: relative; flex-shrink: 0; }
+.language-switcher summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; overflow: hidden; border: 1px solid var(--header-border); border-radius: 50%; cursor: pointer; list-style: none; }
+.language-switcher summary::-webkit-details-marker { display: none; }
+.language-switcher img { display: block; width: 24px; height: 16px; border-radius: 2px; object-fit: cover; }
+.language-switcher summary > img { width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+.language-switcher nav { position: absolute; right: 0; top: calc(100% + 12px); z-index: 60; min-width: 230px; padding: 8px; border: 1px solid var(--header-border); border-radius: 12px; background: var(--header-background); box-shadow: 0 12px 32px rgb(0 0 0 / 20%); }
+.language-switcher nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 6px; font-size: .8125rem; }
+.language-switcher nav a:is(:hover, :focus-visible), .language-switcher nav a[aria-current] { background: var(--header-hover); }
+@media (max-width: 1000px) {
+  .header__actions { gap: 6px; }
+  .header[data-surface] .header__actions .header__contact { display: inline-flex; min-height: 42px; padding: 8px 12px; font-size: .75rem; }
+}
+@media (max-width: 500px) {
+  .header__inner { gap: 8px; }
+  .header .brand { flex-basis: 92px; }
+  .header .brand img { width: 100%; }
+  .header[data-surface] .header__actions .header__contact { padding: 8px; font-size: .6875rem; }
+  .language-switcher summary { width: 40px; height: 40px; }
+  .mobile-menu summary { width: 40px; height: 44px; }
+  .language-switcher nav { right: -48px; }
+}

@@ -72,3 +72,8 @@ await extra.api.enviarLead('pessoa@example.com', 'novidades');
 assert.equal(JSON.parse(extra.requests[0].options.body).email, 'pessoa@example.com');
 assert.equal(JSON.parse(extra.requests[0].options.body).website, '');
 console.log('Lead contract checks passed: payload, no headers, UTMs, persistence, blocked storage, repeat, validation, errors and honeypot. No external requests.');
+const formSource = await readFile(new URL('../src/components/forms/newsletter-form.tsx', import.meta.url), 'utf8');
+assert.match(formSource, /name="newsletter_check"[^>]*\bdisabled\b/, 'Honeypot must be excluded from FormData to prevent autofill false positives');
+assert.match(formSource, /get\('newsletter_check'\) \?\? ''/, 'Absent disabled field must become an empty backend honeypot');
+assert.ok(!formSource.includes('name="website"'), 'Avoid the autofill-prone website field');
+console.log('Newsletter autofill regression guard passed.');

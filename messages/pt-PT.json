@@ -1,0 +1,214 @@
+{
+  "common": {
+    "skip": "Saltar para o conteúdo",
+    "homeLabel": "Horizonte Global — início",
+    "portal": "Acesse nosso portal",
+    "whatsapp": "Fale connosco pelo WhatsApp",
+    "privacy": "Política de Privacidade",
+    "retry": "Tentar novamente",
+    "carousel": "carrossel",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "of": "de",
+    "emptyTrap": "Deixe este campo vazio"
+  },
+  "header": {
+    "home": "Início",
+    "team": "Equipa",
+    "contact": "Contacto",
+    "news": "Novidades",
+    "properties": "Imóveis",
+    "mainNav": "Navegação principal",
+    "mobileNav": "Navegação mobile",
+    "open": "Abrir menu",
+    "close": "Fechar menu",
+    "language": "Selecionar idioma",
+    "br": "Português do Brasil",
+    "pt": "Português de Portugal",
+    "en": "English"
+  },
+  "intro": {
+    "eyebrow": "Um lugar. Um novo começo.",
+    "title": "Entre no seu\nnovo horizonte.",
+    "description": "Deixe a paisagem se revelar.",
+    "enter": "Venha viver esta experiência",
+    "loading": "A preparar a paisagem…",
+    "imageError": "Não foi possível carregar a paisagem. Continue para aceder à página inicial.",
+    "soundOn": "Ativar som ambiente",
+    "soundOff": "Desativar som ambiente",
+    "soundPaused": "Som pausado durante a rolagem",
+    "soundError": "Não foi possível carregar o som. Toque para tentar novamente.",
+    "soundLoading": "A carregar o som…",
+    "preview": "Pré-visualização da cena de entrada da página inicial"
+  },
+  "hero": {
+    "eyebrow": "Horizonte Global · Imobiliária em Petrópolis e Itaipava",
+    "title": "O seu novo horizonte\ncomeça aqui.",
+    "description": "Comprar, vender ou arrendar um imóvel na serra.\nConte com uma equipa que conhece a região e o ouve.",
+    "contact": "Converse com a equipa",
+    "properties": "Encontre o seu imóvel"
+  },
+  "about": {
+    "title": "Quem somos",
+    "lead": "Mais do que imóveis,\nligamos pessoas a novos horizontes.",
+    "intro": "Somos a Horizonte Global Imóveis. Atuamos em Petrópolis, Itaipava e Araras, na Região Serrana do Rio de Janeiro, com acompanhamento na compra, venda e arrendamento. A nossa forma de trabalhar começa por ouvir e cuidar de cada pessoa.",
+    "valuesLabel": "A nossa forma de trabalhar",
+    "care": "Acompanhamento próximo",
+    "region": "Conhecimento regional",
+    "security": "Estratégia e segurança",
+    "history": "Conheça a nossa história",
+    "p1": "Nascemos com a missão de oferecer um acompanhamento humano, transparente e eficiente, aliando tecnologia, estratégias modernas de mercado e um conhecimento profundo da região.",
+    "p2": "Valorizamos cada pessoa como única. Por isso, começamos por ouvir: conhecer a sua história, compreender as suas necessidades e respeitar os seus objetivos.",
+    "p3": "A nossa visão é construir relações sólidas, com informação clara, atenção ao detalhe e presença ao longo de cada etapa.",
+    "p4": "Acreditamos que um novo horizonte começa com uma boa escolha. Estamos aqui para apoiar cada decisão com clareza, cuidado e acompanhamento profissional.",
+    "motto": "O seu novo horizonte começa aqui.",
+    "teamAlt": "A equipa da Horizonte Global reunida na sua sede"
+  },
+  "pillars": {
+    "eyebrow": "O nosso jeito de ser",
+    "title": "Confiança, em cada detalhe.",
+    "label": "Diferenciais da Horizonte Global",
+    "previous": "Diferencial anterior",
+    "next": "Próximo diferencial",
+    "drag": "Deslize para descobrir",
+    "escuta": {
+      "title": "Ouvir antes de orientar.",
+      "description": "Cada história tem o seu tempo. Começamos por conhecê-lo e compreender o que faz sentido para o seu momento."
+    },
+    "regiao": {
+      "title": "Conhecer de perto.",
+      "description": "A Região Serrana faz parte da nossa história. É desta ligação ao lugar que nasce o nosso olhar."
+    },
+    "clareza": {
+      "title": "Agir com clareza.",
+      "description": "Conversas transparentes, informação acessível e atenção ao detalhe para construir confiança."
+    },
+    "presenca": {
+      "title": "Estar presente.",
+      "description": "Uma relação que se constrói no dia a dia, com disponibilidade e acompanhamento próximo."
+    }
+  },
+  "cta": {
+    "eyebrow": "O seu próximo capítulo",
+    "title": "Cada novo horizonte\ncomeça consigo.",
+    "description": "Quer comprar, vender ou arrendar?\nConte-nos o que procura e converse com a nossa equipa."
+  },
+  "footer": {
+    "channels": "Os nossos canais",
+    "portal": "Portal Horizonte Global",
+    "rights": "Todos os direitos reservados.",
+    "motto": "Pessoas. Confiança. Novos horizontes.",
+    "postal": "Código postal"
+  },
+  "contact": {
+    "title": "Uma boa conversa.\nUm novo horizonte.",
+    "description": "Quer comprar, vender ou arrendar em Petrópolis, Itaipava ou Araras? Fale diretamente pelo WhatsApp ou envie a sua mensagem através do formulário abaixo.",
+    "direct": "Falar direto no WhatsApp",
+    "eyebrow": "Contacte-nos",
+    "heading": "Vamos conversar.",
+    "rule": "Os campos com * são obrigatórios. Indique o seu email e telefone para contacto.",
+    "name": "O seu nome",
+    "email": "Email *",
+    "phone": "Telefone *",
+    "interest": "Interesse",
+    "select": "Selecione uma opção",
+    "message": "A sua mensagem",
+    "placeholder": "Como podemos ajudar?",
+    "privacy": "A sua mensagem será encaminhada por email para responder ao seu pedido, sem subscrição automática de marketing. Consulte a",
+    "submit": "Enviar mensagem",
+    "validating": "A validar…",
+    "validatingFeedback": "A validar os dados…",
+    "sending": "A enviar…",
+    "sendingFeedback": "A enviar a sua mensagem…",
+    "success": "A sua mensagem foi aceite pelo serviço de email. Obrigado pelo contacto.",
+    "spamError": "A verificação do formulário falhou. Atualize a página e tente novamente. Os seus dados não foram enviados.",
+    "rateError": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+    "sendError": "Não foi possível confirmar o envio. Os seus dados foram preservados. Aguarde e tente novamente ou fale connosco pelo WhatsApp.",
+    "networkError": "Não foi possível confirmar o envio. Os seus dados foram preservados. Aguarde antes de tentar novamente.",
+    "noScript": "O formulário requer JavaScript. Para conversar com a equipa,",
+    "whatsappLink": "aceda ao WhatsApp",
+    "options": {
+      "buy": "Comprar um imóvel",
+      "sell": "Vender um imóvel",
+      "rent": "Arrendar um imóvel",
+      "about": "Conhecer a Horizonte Global",
+      "partners": "Parcerias",
+      "other": "Outros assuntos"
+    }
+  },
+  "validation": {
+    "invalidForm": "Confira os dados do formulário.",
+    "invalidField": "Confira o campo e respeite o limite de caracteres.",
+    "requiredName": "Indique o seu nome.",
+    "invalidInterest": "Selecione um interesse válido.",
+    "invalidEmail": "Indique um email válido.",
+    "invalidPhone": "Indique um telefone com indicativo (10 a 15 dígitos).",
+    "contactRequired": "Indique pelo menos um meio de contacto: email ou telefone.",
+    "requiredEmail": "Indique o seu email.",
+    "requiredPhone": "Indique o seu telefone."
+  },
+  "news": {
+    "title": "Receba as nossas\nnovidades.",
+    "description": "Deixe o seu email e acompanhe os próximos capítulos da Horizonte Global.",
+    "featured": "Novidades em destaque",
+    "previous": "Novidade anterior",
+    "next": "Próxima novidade",
+    "email": "O seu email",
+    "placeholder": "nome@exemplo.pt",
+    "submit": "Quero receber novidades",
+    "sending": "A enviar...",
+    "success": "Pronto! Já faz parte da nossa lista de novidades.",
+    "error": "Não foi possível enviar. Tente novamente.",
+    "privacy": "Ao enviar, concorda com a nossa",
+    "noScript": "Ative o JavaScript para enviar o seu email através do formulário.",
+    "slideAlt": "Studios Locanda: novo empreendimento no centro de Itaipava, em frente ao Horto. Estúdios e apartamentos de 30 a 50 m², vistas abertas e dois blocos.",
+    "invalidEmail": "Confira o email indicado e tente novamente.",
+    "unavailable": "A subscrição está temporariamente indisponível. Tente novamente mais tarde.",
+    "unconfirmed": "Não foi possível confirmar a sua subscrição. Tente novamente mais tarde.",
+    "saveError": "Não foi possível guardar o seu email. Tente novamente.",
+    "connectionError": "Não foi possível confirmar o envio. Verifique a sua ligação e tente novamente."
+  },
+  "team": {
+    "title": "A nossa equipa.",
+    "intro": "Um olhar atento. Uma conversa próxima. Novos horizontes, juntos.",
+    "eyebrow": "Pessoas em primeiro lugar",
+    "heading": "Perto de você,\nem cada etapa.",
+    "p1": "Na Horizonte Global, a confiança nasce da escuta e fortalece-se com presença. A nossa forma de trabalhar valoriza cada história e respeita o seu momento.",
+    "p2": "Conheça a nossa forma de acompanhar e converse com a equipa sobre o que faz sentido para si.",
+    "contact": "Fale com a equipa",
+    "profiles": "Conheça os perfis",
+    "illustrative": "perfis ilustrativos",
+    "portrait": "Retrato fictício de",
+    "instagram": "Instagram de",
+    "email": "Email de",
+    "phone": "Telefone de",
+    "marina": {
+      "role": "Relacionamento e acompanhamento",
+      "biography": "Acredita que uma boa relação começa quando há espaço para ouvir. A sua forma de acompanhar valoriza o tempo, as expectativas e a história de cada pessoa."
+    },
+    "rafael": {
+      "role": "Consultoria e acompanhamento",
+      "biography": "Valoriza o diálogo e a construção de confiança ao longo do caminho. Gosta de organizar a informação e apresentar possibilidades com tranquilidade e clareza."
+    },
+    "camila": {
+      "role": "Experiência e relacionamento",
+      "biography": "Acredita numa experiência simples e humana. A sua atenção está nos pequenos detalhes que ajudam cada pessoa a sentir-se ouvida e bem acompanhada."
+    },
+    "andre": {
+      "role": "Consultoria e ligações",
+      "biography": "Vê cada conversa como o início de uma relação. Valoriza a partilha de experiências, o respeito pelas diferentes histórias e a presença ao longo de cada decisão."
+    }
+  },
+  "seo": {
+    "homeTitle": "Imobiliária em Petrópolis e Itaipava | Horizonte Global",
+    "homeDescription": "Conheça a Horizonte Global Imóveis, com atuação em Petrópolis, Itaipava e Araras. Acompanhamento próximo para comprar, vender ou arrendar. Converse com a equipa.",
+    "contactTitle": "Contacto com a imobiliária | Horizonte Global",
+    "contactDescription": "Fale com a Horizonte Global Imóveis sobre compra, venda e arrendamento em Petrópolis, Itaipava e Araras. Contacto por WhatsApp, telefone ou email.",
+    "newsTitle": "Novidades em Itaipava e na serra | Horizonte Global",
+    "newsDescription": "Acompanhe as novidades da Horizonte Global Imóveis e conheça o empreendimento Studios Locanda em Itaipava. Deixe o seu email para receber novidades.",
+    "teamTitle": "Equipa | Horizonte Global",
+    "teamDescription": "Conheça a proposta de acompanhamento e relacionamento da equipa Horizonte Global. Página de apresentação com perfis ilustrativos.",
+    "previewTitle": "Pré-visualização da cena de entrada | Horizonte Global",
+    "imageAlt": "Casa na serra — Horizonte Global Imóveis"
+  }
+}

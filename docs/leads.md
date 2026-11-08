@@ -12,7 +12,7 @@ O Apps Script e a planilha ficam fora do repositório. O endpoint legado `/api/c
 - O envio sai diretamente do navegador, com `POST` e `JSON.stringify`, sem configurar headers ou `mode: no-cors`. O navegador atribui `text/plain;charset=UTF-8` ao corpo string, permitindo ler a resposta JSON sem preflight.
 - O componente `LeadAttribution`, montado no layout global dentro de `Suspense`, captura os três UTMs na chegada e nas navegações. Um novo conjunto explícito substitui a campanha anterior; uma URL sem UTMs preserva o conjunto da sessão.
 - A chave de sessão é `horizonte.leads.utm.v1`. A leitura e a escrita usam `try/catch`, com fallback em memória quando o armazenamento estiver bloqueado; o email não é gravado no armazenamento do navegador.
-- O honeypot fica fora da tela, sem `display:none`, excluído de leitores de tela e da navegação por Tab. Seu valor é encaminhado ao Apps Script, que aplica a regra anti-robô do contrato.
+- O campo auxiliar antispam fica fora da tela, excluído de leitores de tela, Tab e autofill. Assim como em Contato, está desabilitado para que navegadores e gerenciadores de senha não enviem valores ocultos acidentalmente. O payload mantém `website: ''`, preservando o contrato do Apps Script. A proteção antispam adicional continua dependendo do script externo; o campo desabilitado não é uma barreira contra bots que chamam o endpoint diretamente.
 - Um bloqueio por referência impede envios concorrentes antes mesmo da atualização visual do botão. O email permanece no campo em caso de erro; só é limpo após `ok: true`, incluindo respostas com `repetido: true`.
 - Há timeout de 20 segundos e nenhuma repetição automática do POST. Erros HTTP, JSON inválido e ausência de configuração não produzem sucesso fictício.
 

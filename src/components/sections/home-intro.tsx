@@ -6,10 +6,13 @@ import { HomeIntroScene } from './home-intro-scene';
 import { useAmbientAudio } from '@/hooks/use-ambient-audio';
 import { introConfig } from '@/lib/intro-config';
 import { brandLogos } from '@/lib/site';
+import { useCopy } from '@/i18n/copy';
+import { Lines } from '@/components/ui/lines';
 
 type Phase = 'boot' | 'entry' | 'transition' | 'complete';
 
 export function HomeIntro({ children }: { children: ReactNode }) {
+  const copy = useCopy().intro;
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -231,17 +234,17 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       <div className="home-intro-entry__panel">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="home-intro-entry__logo" src={brandLogos.dark} width="2720" height="1814" alt="Horizonte Global Imóveis" />
-        <p className="eyebrow">Um lugar. Um novo começo.</p>
-        <h2 id="intro-heading">Entre no seu<br />novo horizonte.</h2>
-        <p className="home-intro-entry__description">Deixe a paisagem se revelar.</p>
-        <button type="button" className="button button--primary" disabled={(!ready && !imageError) || phase === 'transition'} aria-busy={!ready && !imageError} onClick={enter}>Venha viver essa experiência</button>
-        {!ready && !imageError && <p role="status" className="home-intro-entry__status">Preparando a paisagem…</p>}
-        {imageError && <p role="status" className="home-intro-entry__error">A paisagem não carregou. Continue para acessar a home.</p>}
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h2 id="intro-heading"><Lines text={copy.title} /></h2>
+        <p className="home-intro-entry__description">{copy.description}</p>
+        <button type="button" className="button button--primary" disabled={(!ready && !imageError) || phase === 'transition'} aria-busy={!ready && !imageError} onClick={enter}>{copy.enter}</button>
+        {!ready && !imageError && <p role="status" className="home-intro-entry__status">{copy.loading}</p>}
+        {imageError && <p role="status" className="home-intro-entry__error">{copy.imageError}</p>}
       </div>
     </div>
     <div ref={contentRef} className="home-experience__content" inert={phase === 'entry' || phase === 'transition'}>{children}</div>
     <audio ref={sound.audioRef} src={introConfig.audio} preload="none" loop />
-    {phase === 'complete' && <div className="intro-sound-control"><button type="button" className="intro-sound-control__button" disabled={!ready} aria-pressed={!sound.muted} aria-label={sound.muted ? 'Ativar som ambiente' : 'Desativar som ambiente'} title={sound.muted ? 'Ativar som ambiente' : sound.playing ? 'Desativar som ambiente' : 'Som pausado durante a rolagem'} onClick={() => { if (sound.muted) window.scrollTo({ top: 0, behavior: 'instant' }); sound.setMuted(!sound.muted); }}><SoundIcon active={sound.playing} /></button><span role="status" className="intro-sound-control__status">{sound.error ? 'O som não carregou. Toque para tentar novamente.' : sound.loading ? 'Carregando som…' : ''}</span></div>}
+    {phase === 'complete' && <div className="intro-sound-control"><button type="button" className="intro-sound-control__button" disabled={!ready} aria-pressed={!sound.muted} aria-label={sound.muted ? copy.soundOn : copy.soundOff} title={sound.muted ? copy.soundOn : sound.playing ? copy.soundOff : copy.soundPaused} onClick={() => { if (sound.muted) window.scrollTo({ top: 0, behavior: 'instant' }); sound.setMuted(!sound.muted); }}><SoundIcon active={sound.playing} /></button><span role="status" className="intro-sound-control__status">{sound.error ? copy.soundError : sound.loading ? copy.soundLoading : ''}</span></div>}
     <noscript><style>{`.home-experience__content{opacity:1!important;visibility:visible!important}.home-intro-entry{display:none!important}.home-experience .home-intro-scene{position:absolute;height:100svh}.home-experience .home-intro-scene__image{transform:scale(${introConfig.zoom});filter:none!important}`}</style></noscript>
   </div>;
 }
