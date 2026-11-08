@@ -1,0 +1,216 @@
+{
+  "common": {
+    "skip": "Skip to content",
+    "homeLabel": "Horizonte Global — home",
+    "portal": "Visit our property portal",
+    "whatsapp": "Chat on WhatsApp",
+    "privacy": "Privacy Policy",
+    "retry": "Try again",
+    "carousel": "carousel",
+    "previous": "Previous",
+    "next": "Next",
+    "of": "of",
+    "emptyTrap": "Leave this field empty"
+  },
+  "header": {
+    "home": "Home",
+    "team": "Team",
+    "contact": "Contact",
+    "news": "News",
+    "properties": "Properties",
+    "propertiesBrazil": "Properties in Brazil",
+    "propertiesPortugal": "Properties in Portugal",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "Select language",
+    "br": "Português do Brasil",
+    "pt": "Português de Portugal",
+    "en": "English"
+  },
+  "intro": {
+    "eyebrow": "A place. A new beginning.",
+    "title": "Step into your\nnew horizon.",
+    "description": "Let the landscape unfold.",
+    "enter": "Experience a new horizon",
+    "loading": "Preparing the landscape…",
+    "imageError": "The landscape could not load. Continue to the home page.",
+    "soundOn": "Enable ambient sound",
+    "soundOff": "Mute ambient sound",
+    "soundPaused": "Sound paused while scrolling",
+    "soundError": "Sound could not load. Tap to try again.",
+    "soundLoading": "Loading sound…",
+    "preview": "Preview of the home page opening scene"
+  },
+  "hero": {
+    "eyebrow": "Horizonte Global · Real estate in Petrópolis and Itaipava",
+    "title": "Your new horizon\nstarts here.",
+    "description": "Buy, sell or rent a property in the mountains.\nTalk to a team that knows the region and listens to you.",
+    "contact": "Talk to our team",
+    "properties": "Find your property"
+  },
+  "about": {
+    "title": "Who we are",
+    "lead": "More than properties,\nwe connect people with new horizons.",
+    "intro": "We are Horizonte Global Imóveis. We help people buy, sell and rent property in Petrópolis, Itaipava and Araras, in the mountains of Rio de Janeiro. Our approach starts with listening and caring about each person.",
+    "valuesLabel": "How we work",
+    "care": "Personal attention",
+    "region": "Local knowledge",
+    "security": "Strategy and care",
+    "history": "Discover our story",
+    "p1": "We began with a mission to offer a personal, transparent and efficient service, combining technology, modern market strategies and in-depth knowledge of the region.",
+    "p2": "Every person has a different story. We start by listening, understanding your needs and respecting your goals.",
+    "p3": "We aim to build lasting relationships through clear information, attention to detail and support at every stage.",
+    "p4": "We believe a new horizon begins with an informed choice. We are here to help you make decisions with clarity, care and professional support.",
+    "motto": "Your new horizon starts here.",
+    "teamAlt": "The Horizonte Global team at their office"
+  },
+  "pillars": {
+    "eyebrow": "Our way of working",
+    "title": "Trust, in every detail.",
+    "label": "What makes Horizonte Global different",
+    "previous": "Previous value",
+    "next": "Next value",
+    "drag": "Swipe to discover",
+    "escuta": {
+      "title": "Listen before advising.",
+      "description": "Every story has its own pace. We start by getting to know you and what matters at this stage of your life."
+    },
+    "regiao": {
+      "title": "Know the place.",
+      "description": "The mountains of Rio de Janeiro are part of our story. Our connection with the region shapes our perspective."
+    },
+    "clareza": {
+      "title": "Communicate clearly.",
+      "description": "Open conversations, accessible information and attention to detail help us build trust."
+    },
+    "presenca": {
+      "title": "Be there.",
+      "description": "Relationships grow through everyday contact, availability and personal support."
+    }
+  },
+  "cta": {
+    "eyebrow": "Your next chapter",
+    "title": "Every new horizon\nstarts with you.",
+    "description": "Looking to buy, sell or rent?\nTell us what you need and talk to our team."
+  },
+  "footer": {
+    "channels": "Our channels",
+    "portal": "Horizonte Global property portal",
+    "rights": "All rights reserved.",
+    "motto": "People. Trust. New horizons.",
+    "postal": "Postal code"
+  },
+  "contact": {
+    "title": "A good conversation.\nA new horizon.",
+    "description": "Looking to buy, sell or rent in Petrópolis, Itaipava or Araras? Chat on WhatsApp or send us a message using the form below.",
+    "direct": "Chat directly on WhatsApp",
+    "eyebrow": "Get in touch",
+    "heading": "Let's talk.",
+    "rule": "Fields marked * are required. Please provide your email address and phone number.",
+    "name": "Your name",
+    "email": "Email *",
+    "phone": "Phone *",
+    "interest": "Interest",
+    "select": "Choose an option",
+    "message": "Your message",
+    "placeholder": "How can we help?",
+    "privacy": "Your message will be sent by email to respond to your enquiry. You will not be automatically subscribed to marketing. Read our",
+    "submit": "Send message",
+    "validating": "Checking…",
+    "validatingFeedback": "Checking your details…",
+    "sending": "Sending…",
+    "sendingFeedback": "Sending your message…",
+    "success": "Your message has been accepted by the email service. Thank you for getting in touch.",
+    "spamError": "The form check failed. Refresh the page and try again. Your details have not been sent.",
+    "rateError": "Too many attempts. Please wait a few minutes and try again.",
+    "sendError": "We could not confirm the send. Your details have been kept. Please wait and try again, or contact us on WhatsApp.",
+    "networkError": "We could not confirm the send. Your details have been kept. Please wait before trying again.",
+    "noScript": "This form requires JavaScript. To contact our team,",
+    "whatsappLink": "open WhatsApp",
+    "options": {
+      "buy": "Buy a property",
+      "sell": "Sell a property",
+      "rent": "Rent a property",
+      "about": "Learn about Horizonte Global",
+      "partners": "Partnerships",
+      "other": "Other enquiries"
+    }
+  },
+  "validation": {
+    "invalidForm": "Please check the form details.",
+    "invalidField": "Please check this field and respect the character limit.",
+    "requiredName": "Please enter your name.",
+    "invalidInterest": "Please choose a valid interest.",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidPhone": "Please enter a phone number with area code (10 to 15 digits).",
+    "contactRequired": "Please provide at least one contact method: email or phone.",
+    "requiredEmail": "Please enter your email address.",
+    "requiredPhone": "Please enter your phone number."
+  },
+  "news": {
+    "title": "Stay up to date\nwith our news.",
+    "description": "Leave your email to follow the next chapters of Horizonte Global.",
+    "featured": "Featured news",
+    "previous": "Previous news item",
+    "next": "Next news item",
+    "email": "Your email",
+    "placeholder": "you@example.com",
+    "submit": "Keep me updated",
+    "sending": "Sending...",
+    "success": "You're on our news list. Thank you!",
+    "error": "We could not send your request. Please try again.",
+    "privacy": "By submitting, you agree to our",
+    "noScript": "Enable JavaScript to submit your email using this form.",
+    "slideAlt": "Studios Locanda: a new development in central Itaipava, opposite Horto. Studios and apartments from 30 to 50 m², open views and two blocks.",
+    "invalidEmail": "Please check your email address and try again.",
+    "unavailable": "Sign-up is temporarily unavailable. Please try again later.",
+    "unconfirmed": "We could not confirm your sign-up. Please try again later.",
+    "saveError": "We could not save your email. Please try again.",
+    "connectionError": "We could not confirm your request. Check your connection and try again."
+  },
+  "team": {
+    "title": "Our team.",
+    "intro": "An attentive approach. A personal conversation. New horizons, together.",
+    "eyebrow": "People first",
+    "heading": "By your side,\nat every stage.",
+    "p1": "At Horizonte Global, trust starts with listening and grows through personal support. We value each person's story and respect their circumstances.",
+    "p2": "Discover our approach and talk to the team about what matters to you.",
+    "contact": "Talk to the team",
+    "profiles": "Meet the profiles",
+    "illustrative": "illustrative profiles",
+    "portrait": "Fictional portrait of",
+    "instagram": "Instagram for",
+    "email": "Email for",
+    "phone": "Phone for",
+    "marina": {
+      "role": "Client relationships and service",
+      "biography": "Believes good relationships begin with room to listen. Her approach respects each person's time, expectations and story."
+    },
+    "rafael": {
+      "role": "Advice and support",
+      "biography": "Values conversation and building trust along the way. He organises information and presents possibilities calmly and clearly."
+    },
+    "camila": {
+      "role": "Client experience and relationships",
+      "biography": "Believes in a simple, personal experience. She focuses on the small details that help people feel heard and supported."
+    },
+    "andre": {
+      "role": "Advice and connections",
+      "biography": "Sees every conversation as the beginning of a relationship. He values shared experience, different perspectives and support throughout each decision."
+    }
+  },
+  "seo": {
+    "homeTitle": "Real estate in Petrópolis and Itaipava | Horizonte Global",
+    "homeDescription": "Meet Horizonte Global Imóveis in Petrópolis, Itaipava and Araras. Personal support to buy, sell or rent a property. Talk to our team.",
+    "contactTitle": "Contact our real estate team | Horizonte Global",
+    "contactDescription": "Contact Horizonte Global Imóveis about buying, selling or renting in Petrópolis, Itaipava and Araras. Reach us by WhatsApp, phone or email.",
+    "newsTitle": "News from Itaipava and the mountains | Horizonte Global",
+    "newsDescription": "Follow Horizonte Global Imóveis news and discover Studios Locanda in Itaipava. Sign up for our email updates.",
+    "teamTitle": "Our team | Horizonte Global",
+    "teamDescription": "Discover the Horizonte Global team's approach to service and relationships. This presentation uses illustrative profiles.",
+    "previewTitle": "Opening scene preview | Horizonte Global",
+    "imageAlt": "A home in the mountains — Horizonte Global Imóveis"
+  }
+}

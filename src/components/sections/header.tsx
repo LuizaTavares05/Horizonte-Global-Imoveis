@@ -3,18 +3,19 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { brandLogos, navigation, resolveNavigationHref, site } from '@/lib/site';
-import { ButtonLink } from '@/components/ui/button-link';
-import { useHomeSurface } from '@/components/theme/home-theme';
-import { useInternalTheme } from '@/components/theme/internal-theme';
+import { brandLogos, navigation, resolveNavigationHref } from '@/lib/site';
+import { useCopy, useLocaleHref } from '@/i18n/copy';
+import { internalPathname } from '@/i18n/routing';
+import { LanguageSwitcher } from './language-switcher';
+import { PropertiesMenu } from './properties-menu';
 
-export function Header({ solid = false }: { solid?: boolean }) {
-  const pathname = usePathname();
+export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; surface?: 'light' | 'dark' }) {
+  const pathname = internalPathname(usePathname());
+  const copy = useCopy();
+  const href = useLocaleHref();
+  const labels = [copy.header.home, copy.header.team, copy.header.contact, copy.header.news];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const homeSurface = useHomeSurface();
-  const internalSurface = useInternalTheme();
-  const surface = internalSurface ? 'light' : homeSurface;
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -41,9 +42,9 @@ export function Header({ solid = false }: { solid?: boolean }) {
     return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', outside); };
   }, [open]);
 
-  return <header data-surface={surface} className={`header ${solid || scrolled || open ? 'header--solid' : ''}`}>
+  return <header data-surface={surface} className={`header ${solid || scrolled ? 'header--solid' : ''}`}>
     <div className="header__inner container">
-      <a href="/" className="brand" aria-label="Horizonte Global Imóveis — início">
+      <a href={href('/#home-hero')} className="brand" aria-label={copy.common.homeLabel}>
         <span className="brand__artwork" aria-hidden="true">
           {/* Official transparent variants; their internal colors are unchanged. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -52,15 +53,14 @@ export function Header({ solid = false }: { solid?: boolean }) {
           <img className="brand__logo brand__logo--light" src={brandLogos.light} width="2720" height="1814" alt="" />
         </span>
       </a>
-      <nav className="desktop-nav" aria-label="Navegação principal">
-        {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>)}
+      <nav className="desktop-nav" aria-label={copy.header.mainNav}>
+        {navigation.map((item, index) => <Link key={item.href} href={href(resolveNavigationHref(item.href))} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined}>{labels[index]}</Link>)}
       </nav>
-      <ButtonLink href={site.contact} className="header__contact" arrow={false}>Fale com a gente</ButtonLink>
+      <div className="header__actions"><PropertiesMenu /><LanguageSwitcher /></div>
       <details ref={menu} className="mobile-menu" onToggle={event => setOpen(event.currentTarget.open)}>
-        <summary aria-label={open ? 'Fechar menu' : 'Abrir menu'}><span /><span /><span /></summary>
-        <nav aria-label="Navegação mobile">
-          {navigation.map(item => <Link key={item.label} href={resolveNavigationHref(item.href)} scroll aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{item.label}</Link>)}
-          <a href={site.contact}>Fale com a gente <span aria-hidden="true">↗</span></a>
+        <summary aria-label={open ? copy.header.close : copy.header.open}><span /><span /><span /></summary>
+        <nav aria-label={copy.header.mobileNav}>
+          {navigation.map((item, index) => <Link key={item.href} href={href(resolveNavigationHref(item.href))} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{labels[index]}</Link>)}
         </nav>
       </details>
     </div>

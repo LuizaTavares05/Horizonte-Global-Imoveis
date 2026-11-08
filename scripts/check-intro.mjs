@@ -15,9 +15,11 @@ try {
   let id = 0;
   const pending = new Map();
   const exceptions = [];
+  const contactRequests = [];
   socket.onmessage = event => {
     const message = JSON.parse(event.data);
     if (message.method === 'Runtime.exceptionThrown') exceptions.push(message.params.exceptionDetails);
+    if (message.method === 'Fetch.requestPaused') contactRequests.push(message.params);
     if (message.id) { const callback = pending.get(message.id); pending.delete(message.id); message.error ? callback.reject(message.error) : callback.resolve(message.result); }
   };
   const send = (method, params = {}) => new Promise((resolve, reject) => { const current = ++id; pending.set(current, { resolve, reject }); socket.send(JSON.stringify({ id: current, method, params })); });
@@ -118,6 +120,47 @@ try {
   if (!noScript.visible || !noScript.notInert || !noScript.entryHidden) throw new Error(`Fallback sem JS inválido: ${JSON.stringify(noScript)}`);
   results.push({ noScript });
   await send('Emulation.setScriptExecutionDisabled', { value: false });
+  // Intercept every contact request: never reach the SMTP backend during browser tests.
+  await send('Fetch.enable', { patterns: [{ urlPattern: '*api/contact*', requestStage: 'Request' }] });
+  const fulfillContact = async status => {
+    const paused = contactRequests.shift();
+    if (!paused) throw new Error('Request de contato não interceptado.');
+    await send('Fetch.fulfillRequest', { requestId: paused.requestId, responseCode: status,
+      responseHeaders: [{ name: 'Content-Type', value: 'application/json' }],
+      body: Buffer.from(JSON.stringify(status === 202 ? { ok: true } : { error: 'Falha de teste' })).toString('base64') });
+  };
+  for (const width of [1440, 390, 320]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 });
+    await send('Page.navigate', { url: `${baseUrl}/contato#conteudo` });
+    await wait("!!document.querySelector('.inquiry-form button:not(:disabled)')");
+    const contact = await evaluate("(()=>{const f=document.querySelector('.inquiry-form');const direct=document.querySelector('.service-page__heading a');return{overflow:document.documentElement.scrollWidth>innerWidth,direct:direct?.href,emailRequired:f.elements.email.required,phoneRequired:f.elements.phone.required};})()");
+    if (contact.overflow || !contact.direct?.startsWith('https://wa.me/') || !contact.emailRequired || !contact.phoneRequired) throw new Error(`Contato inválido: ${JSON.stringify(contact)}`);
+    if (!await evaluate("document.querySelector('#inquiry-contact-check').disabled && document.querySelector('#inquiry-contact-check').autocomplete==='off' && !document.querySelector('[name=website]')")) throw new Error('Honeypot sem proteção contra autofill.');
+    await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.name.value='Teste local';f.elements.interest.value='buy';f.elements.contact_check.value='autofill';f.requestSubmit();return true;})()");
+    await wait("document.querySelector('#inquiry-feedback').textContent.includes('Informe seu email.')");
+    if (!await evaluate("document.activeElement.id==='inquiry-email'")) throw new Error('Erro de contato não recebeu foco.');
+    await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.email.value='teste@example.com';f.requestSubmit();return true;})()");
+    await wait("document.querySelector('#inquiry-feedback').textContent.includes('Informe seu telefone.')");
+    if (!await evaluate("document.activeElement.id==='inquiry-phone'")) throw new Error('Erro de telefone não recebeu foco.');
+    await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.phone.value='(24) 99329-2162';f.requestSubmit();return true;})()");
+    for (let attempt = 0; !contactRequests.length && attempt < 50; attempt++) await new Promise(resolve => setTimeout(resolve, 100));
+    if (!await evaluate("document.querySelector('.inquiry-form button').disabled")) throw new Error('Envio não bloqueou botão.');
+    await evaluate("document.querySelector('.inquiry-form').requestSubmit(); true");
+    if (contactRequests.length !== 1) throw new Error('Submissão duplicada.');
+    if (JSON.parse(contactRequests[0].request.postData).website !== '') throw new Error('Campo antispam preenchido em submissão legítima.');
+    await fulfillContact(202);
+    await wait("document.querySelector('#inquiry-feedback').textContent.includes('aceita pelo serviço de email')");
+    if (!await evaluate("document.querySelector('#inquiry-name').value===''")) throw new Error('Confirmação não limpou campos.');
+    await capture(`contact-${width}`);
+    results.push({ contactViewport: width, directWhatsApp: true, requiredEmailAndPhone: true, contactValidationAndFocus: true, smtpMocked: true, fieldsResetAfterConfirmation: true, overflow: contact.overflow });
+  }
+  await evaluate("(()=>{const f=document.querySelector('.inquiry-form');f.elements.name.value='Teste de falha';f.elements.email.value='teste@example.com';f.elements.phone.value='(24) 99329-2162';f.elements.interest.value='other';f.requestSubmit();return true;})()");
+  for (let attempt = 0; !contactRequests.length && attempt < 50; attempt++) await new Promise(resolve => setTimeout(resolve, 100));
+  await fulfillContact(503);
+  await wait("document.querySelector('#inquiry-feedback').textContent.includes('Não foi possível confirmar')");
+  if (!await evaluate("document.querySelector('#inquiry-name').value==='Teste de falha' && !document.querySelector('.inquiry-form button').disabled")) throw new Error('Falha não preservou dados e retry.');
+  results.push({ smtpFailurePreservesFields: true, noRealSmtpRequests: true });
+  await send('Fetch.disable');
   if (exceptions.length) throw new Error(`Exceções no navegador: ${JSON.stringify(exceptions)}`);
   await writeFile(path.join(directory, 'flow-results.json'), JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results, null, 2));

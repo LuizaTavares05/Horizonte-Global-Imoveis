@@ -1,0 +1,82 @@
+/* Header colors belong to its explicit surface prop, never to page themes. */
+.header[data-surface='dark'] {
+  --header-background: #3C0009;
+  --header-text: #F9EBDA;
+  --header-border: rgb(222 182 122 / 24%);
+  --header-active: rgb(222 182 122 / 20%);
+  --header-active-text: #F0D095;
+  --header-hover: rgb(222 182 122 / 12%);
+  --header-cta-background: rgb(249 235 218 / 8%);
+  --header-cta-hover: rgb(249 235 218 / 16%);
+  --header-cta-border: #CCA260;
+  color-scheme: dark;
+}
+.header[data-surface='light'] {
+  --header-background: #F9EBDA;
+  --header-text: #3C0009;
+  --header-border: rgb(60 0 9 / 16%);
+  --header-active: rgb(60 0 9 / 7%);
+  --header-active-text: #3C0009;
+  --header-hover: rgb(60 0 9 / 7%);
+  --header-cta-background: rgb(60 0 9 / 8%);
+  --header-cta-hover: rgb(60 0 9 / 18%);
+  --header-cta-border: #B78859;
+  color-scheme: light;
+}
+.header[data-surface] {
+  --color-navigation-active-background: var(--header-active);
+  --color-navigation-active-text: var(--header-active-text);
+  background: var(--header-background);
+  color: var(--header-text);
+  border-color: var(--header-border);
+  backdrop-filter: none;
+}
+.header[data-surface='dark']:not(.header--solid) { background: linear-gradient(rgb(0 0 0 / 30%), transparent); border-color: transparent; }
+.header[data-surface] :is(.desktop-nav, .mobile-menu nav) a[aria-current='page'] { background: var(--header-active); color: var(--header-active-text); }
+.header[data-surface] :is(.desktop-nav, .mobile-menu nav) a:is(:hover, :focus-visible) { background: var(--header-hover); color: var(--header-text); }
+.header[data-surface] :is(a, summary).header__contact { background: var(--header-cta-background); color: var(--header-text); border-color: var(--header-cta-border); backdrop-filter: blur(12px); }
+.header[data-surface] :is(a, summary).header__contact:is(:hover, :focus-visible) { background: var(--header-cta-hover); color: var(--header-text); border-color: var(--header-cta-border); }
+.header[data-surface] .mobile-menu nav { background: var(--header-background); color: var(--header-text); border-color: var(--header-border); }
+.header .mobile-menu { position: relative; }
+.header[data-surface] .mobile-menu > nav { inset-inline: auto 0; top: calc(100% + 12px); width: min(230px, calc(100vw - var(--page-gutter) * 2)); padding: 8px; border: 1px solid var(--header-border); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / 20%); max-height: calc(100dvh - var(--header-height) - 24px); }
+.header[data-surface] .mobile-menu summary { background: var(--header-cta-background); color: var(--header-text); border-color: var(--header-cta-border); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.header[data-surface] .mobile-menu summary:is(:hover, :focus-visible) { background: var(--header-cta-hover); }
+.header[data-surface] :focus-visible { outline-color: var(--header-text); }
+.header__actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+@media (min-width: 1201px) {
+  .header__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .header__inner > .brand { justify-self: start; width: var(--header-logo-width); }
+  .header__inner > .desktop-nav { justify-self: center; }
+  .header__inner > .header__actions { justify-self: end; margin-left: 0; }
+}
+.language-switcher, .properties-menu { position: relative; flex-shrink: 0; }
+.properties-menu > summary { cursor: pointer; list-style: none; }
+.language-switcher summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; overflow: hidden; background: var(--header-cta-background); border: 1px solid var(--header-cta-border); border-radius: 50%; cursor: pointer; list-style: none; }
+.language-switcher summary::-webkit-details-marker, .properties-menu > summary::-webkit-details-marker { display: none; }
+.language-switcher img { display: block; width: 24px; height: 16px; border-radius: 2px; object-fit: cover; }
+.language-switcher summary > img { width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+.language-switcher nav, .properties-menu nav { position: absolute; right: 0; top: calc(100% + 12px); z-index: 60; min-width: 230px; padding: 8px; border: 1px solid var(--header-border); border-radius: 12px; background: var(--header-background); color: var(--header-text); box-shadow: 0 12px 32px rgb(0 0 0 / 20%); }
+.header:not(.header--solid) :is(.language-switcher, .properties-menu, .mobile-menu) > nav { background: var(--header-cta-background); border-color: var(--header-cta-border); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.language-switcher nav a, .properties-menu nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 6px; color: var(--header-text); font-size: .8125rem; font-weight: 500; }
+.properties-menu nav a { justify-content: space-between; }
+.language-switcher nav a:is(:hover, :focus-visible), .properties-menu nav a:is(:hover, :focus-visible) { background: var(--header-hover); color: var(--header-text); }
+.language-switcher nav a[aria-current] { background: var(--header-active); color: var(--header-active-text); }
+@media (max-width: 1000px) {
+  .header__actions { gap: 6px; }
+  .header[data-surface] .header__actions .header__contact { display: inline-flex; min-height: 42px; padding: 8px 12px; font-size: .75rem; }
+}
+@media (max-width: 500px) {
+  .header__inner { gap: 8px; }
+  .header .brand { flex-basis: 140px; }
+  .header .brand img { width: 100%; }
+  .header[data-surface] .header__actions .header__contact { padding: 8px; font-size: .6875rem; }
+  .language-switcher summary { width: 40px; height: 40px; }
+  .header .mobile-menu { flex: 0 0 auto; }
+  .header .mobile-menu summary { width: 44px; min-width: 44px; height: 44px; flex-shrink: 0; }
+  .language-switcher nav { right: -48px; }
+  .properties-menu nav { right: calc(-48px - 40px - 6px); }
+}
+@media (max-width: 360px) {
+  .header__inner { width: calc(100% - 24px); gap: 4px; }
+  .header .brand { flex-basis: 116px; }
+}

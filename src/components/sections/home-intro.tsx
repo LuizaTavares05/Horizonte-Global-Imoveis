@@ -6,10 +6,20 @@ import { HomeIntroScene } from './home-intro-scene';
 import { useAmbientAudio } from '@/hooks/use-ambient-audio';
 import { introConfig } from '@/lib/intro-config';
 import { brandLogos } from '@/lib/site';
+import { useCopy } from '@/i18n/copy';
+import { useLocale } from 'next-intl';
+import { useRouter } from 'next/navigation';
+import { locales, localizedHref, type Locale } from '@/i18n/routing';
 
 type Phase = 'boot' | 'entry' | 'transition' | 'complete';
+const pendingLanguageKey = 'horizonte.intro.pending-language';
+let pendingLanguage: Locale | null = null;
 
 export function HomeIntro({ children }: { children: ReactNode }) {
+  const { intro: copy, header: languageCopy } = useCopy();
+  const locale = useLocale() as Locale;
+  const router = useRouter();
+  const [switchingLanguage, setSwitchingLanguage] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -50,6 +60,12 @@ export function HomeIntro({ children }: { children: ReactNode }) {
     root.style.setProperty('--intro-scrollbar-width', `${scrollbarWidth}px`);
     const context = gsap.context(() => {}, root);
     contextRef.current = context;
+    let enterAfterLoading = pendingLanguage === locale;
+    try { enterAfterLoading ||= sessionStorage.getItem(pendingLanguageKey) === locale; } catch { /* In-memory intent works when storage is blocked. */ }
+    const clearLanguageIntent = () => {
+      if (pendingLanguage === locale) pendingLanguage = null;
+      try { if (sessionStorage.getItem(pendingLanguageKey) === locale) sessionStorage.removeItem(pendingLanguageKey); } catch { /* Optional persistence. */ }
+    };
     const unlock = () => {
       if (!locked) return;
       document.documentElement.style.overflow = saved.htmlOverflow;
@@ -79,6 +95,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
     }
 
     function finish(focus = false) {
+      clearLanguageIntent();
       breathRef.current?.kill();
       timelineRef.current?.kill();
       context.add(() => {
@@ -97,7 +114,15 @@ export function HomeIntro({ children }: { children: ReactNode }) {
     fitScene();
     let seen = false;
     try { seen = sessionStorage.getItem(introConfig.sessionKey) === '1'; } catch { /* Continue without persistence. */ }
-    if (seen) finish();
+    // A direct section link (including from Contact) should reach its content
+    // even when this is the visitor's first landing-page visit.
+    let section: HTMLElement | null = null;
+    try { section = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch { /* Ignore malformed URL fragments. */ }
+    const sectionEntry = section && section.id !== 'home-hero' ? section : null;
+    if (seen || sectionEntry) {
+      finish();
+      if (sectionEntry) requestAnimationFrame(() => { if (!disposed) sectionEntry.scrollIntoView({ behavior: 'instant' }); });
+    }
     else {
       // Reserve space inside the content, rather than a painted root gutter.
       // The fixed photograph keeps covering the complete viewport throughout.
@@ -122,13 +147,14 @@ export function HomeIntro({ children }: { children: ReactNode }) {
         if (disposed) return;
         readyRef.current = true;
         setReady(true);
+        if (enterAfterLoading && phaseRef.current === 'entry') { clearLanguageIntent(); playEntry(); return; }
         if (phaseRef.current !== 'entry' || reduced.matches) return;
         context.add(() => {
           breathRef.current = gsap.fromTo(image, { scale: introConfig.breathScale, willChange: 'transform' }, { scale: 1, duration: introConfig.timing.breath, ease: 'sine.out', onComplete: () => gsap.set(image, { clearProps: 'willChange' }) });
         });
       });
     };
-    photo.onerror = () => { if (!disposed) setImageError(true); };
+    photo.onerror = () => { if (!disposed) { setImageError(true); if (enterAfterLoading) finish(true); } };
     photo.src = introConfig.image;
     const resize = () => { fitScene(); if (phaseRef.current === 'transition') finish(true); };
     const heroObserver = new ResizeObserver(resize);
@@ -172,9 +198,18 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       reduced.removeEventListener('change', preferenceChange);
       document.removeEventListener('keydown', keyboard);
     };
-  }, [sound.setMuted]);
+  }, [sound.setMuted, locale]);
 
-  function enter() {
+  function enter(language: Locale) {
+    if (phaseRef.current !== 'entry' || switchingLanguage || (!readyRef.current && !imageError)) return;
+    if (language === locale) { playEntry(); return; }
+    pendingLanguage = language;
+    try { sessionStorage.setItem(pendingLanguageKey, language); } catch { /* Keep the language intent in memory. */ }
+    setSwitchingLanguage(true);
+    router.replace(localizedHref(language, '/') + window.location.search + window.location.hash, { scroll: false });
+  }
+
+  function playEntry() {
     if (phaseRef.current !== 'entry') return;
     if (imageError) { finishRef.current(true); return; }
     if (!readyRef.current) return;
@@ -219,21 +254,18 @@ export function HomeIntro({ children }: { children: ReactNode }) {
   return <div ref={rootRef} className="home-experience" data-intro-phase={phase} data-intro-ready={ready || imageError} style={{ '--zoom': introConfig.zoom, '--intro-initial-blur': `${introConfig.initialBlur}px` } as CSSProperties}>
     <link rel="preload" as="image" href={introConfig.image} />
     <HomeIntroScene sceneRef={sceneRef} imageRef={imageRef} vignetteRef={vignetteRef} />
-    <div ref={entryRef} className="home-intro-entry" role={phase === 'entry' || phase === 'transition' ? 'dialog' : undefined} aria-modal={phase === 'entry' || phase === 'transition' ? true : undefined} aria-labelledby="intro-heading" aria-hidden={phase === 'complete'}>
+    <div ref={entryRef} className="home-intro-entry" role={phase === 'entry' || phase === 'transition' ? 'dialog' : undefined} aria-modal={phase === 'entry' || phase === 'transition' ? true : undefined} aria-label={languageCopy.language} aria-hidden={phase === 'complete'}>
       <div className="home-intro-entry__panel">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="home-intro-entry__logo" src={brandLogos.dark} width="2720" height="1814" alt="Horizonte Global Imóveis" />
-        <p className="eyebrow">Um lugar. Um novo começo.</p>
-        <h2 id="intro-heading">Entre no seu<br />novo horizonte.</h2>
-        <p className="home-intro-entry__description">Deixe a paisagem se revelar.</p>
-        <button type="button" className="button button--primary" disabled={(!ready && !imageError) || phase === 'transition'} aria-busy={!ready && !imageError} onClick={enter}>Venha viver essa experiência</button>
-        {!ready && !imageError && <p role="status" className="home-intro-entry__status">Preparando a paisagem…</p>}
-        {imageError && <p role="status" className="home-intro-entry__error">A paisagem não carregou. Continue para acessar a home.</p>}
+        <div className="home-intro-entry__languages" aria-label={languageCopy.language}>
+          {locales.map(language => <button key={language} type="button" lang={language} aria-label={language === 'pt-BR' ? languageCopy.br : language === 'pt-PT' ? languageCopy.pt : languageCopy.en} className="button button--primary" disabled={(!ready && !imageError) || phase === 'transition' || switchingLanguage} aria-busy={(!ready && !imageError) || switchingLanguage} onClick={() => enter(language)}>{language === 'pt-BR' ? 'BR' : language === 'pt-PT' ? 'PT' : 'EN'}</button>)}
+        </div>
       </div>
     </div>
     <div ref={contentRef} className="home-experience__content" inert={phase === 'entry' || phase === 'transition'}>{children}</div>
     <audio ref={sound.audioRef} src={introConfig.audio} preload="none" loop />
-    {phase === 'complete' && <div className="intro-sound-control"><button type="button" className="intro-sound-control__button" disabled={!ready} aria-pressed={!sound.muted} aria-label={sound.muted ? 'Ativar som ambiente' : 'Desativar som ambiente'} title={sound.muted ? 'Ativar som ambiente' : sound.playing ? 'Desativar som ambiente' : 'Som pausado durante a rolagem'} onClick={() => { if (sound.muted) window.scrollTo({ top: 0, behavior: 'instant' }); sound.setMuted(!sound.muted); }}><SoundIcon active={sound.playing} /></button><span role="status" className="intro-sound-control__status">{sound.error ? 'O som não carregou. Toque para tentar novamente.' : sound.loading ? 'Carregando som…' : ''}</span></div>}
+    {phase === 'complete' && <div className="intro-sound-control"><button type="button" className="intro-sound-control__button" disabled={!ready} aria-pressed={!sound.muted} aria-label={sound.muted ? copy.soundOn : copy.soundOff} title={sound.muted ? copy.soundOn : sound.playing ? copy.soundOff : copy.soundPaused} onClick={() => { if (sound.muted) window.scrollTo({ top: 0, behavior: 'instant' }); sound.setMuted(!sound.muted); }}><SoundIcon active={sound.playing} /></button><span role="status" className="intro-sound-control__status">{sound.error ? copy.soundError : sound.loading ? copy.soundLoading : ''}</span></div>}
     <noscript><style>{`.home-experience__content{opacity:1!important;visibility:visible!important}.home-intro-entry{display:none!important}.home-experience .home-intro-scene{position:absolute;height:100svh}.home-experience .home-intro-scene__image{transform:scale(${introConfig.zoom});filter:none!important}`}</style></noscript>
   </div>;
 }

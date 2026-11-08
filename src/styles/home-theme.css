@@ -1,7 +1,8 @@
 /* One canvas for the entire home. Sections only declare activation points. */
-.home-theme { --home-canvas: var(--color-background-primary); --home-accent: var(--color-accent-primary); background-color: var(--home-canvas); color: var(--color-text-primary); transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out); }
+.home-theme { --home-canvas: var(--color-background-primary); --home-accent: var(--color-accent-primary); background-color: var(--home-canvas); color: var(--color-text-primary); transition: color 560ms var(--ease-out); }
 .home-theme[data-theme='light'] {
-  --home-canvas: var(--color-background-featured);
+  --color-background-featured: var(--color-background-light);
+  --home-canvas: var(--color-background-light);
   --home-accent: var(--color-text-on-featured);
   --color-text-primary: var(--color-text-on-featured);
   --color-text-secondary: var(--color-text-on-featured-muted);
@@ -9,29 +10,20 @@
   --color-surface-soft: rgb(60 0 9 / 4%);
   --color-navigation-hover: rgb(60 0 9 / 10%);
 }
-html[data-home-theme] body { transition: background-color 560ms var(--ease-out); }
 html[data-home-theme='dark'] body { background-color: var(--color-background-primary); }
-html[data-home-theme='light'] body { background-color: var(--color-background-featured); }
-.home-theme .home-experience { background: var(--home-canvas); color: inherit; transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out); }
+html[data-home-theme='light'] body { background-color: var(--color-background-light); }
+.home-theme .home-experience { background: var(--home-canvas); color: inherit; transition: color 560ms var(--ease-out); }
+/* Canvas and light atmosphere switch immediately with the active section. */
+.home-theme .home-experience::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--gradient-background-light); opacity: 0; }
+.home-theme[data-theme='light'] .home-experience::before { opacity: 1; }
 .home-theme .home-after-hero,
 .home-theme .home-experience .site-footer,
-.home-theme .sales-highlights,
 .home-theme .contact-cta { background: transparent; color: inherit; }
 .home-theme .eyebrow, .home-theme .text-link { color: var(--home-accent); }
-.home-theme .demo-notice__label { color: var(--home-accent); }
-.home-theme .property-card { transition: background-color 560ms var(--ease-out), color 560ms var(--ease-out), border-color 560ms var(--ease-out); }
-.home-theme :is(.eyebrow, .text-link, .demo-notice, .demo-notice__label, .property-card__location, .property-card__specs, .property-card__price, .property-card__price small, .intro__body p, .highlight-group__heading p, .sales-highlights__heading > p, .site-footer__institution p, .site-footer__columns h2, .site-footer__contact, .site-footer__bottom) { transition: color 560ms var(--ease-out), border-color 560ms var(--ease-out); }
+.home-theme :is(.eyebrow, .text-link, .site-footer__columns h2, .site-footer__contact, .site-footer__bottom) { transition: color 560ms var(--ease-out), border-color 560ms var(--ease-out); }
 .home-theme[data-theme='light'] .button--primary { background: var(--color-background-primary); color: var(--color-text-on-dark); }
-.home-theme[data-theme='light'] .property-card__open { background: var(--color-background-primary); color: var(--color-text-on-photo); }
 .home-theme[data-theme='light'] :focus-visible { outline-color: var(--color-text-on-featured); }
 .page-theme { min-height: 100svh; }
-.page-theme[data-theme='light'] { --color-background-elevated: color-mix(in srgb, var(--color-background-featured) 88%, white); }
-.page-theme[data-theme='light'] .service-page__heading .eyebrow,
-.page-theme[data-theme='light'] .property-submission legend { color: var(--color-text-on-featured); }
-.page-theme[data-theme='light'] .about-company__motto,
-.page-theme[data-theme='light'] .site-footer a:hover { color: var(--color-text-on-featured); }
-.home-theme .property-card__tag,
-.home-theme .image-caption,
 .home-theme .intro-sound-control__button,
 .home-theme .intro-sound-control__status { color: var(--color-text-on-photo); }
 /* Photograph overlays keep their own contrast while the page canvas changes. */

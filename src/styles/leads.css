@@ -1,0 +1,4 @@
+.newsletter-form { position: relative; }
+.newsletter-form__honeypot { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.newsletter-form__privacy { margin: 0; color: var(--text-secondary); font-size: .75rem; line-height: 1.6; }
+.newsletter-form__privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -6,6 +6,11 @@
 @import './home-theme.css';
 @import './services.css';
 @import './internal-themes.css';
+@import './brand-landing.css';
+@import './team.css';
+@import './footer.css';
+@import './header.css';
+@import './newsletter.css';
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 24px); overflow-x: clip; }
@@ -39,21 +44,11 @@ a:hover > .arrow { transform: translateX(3px); }
 .header[data-surface='dark'] .header__contact:is(:hover, :focus-visible) { border-color: var(--color-accent-light); }
 .mobile-menu { display: none; }
 .hero { min-height: 860px; min-height: max(820px, 100svh); position: relative; display: flex; flex-direction: column; isolation: isolate; background: var(--color-hero-background); }
-.hero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--color-hero-background); }
-.hero__media picture, .hero__media picture img { display: block; width: 100%; height: 100%; }
-.hero__media picture img { object-fit: cover; object-position: center 55%; }
-.hero__edge-blur { position: absolute; inset: -20px; backdrop-filter: blur(var(--hero-blur)); mask-image: radial-gradient(ellipse at 50% 48%, transparent 24%, black 88%), linear-gradient(transparent var(--header-height), black calc(var(--header-height) + 88px)); mask-composite: intersect; }
-.hero__vignette { position: absolute; inset: 0; background: linear-gradient(180deg, var(--color-hero-shade-edge) 0%, var(--color-hero-shade) 35%, var(--color-hero-shade-soft) 65%, var(--color-hero-background) 100%); }
-.hero-sound { position: absolute; top: calc(var(--header-height) + 16px); right: var(--page-gutter); z-index: 1; max-width: 240px; }
-.hero-sound__button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 10px 16px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); background: var(--color-control-glass); color: var(--color-text-primary); font: inherit; font-size: .75rem; cursor: pointer; transition: background-color var(--duration-fast), border-color var(--duration-fast); }
-.hero-sound__button:is(:hover, :focus-visible) { background: var(--color-navigation-hover); border-color: var(--color-accent-muted); }
-.hero-sound__button svg { width: 18px; height: 18px; flex-shrink: 0; }
-.hero-sound__status { display: block; margin-top: var(--space-2); font-size: .6875rem; color: var(--color-text-primary); }
-.hero-sound__status:empty { display: none; }
 .hero__content { text-align: center; padding-top: clamp(200px, 25vh, 290px); padding-bottom: 170px; }
 .eyebrow { margin: 0 0 var(--space-6); text-transform: uppercase; font-size: .6875rem; font-weight: 500; letter-spacing: .19em; }
 .hero h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 500; letter-spacing: -.025em; line-height: .98; text-wrap: balance; }
-.hero__description { margin: var(--space-8) auto 0; font-size: clamp(1rem, 1.35vw, 1.1875rem); line-height: 1.6; max-width: 35rem; color: var(--color-text-primary); }
+.hero .eyebrow { font-weight: 600; }
+.hero__description { margin: var(--space-8) auto 0; font-size: clamp(1rem, 1.35vw, 1.1875rem); font-weight: 500; line-height: 1.6; max-width: 35rem; color: var(--color-text-primary); }
 .hero__actions { display: flex; justify-content: center; gap: var(--space-3); margin-top: var(--space-8); animation: reveal var(--duration-reveal) var(--ease-out) both; }
 .hero .hero__actions .button { background: var(--color-hero-button-glass); color: var(--color-hero-button-text); border: 1px solid var(--color-hero-button-border); -webkit-backdrop-filter: blur(var(--hero-button-blur)); backdrop-filter: blur(var(--hero-button-blur)); }
 .hero .hero__actions .button:is(:hover, :focus-visible) { background: var(--color-hero-button-glass-hover); border-color: var(--color-hero-button-text); }
@@ -101,7 +96,6 @@ a:hover > .arrow { transform: translateX(3px); }
   .hero h1 { font-size: clamp(3.25rem, 12vw, 5rem); }
   .hero__description { font-size: 1rem; max-width: 22rem; margin-top: var(--space-6); }
   .hero__actions { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
-  .hero__media picture img { object-position: 57% center; }
   .hero__bottom { flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; padding-bottom: var(--space-5); font-size: .6875rem; }
   .hero__bottom p span { margin-inline: var(--space-2); }
   .intro { padding-block: calc(var(--space-18) / 2); }

@@ -6,6 +6,6 @@ export const company = {
   email: 'imoveis@horizonteglobalnegocios.com.br',
   address: 'Estrada do Contorno, Km 63, Loja 26, Bonsucesso, Itaipava, Petrópolis - RJ',
   postalCode: '25730-760',
-  description: 'A Horizonte Global Imóveis atua na intermediação de compra, venda e investimentos imobiliários no Brasil e em Portugal. Com atendimento personalizado, auxiliamos clientes na busca por apartamentos, casas, terrenos e oportunidades de investimento, oferecendo segurança, transparência e suporte em todas as etapas da negociação.',
-  regions: 'Nossa atuação abrange imóveis em Petrópolis, Itaipava e outras regiões estratégicas, além de oportunidades selecionadas em Portugal para clientes que desejam morar, investir ou diversificar seu patrimônio no mercado internacional.',
+  description: 'A Horizonte Global aproxima pessoas e novos caminhos. Nossa forma de trabalhar combina escuta, conhecimento regional e acompanhamento próximo, com transparência em cada conversa.',
+  regions: 'Nossas raízes estão na Região Serrana do Rio de Janeiro. De Petrópolis e Itaipava a novas conexões em Portugal, valorizamos as pessoas e a história de cada lugar.',
 } as const;

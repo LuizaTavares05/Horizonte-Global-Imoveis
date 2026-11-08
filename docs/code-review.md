@@ -1,32 +1,32 @@
-# Revisão estática e limpeza — 07/11/2026
+# Levantamento e limpeza do repositório
 
-Escopo: leitura do código, pesquisa de referências, comparação de arquivos por SHA-256 e inspeção do diff. Não foram executados scripts do projeto, npm, build, testes, navegador ou deploy. Os achados abaixo não foram reproduzidos em runtime.
+## Escopo
 
-## Pendências encontradas
+Revisão estática das rotas, imports dos componentes, dados, estilos, scripts, assets públicos e documentação versionada. Arquivos locais ignorados pelo Git, como `.env.local`, `.qa/`, `.next/`, `.npm-cache/` e `node_modules/`, não foram abertos nem alterados.
 
-| Prioridade | Arquivo | Evidência e efeito | Ação recomendada |
-| --- | --- | --- | --- |
-| P1 | `src/lib/site.ts`, `src/components/sections/site-footer.tsx` | Links apontam para `/anuncie`, `/contato`, `/favoritos`, `/comparar` e `/politica-privacidade`, mas essas rotas não existem no projeto. Ao substituir o site no mesmo domínio, podem deixar de funcionar. | Definir destinos e migração antes do deploy. |
-| P1 | `src/components/sections/home-intro.tsx:121`, `src/styles/intro.css:20` | A entrada aguarda `photo.decode()` e `document.fonts.ready`; o painel permanece oculto enquanto não estiver pronto. Não há timeout para uma requisição que permaneça pendente. Escape é o escape de teclado implementado. | Propor fallback para carregamento demorado e acesso independente ao conteúdo, preservando o fluxo visual aprovado. |
-| P2 | `scripts/prepare-team-image.mjs:5` | O original `public/WhatsApp Image 2026-11-07 at 02.38.03.jpeg` referenciado pelo preparador não está no repositório inspecionado. | Recuperar o original ou tornar a origem um argumento documentado; o WebP usado pelo site foi preservado. |
-| P2 | `src/app/previa-intro/page.tsx:12` | A prévia faz preload da imagem distante, mas `HomeIntroScene` usa a imagem próxima em `introConfig.image`. | Alinhar preload, descrição e propósito da prévia em uma revisão funcional. |
-| P2 | `src/features/properties/format.ts`, `src/app/imoveis/[slug]/page.tsx` | A imagem grande da primeira propriedade usa o arquivo 1672×941, mas o elemento declara 1200×800 para todas as propriedades. | Definir dimensões conforme a mídia, preservando o recorte desejado. |
-| P2 | `public/images/equipe-horizonte-global.webp` | Arquivo de 2.579.746 bytes usado na página institucional. | Preparar variantes responsivas a partir de uma fonte confirmada e revisar qualidade visual. |
-| P3 | `scripts/check-home-refresh.mjs` | URL `http://localhost:3001` e caminho do Chrome fixos. | Parametrizar antes de integrar o teste ao CI. |
+## Remoções
 
-O `noindex` e os imóveis mock permanecem deliberadamente preservados. Mudanças de SEO, navegação e experiência não foram incluídas nesta limpeza.
+| Grupo | Removido | Motivo |
+| --- | --- | --- |
+| Catálogo demonstrativo | `src/features/properties/`, `SalesRentalHighlights`, `PropertyCard`, `PropertyCarousel`, `PropertyCatalog` e dados mock | A landing usa diferenciais institucionais; nenhum componente do catálogo era importado pelas páginas ativas. |
+| Anúncio legado | `PropertySubmissionForm`, `ContactDetails`, `src/lib/enviar-cadastro.ts` e `/api/cadastro` | Não havia página ativa consumindo o fluxo. Consumidores externos do endpoint precisam migrar; as rotas públicas `/anuncie` e de catálogo continuam redirecionando ao portal. |
+| Interface antiga | `DemoNotice`, `MountainLandscape`, variantes escuras não usadas de `InternalTheme` e contextos/hooks sem consumidores | As páginas atuais não renderizam avisos de catálogo, decoração de montanhas nem consomem esses contextos. |
+| Estilos | Regras de cards e filtros imobiliários, formulário de anúncio, páginas de catálogo e seções antigas | Mantidos os estilos usados por Home, Contato, Equipe, Novidades, intro, newsletter, diferenciais e footer. |
+| Scripts e documentos | Geradores de mock, favicon e intro distante; pesquisa de scroll; documentação de catálogo/cadastro/temas aposentados | Não tinham consumidores nem descreviam fluxos ainda presentes. |
+| Assets | Oito imagens de imóveis fictícios, variantes 640/960 da foto da intro, foto distante da intro e logos sem referências ativas | Permanecem a imagem efetiva da intro, logos e favicon em uso, fotos da equipe/newsletter, créditos e imagens institucionais referenciadas. |
 
-## Limpeza aplicada
+`scripts/prepare-assets.mjs` agora gera somente `casa-serra-1672.webp`, além da prévia ignorada em `.qa/`. O SVG original em `design/` foi preservado.
 
-- Removido `design/logo-horizonte-global.svg`, idêntico por SHA-256 a `public/brand/logo-horizonte-global-fundo-escuro.svg`; a versão usada pelo site permanece.
-- Removido `public/brand/logo-horizonte-global-fundo-vinho.svg`, sem referências e idêntico ao original preservado em `design/logo-horizonte-global-fundo-vinho.svg`.
-- Removidos `scripts/check-browser.mjs` e `scripts/check-hero-audio.mjs`: dependiam, respectivamente, da seção narrativa removida e do controle de áudio do hero antigo. Preservados os testes atuais de intro e home.
-- Removidos estilos sem consumidores da seção narrativa (`approach`, `story-step`, `image-caption`) e do rodapé antigo (`footer`).
-- Atualizado README para os testes preservados.
-- Ampliado `.gitignore` para caches, builds, relatórios, logs, segredos locais, configurações pessoais e temporários. Mantidos versionáveis exemplos de ambiente, lockfile, documentação, fontes e assets usados.
+## Preservado
 
-As duas logos oficiais clara/escura e os tamanhos diferentes de fotografias não são duplicatas. Fontes de design e scripts de preparação foram preservados. Caches locais existentes não foram apagados; permanecem ignorados.
+- Rotas públicas de compatibilidade (`/sobre`, `/imoveis`, `/busca`, `/imoveis/[slug]` e `/anuncie`), com seus redirecionamentos ao portal original.
+- Páginas e integrações atuais: Home, Equipe, Contato, Novidades, intro e newsletter.
+- Imagens de equipe, newsletter e intro; logos, favicon e padrões de footer usados; arquivos de design originais.
+- Formulário de Contato, que prepara uma mensagem para revisão e envio manual pelo WhatsApp.
 
-## Limites da validação
+## Validação desta limpeza
 
-Foi feita somente conferência estática das referências removidas, regras de ignore e diff. Não houve validação visual ou funcional nesta revisão. Nenhum commit ou push foi executado.
+- Buscas estáticas não encontraram imports ou referências de aplicação para os módulos e assets removidos. Menções restantes a `/api/cadastro` são notas explícitas de remoção nesta documentação.
+- TypeScript passou com uma configuração temporária que excluiu apenas `.next/dev/types`; o diretório continha um validador gerado antigo apontando para a rota `/api/cadastro` removida. O `next typegen` atualizou `.next/types`, mas não esse cache de desenvolvimento.
+- `git diff --check` e parsing PostCSS dos estilos alterados passaram.
+- Não foram executados comandos npm, builds, testes de navegador, envios de formulário ou chamadas externas nesta etapa.
