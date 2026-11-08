@@ -16,6 +16,8 @@
 .inquiry-form :is(input, textarea)::placeholder { color: var(--color-text-secondary); opacity: .8; }
 .inquiry-form__hint { color: var(--color-text-secondary); font-size: .75rem; line-height: 1.8; margin-block: var(--space-5); }
 .inquiry-form button { font-family: inherit; cursor: pointer; }
+.inquiry-form__honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.inquiry-form button:disabled { cursor: wait; opacity: .65; }
 .inquiry-form__handoff:not(:empty) { border-top: 1px solid var(--color-border-subtle); margin-top: var(--space-6); padding-top: var(--space-4); font-size: .875rem; line-height: 1.7; }
 .contact-page .inquiry-form { --contact-border: color-mix(in srgb, var(--color-accent-primary) 28%, transparent); width: 100%; min-width: 0; padding: var(--space-10); border: 1px solid var(--contact-border); border-radius: 24px; background: linear-gradient(135deg, var(--color-background-elevated), var(--color-background-primary) 62%); }
 .contact-page .inquiry-form__heading { padding-bottom: var(--space-6); border-bottom: 1px solid var(--contact-border); text-align: center; }

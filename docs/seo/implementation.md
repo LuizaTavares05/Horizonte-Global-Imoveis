@@ -16,7 +16,7 @@ Decisões: preservar o título criativo, explicar serviço e região no texto vi
 - `/equipe` permanece `noindex` por conter perfis ilustrativos, mesmo em produção indexável. `/previa-intro` mantém sua exclusão.
 - JSON-LD na home descreve `Organization` e `WebSite`, com telefone e email já públicos. Endereço omitido porque a auditoria anterior encontrou divergência nas páginas antigas; confirmar antes de usar `RealEstateAgent` com endereço. Sem avaliações, imóveis ou pessoas fictícias no schema.
 - Hero e apresentação institucional esclarecem compra, venda e locação em Petrópolis, Itaipava e Araras. Não foram criadas páginas regionais artificiais.
-- Contato permite WhatsApp direto sem formulário. No formulário opcional, email e telefone deixam de ser obrigatórios. A mensagem continua sendo revisada e enviada manualmente pelo visitante, sem envio automático.
+- Contato permite WhatsApp direto sem formulário. No formulário, nome, email, telefone e interesse são obrigatórios. A mensagem continua sendo revisada e enviada manualmente pelo visitante, sem envio automático.
 - A foto institucional usa `next/image`, dimensões reais 941×1672 e tamanhos responsivos, preservando a mídia original e o recorte do layout.
 
 ## Publicação

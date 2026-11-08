@@ -9,7 +9,7 @@ export const metadata = pageMetadata('Contato com a imobiliária | Horizonte Glo
 
 export default function ContactPage() {
   return <><Header surface="dark" solid /><main id="conteudo" className="inner-page service-page contact-page container">
-    <header className="service-page__heading"><h1>Uma boa conversa.<br />Um novo horizonte.</h1><p>Quer comprar, vender ou alugar em Petrópolis, Itaipava ou Araras? Fale diretamente pelo WhatsApp ou prepare sua mensagem abaixo.</p><br /><ButtonLink href={site.contact}>Falar direto no WhatsApp</ButtonLink></header>
+    <header className="service-page__heading"><h1>Uma boa conversa.<br />Um novo horizonte.</h1><p>Quer comprar, vender ou alugar em Petrópolis, Itaipava ou Araras? Fale diretamente pelo WhatsApp ou envie sua mensagem pelo formulário abaixo.</p><br /><ButtonLink href={site.contact}>Falar direto no WhatsApp</ButtonLink></header>
     <InquiryForm />
   </main><SiteFooter /></>;
 }
