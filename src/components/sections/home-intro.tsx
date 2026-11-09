@@ -79,18 +79,9 @@ export function HomeIntro({ children }: { children: ReactNode }) {
     function fitScene() {
       const heroHeight = root!.querySelector<HTMLElement>('#home-hero')?.offsetHeight ?? window.innerHeight;
       root!.style.setProperty('--home-hero-height', `${heroHeight}px`);
-      const width = scene!.clientWidth;
-      const height = scene!.clientHeight;
-      const cover = Math.max(width / introConfig.imageWidth, height / introConfig.imageHeight);
-      const imageWidth = introConfig.imageWidth * cover;
-      const imageHeight = introConfig.imageHeight * cover;
-      const mobile = width <= 700;
-      const left = (width - imageWidth) * (mobile ? introConfig.position.mobileX : introConfig.position.desktopX);
-      const top = (height - imageHeight) * introConfig.position.y;
       const scale = parseFloat(getComputedStyle(root!).getPropertyValue('--zoom')) || introConfig.zoom;
       // One close-up photograph and a small push-in: no image swap or reframing.
       cameraRef.current = { scale, x: 0, y: 0 };
-      gsap.set(image, { width: imageWidth, height: imageHeight, left, top, right: 'auto', bottom: 'auto' });
       if (phaseRef.current === 'complete' || reduced.matches) gsap.set(image, cameraRef.current);
     }
 
@@ -103,7 +94,8 @@ export function HomeIntro({ children }: { children: ReactNode }) {
         gsap.set(vignetteRef.current, { opacity: 1 });
         gsap.set(entry, { autoAlpha: 0, display: 'none' });
         gsap.set(content, { autoAlpha: 1 });
-        gsap.set([header, ...heroItems, heroBottom].filter(Boolean), { autoAlpha: 1, y: 0 });
+        gsap.set([...heroItems, heroBottom].filter(Boolean), { autoAlpha: 1, y: 0 });
+        gsap.set(header, { autoAlpha: 1, clearProps: 'transform' });
       });
       markSeen();
       changePhase('complete');
@@ -133,7 +125,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       locked = true;
       window.scrollTo({ top: 0, behavior: 'instant' });
       context.add(() => {
-        gsap.set(image, reduced.matches ? cameraRef.current : { scale: 1, x: 0, y: 0 });
+        gsap.set(image, reduced.matches ? cameraRef.current : { scale: introConfig.breathScale, x: 0, y: 0 });
         gsap.set(image, { filter: `blur(${introConfig.initialBlur}px)` });
         gsap.set([header, ...heroItems, heroBottom].filter(Boolean), { autoAlpha: 0 });
       });
@@ -157,7 +149,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
     photo.onerror = () => { if (!disposed) { setImageError(true); if (enterAfterLoading) finish(true); } };
     photo.src = introConfig.image;
     const resize = () => { fitScene(); if (phaseRef.current === 'transition') finish(true); };
-    const heroObserver = new ResizeObserver(resize);
+    const heroObserver = new ResizeObserver(fitScene);
     const hero = root.querySelector<HTMLElement>('#home-hero');
     if (hero) heroObserver.observe(hero);
     const preferenceChange = () => {
@@ -245,19 +237,19 @@ export function HomeIntro({ children }: { children: ReactNode }) {
         .to(imageRef.current, { ...cameraRef.current, duration: introConfig.timing.zoom, ease: 'power3.inOut' }, zoomStart)
         .to(imageRef.current, { filter: 'blur(0px)', duration: introConfig.timing.zoom, ease: 'power2.inOut' }, zoomStart)
         .to(vignetteRef.current, { opacity: 1, duration: introConfig.timing.zoom, ease: 'power3.inOut' }, zoomStart)
-        .fromTo(header, { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: introConfig.timing.header }, zoomEnd - 0.5)
+        .to(header, { autoAlpha: 1, duration: introConfig.timing.header }, zoomEnd - 0.5)
         .fromTo(items, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: introConfig.timing.stagger, duration: introConfig.timing.hero, ease: 'power2.out' }, zoomEnd - 0.2)
         .to(bottom, { autoAlpha: 1, duration: 0.4 }, zoomEnd);
     });
   }
 
   return <div ref={rootRef} className="home-experience" data-intro-phase={phase} data-intro-ready={ready || imageError} style={{ '--zoom': introConfig.zoom, '--intro-initial-blur': `${introConfig.initialBlur}px` } as CSSProperties}>
-    <link rel="preload" as="image" href={introConfig.image} />
+    <link rel="preload" as="image" href={brandLogos.dark} fetchPriority="high" />
     <HomeIntroScene sceneRef={sceneRef} imageRef={imageRef} vignetteRef={vignetteRef} />
     <div ref={entryRef} className="home-intro-entry" role={phase === 'entry' || phase === 'transition' ? 'dialog' : undefined} aria-modal={phase === 'entry' || phase === 'transition' ? true : undefined} aria-label={languageCopy.language} aria-hidden={phase === 'complete'}>
       <div className="home-intro-entry__panel">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="home-intro-entry__logo" src={brandLogos.dark} width="2720" height="1814" alt="Horizonte Global Imóveis" />
+        <img className="home-intro-entry__logo" src={brandLogos.dark} width="2720" height="1814" fetchPriority="high" loading="eager" alt="Horizonte Global Imóveis" />
         <div className="home-intro-entry__languages" aria-label={languageCopy.language}>
           {locales.map(language => <button key={language} type="button" lang={language} aria-label={language === 'pt-BR' ? languageCopy.br : language === 'pt-PT' ? languageCopy.pt : languageCopy.en} className="button button--primary" disabled={(!ready && !imageError) || phase === 'transition' || switchingLanguage} aria-busy={(!ready && !imageError) || switchingLanguage} onClick={() => enter(language)}>{language === 'pt-BR' ? 'BR' : language === 'pt-PT' ? 'PT' : 'EN'}</button>)}
         </div>

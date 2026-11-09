@@ -2,20 +2,11 @@ import type { Metadata } from 'next';
 import { site } from './site';
 import { locales, localizedHref, type Locale } from '@/i18n/routing';
 
-// Server-only configuration: never infer a canonical from an untrusted Host header.
-const configuredUrl = process.env.SITE_URL?.trim();
-function resolveOrigin() {
-  if (!configuredUrl) return site.url;
-  const url = new URL(configuredUrl);
-  if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
-    throw new Error('SITE_URL deve ser a origem HTTPS definitiva da landing, sem caminho, parâmetros ou credenciais.');
-  }
-  return url.origin;
-}
-
+// One public origin for canonical, social metadata and sitemap.
+// A stale SITE_URL in hosting must not override the domain in site.ts.
 export const seo = {
-  origin: resolveOrigin(),
-  indexable: process.env.NODE_ENV === 'production' && process.env.SEO_INDEXABLE === 'true' && Boolean(configuredUrl),
+  origin: site.url,
+  indexable: process.env.NODE_ENV === 'production' && process.env.SEO_INDEXABLE === 'true',
 };
 
 export const publicPages = ['/', '/contato', '/novidades'] as const;

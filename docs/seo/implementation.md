@@ -1,5 +1,16 @@
 # SEO e conversão — 08/11/2026
 
+## Domínio público atual
+
+O domínio atual é `https://horizonte-global-imoveis.vercel.app`.
+A origem de canonical, Open Graph, hreflang, JSON-LD e sitemap vem de
+`src/lib/site.ts`. `SITE_URL` deixou de sobrescrever essa origem, evitando
+que uma configuração antiga na hospedagem mantenha URLs incorretas.
+A indexação continua exigindo produção e `SEO_INDEXABLE=true`.
+As referências a outro domínio e a `SITE_URL` abaixo são histórico da implementação.
+Para verificar o domínio atual, use `QA_SITE_URL=https://horizonte-global-imoveis.vercel.app`.
+É necessário publicar um novo build para atualizar os metadados pré-renderizados.
+
 ## Escopo e referência
 
 O pedido autoriza melhorias na landing institucional pronta. A referência principal é a própria landing e as decisões de `docs/brand-landing.md`: vinho, dourado, fotografia, hierarquia e animação permanecem. A referência de copy é `refero-design/references/copywriting.md`: clareza do serviço, contexto e próximo passo. A consulta ao Refero retornou `NO_SUBSCRIPTION`; não houve referência visual obtida por esse serviço. VS.Brothers, referência documentada do projeto, não pôde ser recuperada nesta execução.

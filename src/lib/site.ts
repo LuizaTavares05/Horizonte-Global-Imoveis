@@ -5,7 +5,7 @@ export const propertyDestinations = { brazil: originalUrl, portugal: originalUrl
 
 export const site = {
   name: 'Horizonte Global',
-  url: 'https://horizolteglobalimoveislp.com',
+  url: 'https://horizonte-global-imoveis.vercel.app',
   description: 'Conheça a Horizonte Global Imóveis, com atuação em Petrópolis, Itaipava e Araras. Atendimento próximo para comprar, vender ou alugar. Converse com a equipe.',
   originalUrl,
   contact: 'https://wa.me/5524993292162',

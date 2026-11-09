@@ -1,6 +1,7 @@
 export const introConfig = {
   image: '/images/casa-serra-1672.webp', imageWidth: 1672, imageHeight: 941,
   audio: '/audio/forest-birds.mp3', sessionKey: 'serra_intro_seen', zoom: 1.08,
+  // Keep breathScale in sync with intro.css; position with intro.css and sections.css.
   breathScale: 1.02,
   initialBlur: 14,
   position: { desktopX: 0.5, mobileX: 0.57, y: 0.55 },
