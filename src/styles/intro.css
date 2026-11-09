@@ -1,5 +1,20 @@
 .home-experience { position: relative; isolation: isolate; max-width: 100%; overflow-x: clip; background: var(--color-hero-background); }
-.home-experience > .home-intro-scene { z-index: -1; width: 100vw; height: var(--home-hero-height, 100svh); right: auto; bottom: auto; }
+.home-experience { --home-hero-min-height: 820px; }
+.home-experience > .home-intro-scene { z-index: -1; width: 100vw; height: var(--home-hero-height, max(var(--home-hero-min-height), 100svh)); right: auto; bottom: auto; container-type: size; }
+/* Match the camera geometry before hydration, rather than resizing a painted image. */
+.home-experience .home-intro-scene__image {
+  --photo-width: max(100cqw, calc(100cqh * 1672 / 941));
+  --photo-height: max(100cqh, calc(100cqw * 941 / 1672));
+  --photo-x: .5;
+  width: var(--photo-width); height: var(--photo-height);
+  left: calc((100cqw - var(--photo-width)) * var(--photo-x));
+  top: calc((100cqh - var(--photo-height)) * .55); right: auto; bottom: auto;
+}
+@media (max-width: 900px) { .home-experience { --home-hero-min-height: 760px; } }
+@media (max-width: 700px) {
+  .home-experience { --home-hero-min-height: 780px; }
+  .home-experience .home-intro-scene__image { --photo-x: .57; }
+}
 .home-experience[data-intro-phase='complete'] > .home-intro-scene { position: absolute; width: 100%; }
 .home-experience .home-intro-scene__vignette { background: linear-gradient(180deg, var(--color-hero-shade-edge) 0%, var(--color-hero-shade) 35%, var(--color-hero-shade-soft) 65%, var(--color-hero-background) 100%); }
 .home-intro-scene__edge-blur { position: absolute; inset: 0; background: transparent; backdrop-filter: blur(var(--hero-blur)); mask-image: linear-gradient(90deg, black 0%, transparent 24%, transparent 76%, black 100%), linear-gradient(transparent var(--header-height), black calc(var(--header-height) + 88px)); mask-composite: intersect; pointer-events: none; }
