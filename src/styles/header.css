@@ -80,3 +80,8 @@
   .header__inner { width: calc(100% - 24px); gap: 4px; }
   .header .brand { flex-basis: 116px; }
 }
+@media (max-width: 700px) {
+  .header .header__inner { gap: 6px; justify-content: flex-start; }
+  .header__actions { display: flex; gap: 6px; margin-left: auto; }
+  .header .brand { flex-shrink: 0; }
+}

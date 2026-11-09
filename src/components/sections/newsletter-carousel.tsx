@@ -41,7 +41,7 @@ export function NewsletterCarousel({ slides }: { slides: readonly NewsletterSlid
       }
     }}>
       {slides.map((slide, index) => <figure key={slide.id} className="newsletter-carousel__slide" role={multiple ? 'group' : undefined} aria-roledescription={multiple ? 'slide' : undefined} aria-label={multiple ? `${index + 1} ${common.of} ${slides.length}` : undefined} inert={multiple && index !== current}>
-        <Image src={slide.image.src} width={slide.image.width} height={slide.image.height} sizes="(max-width: 800px) 100vw, 55vw" alt={slide.image.alt} style={{ objectPosition: slide.image.position }} loading={index === 0 ? 'eager' : 'lazy'} />
+        <Image src={slide.image.src} width={slide.image.width} height={slide.image.height} sizes="(max-width: 800px) 91vw, (max-width: 1120px) 49vw, 548px" alt={slide.image.alt} style={{ objectPosition: slide.image.position }} preload={index === 0} loading={index === 0 ? undefined : 'lazy'} />
         {slide.caption && <figcaption>{slide.caption}</figcaption>}
       </figure>)}
     </div>

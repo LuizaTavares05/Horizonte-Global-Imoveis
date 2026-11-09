@@ -37,3 +37,18 @@
   .team-page__heading { padding-bottom: var(--space-8); margin-bottom: var(--space-8); }
   .team-member__actions a { width: 40px; height: 40px; }
 }
+@media (max-width: 700px) {
+  .team-page__heading,
+  .team-introduction,
+  .team-member h3 { text-align: center; }
+  .team-directory__heading { justify-content: center; text-align: center; }
+  .team-page__heading > p:not(.eyebrow),
+  .team-introduction > p:not(.eyebrow),
+  .team-member__role,
+  .team-member__introduction {
+    width: 100%; max-width: none; text-align: justify;
+    text-align-last: start; hyphens: auto;
+    white-space: normal; text-wrap: wrap;
+  }
+  .team-introduction .button { display: flex; width: fit-content; margin-inline: auto; }
+}

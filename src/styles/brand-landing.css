@@ -18,7 +18,18 @@
 .home-theme[data-theme='light'] .brand-about .about-history .button--primary { color: var(--color-text-on-dark); }
 @media (max-width: 700px) {
   .brand-differentials .section-heading { margin-inline: 0; }
-  .brand-about .about-company h2 { font-size: clamp(2.75rem, 8.5vw, 3.5rem); }
+  .brand-about .about-company h2 { font-size: clamp(2.75rem, 8.5vw, 3.5rem); text-align: center; }
+  .brand-about .about-company__copy > p,
+  .brand-about .about-history__body p {
+    width: 100%; max-width: none; text-align: justify;
+    text-align-last: start; hyphens: auto;
+    white-space: normal; text-wrap: wrap;
+  }
+  .brand-about .about-company__copy > .about-company__lead {
+    text-align: center; text-align-last: auto; hyphens: none;
+  }
+  .brand-about .about-company__values li { align-items: center; text-align: center; }
+  .brand-about .about-history summary { display: flex; margin-inline: auto; }
   .brand-card__body { padding: var(--space-5); }
   .brand-card__artwork svg { width: 64px; height: 64px; }
 }
