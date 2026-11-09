@@ -47,3 +47,4 @@
   .site-footer .site-footer__contact a { justify-content: center; }
   .site-footer .site-footer__bottom { align-items: center; justify-content: center; text-align: center; }
 }
+.site-footer a > .arrow { display: inline-block; width: 1em; height: 1em; margin-left: .35em; vertical-align: -.1em; }
