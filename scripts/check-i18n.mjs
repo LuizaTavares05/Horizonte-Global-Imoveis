@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:3021';
-const origin = process.env.QA_SITE_URL || 'https://horizolteglobalimoveislp.com';
+const origin = process.env.QA_SITE_URL || 'https://horizonte-global-imoveis.vercel.app';
 const locales = ['pt-BR', 'pt-PT', 'en'];
 const routes = { 'pt-BR': ['/', '/contato', '/novidades', '/equipe'], 'pt-PT': ['/pt-PT', '/pt-PT/contacto', '/pt-PT/novidades', '/pt-PT/equipa'], en: ['/en', '/en/contact', '/en/news', '/en/team'] };
 const copy = {};

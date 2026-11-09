@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 // Read-only smoke test against a running build. Never submit contact or newsletter forms.
 const base = new URL(process.env.QA_BASE_URL || 'http://localhost:3018');
-const origin = new URL(process.env.QA_SITE_URL || 'https://horizolteglobalimoveislp.com').origin;
+const origin = new URL(process.env.QA_SITE_URL || 'https://horizonte-global-imoveis.vercel.app').origin;
 const indexable = process.env.QA_INDEXABLE === 'true';
 const paths = ['/', '/contato', '/novidades'];
 const titles = new Set();
