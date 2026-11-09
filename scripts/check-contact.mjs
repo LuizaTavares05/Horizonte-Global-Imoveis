@@ -83,7 +83,18 @@ await check('origem, método, tipo, JSON, tamanho e chave', async () => {
   assert.equal((await make()(new Request('http://localhost:3019/api/contact', { method: 'POST', headers, body: 'x'.repeat(17000) }))).status, 413);
 });
 await check('SMTP bloqueado fora de localhost', async () => {
-  assert.equal((await make()(new Request('https://site.example/api/contact', { method: 'POST' }))).status, 503);
+  assert.equal((await make()(new Request('https://site.example/api/contact', { method: 'POST' }))).status, 403);
+});
+await check('domínio publicado permitido; origens externas e Host forjado bloqueados', async () => {
+  const origin = 'https://horizonte-global-imoveis.vercel.app';
+  let calls = 0;
+  const handler = make({ origin, deliver: async () => { calls++; return { id: 'mock-production' }; } });
+  const headers = { origin, 'content-type': 'application/json', 'idempotency-key': randomUUID() };
+  assert.equal((await handler(new Request(`${origin}/api/contact`, { method: 'POST', headers, body: JSON.stringify(valid) }))).status, 202);
+  for (const extra of [{ origin: 'https://outro.example' }, { host: 'outro.example' }, { 'sec-fetch-site': 'cross-site' }]) {
+    assert.equal((await handler(new Request(`${origin}/api/contact`, { method: 'POST', headers: { ...headers, ...extra }, body: JSON.stringify(valid) }))).status, 403);
+  }
+  assert.equal(calls, 1);
 });
 await check('resultado SMTP incerto não dispara reenvio imediato', async () => {
   let calls = 0;
@@ -111,7 +122,7 @@ await check('SMTP Gmail TLS, destinatário fixo e Reply-To', async () => {
 });
 await check('Host local normalizado pelo Next.js', async () => {
   assert.equal((await make()(request(valid, randomUUID(), { host: '127.0.0.1:3019', origin: 'http://127.0.0.1:3019' }))).status, 202);
-  assert.equal((await make()(request(valid, randomUUID(), { host: 'site.example', origin: 'http://site.example' }))).status, 503);
+  assert.equal((await make()(request(valid, randomUUID(), { host: 'site.example', origin: 'http://site.example' }))).status, 403);
 });
 await check('template escapado e texto simples', async () => {
   const message = 'Primeira linha\n<script>alert(1)</script> & á'.padEnd(2000, 'x');

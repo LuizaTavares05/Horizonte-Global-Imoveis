@@ -7,12 +7,13 @@ const maxBytes = 16 * 1024;
 const windowMs = 10 * 60 * 1000;
 type Mail = ReturnType<typeof contactEmail>;
 type Options = {
+  origin?: string;
   now?: () => number;
   deliver: (mail: Mail, contact: Contact, requestKey: string) => Promise<{ id: string }>;
   log?: (entry: Record<string, string>) => void;
 };
 
-// One local process only. No IP headers are trusted and no personal data is retained.
+// Limits and deduplication apply per process. No IP headers are trusted.
 export function createContactHandler(options: Options) {
   const now = options.now ?? Date.now;
   const log = options.log ?? (entry => console.info(JSON.stringify(entry)));
@@ -32,9 +33,12 @@ export function createContactHandler(options: Options) {
     let publicOrigin: URL;
     try { publicOrigin = new URL(`${url.protocol}//${request.headers.get('host') ?? url.host}`); }
     catch { return reply(403, { error: 'Origem não permitida.' }); }
-    if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || !['localhost', '127.0.0.1', '[::1]'].includes(publicOrigin.hostname)) {
+    const loopback = ['localhost', '127.0.0.1', '[::1]'];
+    const local = loopback.includes(url.hostname) && loopback.includes(publicOrigin.hostname);
+    const deployed = Boolean(options.origin) && publicOrigin.origin === options.origin;
+    if (!local && !deployed) {
       record('unavailable');
-      return reply(503, { error: 'O formulário está disponível apenas para teste local. Use o WhatsApp para falar com a equipe.' });
+      return reply(403, { error: 'Origem não permitida.' });
     }
     if (request.headers.get('origin') !== publicOrigin.origin || request.headers.get('sec-fetch-site') === 'cross-site') return reply(403, { error: 'Origem não permitida.' });
     if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return reply(415, { error: 'Formato de solicitação inválido.' });
