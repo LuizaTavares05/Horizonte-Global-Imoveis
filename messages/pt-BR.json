@@ -44,7 +44,8 @@
     "preview": "Prévia da cena de entrada da home"
   },
   "hero": {
-    "eyebrow": "Horizonte Global · Imobiliária em Petrópolis e Itaipava",
+    "eyebrow": "Horizonte Global · Imobiliária na Região Serrana do Rio de Janeiro",
+    "regions": "Região Serrana do Rio de Janeiro · Portugal",
     "title": "Seu novo horizonte\ncomeça aqui.",
     "description": "Comprar, vender ou alugar um imóvel na serra.\nConte com uma equipe que conhece a região e escuta você.",
     "contact": "Converse com a equipe",
@@ -53,7 +54,7 @@
   "about": {
     "title": "Quem nós somos",
     "lead": "Mais do que imóveis,\nconectamos pessoas a novos horizontes.",
-    "intro": "Somos a Horizonte Global Imóveis. Atuamos em Petrópolis, Itaipava e Araras, na Região Serrana do Rio de Janeiro, com atendimento para compra, venda e locação. Nossa forma de trabalhar começa pela escuta e pelo cuidado com cada pessoa.",
+    "intro": "Somos a Horizonte Global Imóveis. Atuamos em Petrópolis, Itaipava e em toda a Região Serrana do Rio de Janeiro, ampliando nossa presença também para o Centro-Sul Fluminense, com atendimento em cidades como Três Rios e Paraíba do Sul.\n\nNossa atuação também se estende a Portugal, conectando oportunidades imobiliárias entre os dois mercados.\n\nTrabalhamos com compra, venda e locação, sempre com uma abordagem baseada na escuta, na transparência e no cuidado com cada pessoa. Afinal, acreditamos que cada imóvel representa uma nova possibilidade, um projeto e uma história.",
     "valuesLabel": "Nossa forma de trabalhar",
     "care": "Atendimento próximo",
     "region": "Conhecimento regional",
@@ -104,7 +105,7 @@
   },
   "contact": {
     "title": "Uma boa conversa.\nUm novo horizonte.",
-    "description": "Quer comprar, vender ou alugar em Petrópolis, Itaipava ou Araras? Fale diretamente pelo WhatsApp ou envie sua mensagem pelo formulário abaixo.",
+    "description": "Quer comprar, vender ou alugar? Entre em contato pelo WhatsApp ou envie sua mensagem pelo formulário abaixo.",
     "direct": "Falar direto no WhatsApp",
     "eyebrow": "Contate-nos",
     "heading": "Vamos conversar.",

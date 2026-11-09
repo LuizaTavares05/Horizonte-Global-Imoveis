@@ -51,3 +51,10 @@
   .site-footer .site-footer__bottom { align-items: center; justify-content: center; text-align: center; gap: var(--space-1); font-size: .75rem; }
 }
 .site-footer a > .arrow { display: inline-block; width: 1em; height: 1em; margin-left: .35em; vertical-align: -.1em; }
+.site-footer .site-footer__columns .site-footer__social { flex-direction: row; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.site-footer .site-footer__social a { display: inline-flex; justify-content: center; align-items: center; width: 44px; min-height: 44px; border: 0; border-radius: 0; color: var(--color-text-primary); }
+.site-footer .site-footer__social a:hover { color: var(--color-accent-light); background: var(--color-navigation-hover); }
+.site-footer__social svg { display: block; flex-shrink: 0; width: 28px; height: 28px; }
+@media (min-width: 701px) {
+  .site-footer .site-footer__social a { justify-content: flex-start; }
+}

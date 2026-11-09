@@ -44,7 +44,8 @@
     "preview": "Preview of the home page opening scene"
   },
   "hero": {
-    "eyebrow": "Horizonte Global · Real estate in Petrópolis and Itaipava",
+    "eyebrow": "Horizonte Global · Real estate in the mountainous region of Rio de Janeiro",
+    "regions": "Mountainous region of Rio de Janeiro · Portugal",
     "title": "Your new horizon\nstarts here.",
     "description": "Buy, sell or rent a property in the mountains.\nTalk to a team that knows the region and listens to you.",
     "contact": "Talk to our team",
@@ -53,7 +54,7 @@
   "about": {
     "title": "Who we are",
     "lead": "More than properties,\nwe connect people with new horizons.",
-    "intro": "We are Horizonte Global Imóveis. We help people buy, sell and rent property in Petrópolis, Itaipava and Araras, in the mountains of Rio de Janeiro. Our approach starts with listening and caring about each person.",
+    "intro": "We are Horizonte Global Imóveis. We serve Petrópolis, Itaipava and the entire mountainous region of Rio de Janeiro, extending our presence to the state's south-central region, including cities such as Três Rios and Paraíba do Sul.\n\nWe also operate in Portugal, connecting property opportunities across both markets.\n\nWe help people buy, sell and rent property, with an approach built on listening, transparency and care for each person. We believe every property represents a new possibility, a project and a story.",
     "valuesLabel": "How we work",
     "care": "Personal attention",
     "region": "Local knowledge",
@@ -104,7 +105,7 @@
   },
   "contact": {
     "title": "A good conversation.\nA new horizon.",
-    "description": "Looking to buy, sell or rent in Petrópolis, Itaipava or Araras? Chat on WhatsApp or send us a message using the form below.",
+    "description": "Looking to buy, sell or rent? Contact us on WhatsApp or send us a message using the form below.",
     "direct": "Chat directly on WhatsApp",
     "eyebrow": "Get in touch",
     "heading": "Let's talk.",

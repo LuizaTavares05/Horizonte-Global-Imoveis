@@ -1,5 +1,6 @@
 import { useCopy } from '@/i18n/copy';
 import { Lines } from '@/components/ui/lines';
+import { Fragment } from 'react';
 
 export function Hero() {
   const copy = useCopy().hero;
@@ -10,7 +11,7 @@ export function Hero() {
       <p className="hero__description"><Lines text={copy.description} /></p>
     </div>
     <div className="hero__bottom container">
-      <p>Petrópolis <span>·</span> Itaipava <span>·</span> Araras <span>·</span> Portugal</p>
+      <p>{copy.regions.split(' · ').map((region, index) => <Fragment key={region}>{index > 0 && <> <span>·</span> </>}{region}</Fragment>)}</p>
     </div>
   </section>;
 }
