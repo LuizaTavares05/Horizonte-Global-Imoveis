@@ -25,7 +25,7 @@ export function PropertiesMenu() {
   }, []);
 
   return <details ref={details} className="properties-menu" name="header-selectors">
-    <summary className="button button--primary header__contact">{copy.properties} <Arrow diagonal /></summary>
+    <summary className="button button--primary header__contact">{copy.properties}</summary>
     <nav aria-label={copy.properties}>
       <a href={propertyDestinations.brazil} target="_blank" rel="noopener noreferrer" onClick={() => { if (details.current) details.current.open = false; }}>{copy.propertiesBrazil} <Arrow diagonal /></a>
       <a href={propertyDestinations.portugal} target="_blank" rel="noopener noreferrer" onClick={() => { if (details.current) details.current.open = false; }}>{copy.propertiesPortugal} <Arrow diagonal /></a>
