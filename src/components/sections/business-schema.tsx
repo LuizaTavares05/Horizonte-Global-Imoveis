@@ -15,6 +15,11 @@ export function BusinessSchema() {
     '@graph': [
       { '@type': 'Organization', '@id': organizationId, name: 'Horizonte Global Imóveis', alternateName: site.name,
         url: seo.origin, logo: new URL('/brand/logo-horizonte-global-fundo-claro.svg', seo.origin).href,
+        sameAs: [
+          'https://www.instagram.com/horizonteglobalimoveis/',
+          'https://www.youtube.com/@HorizonteGlobalIm%C3%B3veis',
+          'https://www.tiktok.com/@horizonteglobalimoveis',
+        ],
         telephone: company.phone, email: company.email, description: copy.seo.homeDescription,
         contactPoint: { '@type': 'ContactPoint', telephone: company.phone, contactType: 'Atendimento', availableLanguage: 'pt-BR' } },
       { '@type': 'WebSite', '@id': `${seo.origin}/#website`, url: seo.origin, name: site.name, inLanguage: locale, publisher: { '@id': organizationId } },
