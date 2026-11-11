@@ -7,7 +7,7 @@ import { brandLogos, navigation, resolveNavigationHref } from '@/lib/site';
 import { useCopy, useLocaleHref } from '@/i18n/copy';
 import { internalPathname } from '@/i18n/routing';
 import { LanguageSwitcher } from './language-switcher';
-import { PropertyButtons } from './properties-menu';
+import { PropertiesMenu, PropertyButtons } from './properties-menu';
 
 export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; surface?: 'light' | 'dark' }) {
   const pathname = internalPathname(usePathname());
@@ -61,6 +61,7 @@ export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; s
         <summary aria-label={open ? copy.header.close : copy.header.open}><span /><span /><span /></summary>
         <nav aria-label={copy.header.mobileNav}>
           {navigation.map((item, index) => <Link key={item.href} href={href(resolveNavigationHref(item.href))} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>{labels[index]}</Link>)}
+          <PropertiesMenu />
         </nav>
       </details>
     </div>

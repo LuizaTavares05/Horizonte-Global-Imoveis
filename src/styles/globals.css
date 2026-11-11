@@ -77,6 +77,7 @@ a:hover > .arrow { transform: translateX(3px); }
 }
 @media (max-width: 1200px) {
   .mobile-menu { display: block; }
+  .mobile-properties-menu { display: block; }
   .mobile-menu summary { width: 48px; height: 48px; display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); list-style: none; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
   .mobile-menu summary span { display: block; height: 1px; width: 18px; background: currentColor; transition: transform var(--duration-fast); }
