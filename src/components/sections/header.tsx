@@ -7,7 +7,7 @@ import { brandLogos, navigation, resolveNavigationHref } from '@/lib/site';
 import { useCopy, useLocaleHref } from '@/i18n/copy';
 import { internalPathname } from '@/i18n/routing';
 import { LanguageSwitcher } from './language-switcher';
-import { PropertiesMenu } from './properties-menu';
+import { PropertyButtons } from './properties-menu';
 
 export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; surface?: 'light' | 'dark' }) {
   const pathname = internalPathname(usePathname());
@@ -56,7 +56,7 @@ export function Header({ solid = false, surface = 'dark' }: { solid?: boolean; s
       <nav className="desktop-nav" aria-label={copy.header.mainNav}>
         {navigation.map((item, index) => <Link key={item.href} href={href(resolveNavigationHref(item.href))} scroll aria-current={pathname === item.href || (pathname === '/' && item.href === '/#home-hero') ? 'page' : undefined}>{labels[index]}</Link>)}
       </nav>
-      <div className="header__actions"><PropertiesMenu /><LanguageSwitcher /></div>
+      <div className="header__actions"><PropertyButtons /><LanguageSwitcher /></div>
       <details ref={menu} className="mobile-menu" onToggle={event => setOpen(event.currentTarget.open)}>
         <summary aria-label={open ? copy.header.close : copy.header.open}><span /><span /><span /></summary>
         <nav aria-label={copy.header.mobileNav}>
