@@ -1,5 +1,9 @@
 .home-experience { position: relative; isolation: isolate; max-width: 100%; overflow-x: clip; background: var(--color-hero-background); }
 .home-experience { --home-hero-min-height: 820px; }
+/* While scrolling is locked, body gets padding-right equal to the scrollbar width.
+   Extend this box into that padding (content width unchanged) so the photograph
+   is not clipped short and no strip of the page background shows on the right. */
+.home-experience[data-intro-locked] { max-width: none; margin-right: calc(-1 * var(--intro-scrollbar-width, 0px)); padding-right: var(--intro-scrollbar-width, 0px); }
 /* Keep viewport width when scrolling unlocks: 100% would shrink by the scrollbar. */
 .home-experience > .home-intro-scene { position: absolute; z-index: -1; width: 100vw; height: var(--home-hero-height, max(var(--home-hero-min-height), 100svh)); right: auto; bottom: auto; container-type: size; }
 /* Match the camera geometry before hydration, rather than resizing a painted image. */

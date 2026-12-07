@@ -71,6 +71,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       document.documentElement.style.overflow = saved.htmlOverflow;
       document.body.style.overflow = saved.bodyOverflow;
       document.body.style.paddingRight = saved.bodyPadding;
+      delete root.dataset.introLocked;
       locked = false;
     };
     const markSeen = () => { try { sessionStorage.setItem(introConfig.sessionKey, '1'); } catch { /* Storage may be restricted. */ } };
@@ -122,6 +123,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       document.body.style.paddingRight = `${padding + scrollbarWidth}px`;
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
+      root.dataset.introLocked = 'true';
       locked = true;
       window.scrollTo({ top: 0, behavior: 'instant' });
       context.add(() => {

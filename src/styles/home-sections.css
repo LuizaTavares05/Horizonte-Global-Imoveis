@@ -122,6 +122,9 @@
 .whatsapp-float svg { width: 32px; height: 32px; }
 /* Hover moves by whole pixels only (no scale/filter) so the icon stays crisp and centred. */
 .whatsapp-float:is(:hover, :focus-visible) { transform: translateY(-3px); background: linear-gradient(135deg, #8aa75a, #b0a656 55%, #cfb26a); box-shadow: 0 14px 34px rgb(0 0 0 / 32%); }
+/* Hidden on the entry scene (intro) and its preview page; it appears with the home. */
+body:has(.home-experience:not([data-intro-phase='complete'])) .whatsapp-float,
+body:has(.intro-scene-preview) .whatsapp-float { display: none; }
 /* On the home the ambient-sound control owns the corner: stack above it. */
 body:has(.intro-sound-control) .whatsapp-float { bottom: calc(var(--space-6) + 46px + var(--space-3) + env(safe-area-inset-bottom, 0px)); }
 /* Keep the footer's last line clear of the button. */
