@@ -10,7 +10,8 @@
     "previous": "Previous",
     "next": "Next",
     "of": "of",
-    "emptyTrap": "Leave this field empty"
+    "emptyTrap": "Leave this field empty",
+    "whatsappFloat": "Chat with Horizonte Global on WhatsApp"
   },
   "header": {
     "home": "Home",
@@ -45,11 +46,111 @@
   },
   "hero": {
     "eyebrow": "Horizonte Global · Real estate in the mountainous region of Rio de Janeiro",
-    "regions": "Mountainous region of Rio de Janeiro · Portugal",
+    "regions": "Mountainous region of Rio de Janeiro · Centro-Sul Fluminense · Portugal",
     "title": "Your new horizon\nstarts here.",
     "description": "Buy, sell or rent a property in the mountains.\nTalk to a team that knows the region and listens to you.",
     "contact": "Talk to our team",
     "properties": "Find your property"
+  },
+  "launches": {
+    "eyebrow": "Featured launch",
+    "label": "Alverde launch presentation",
+    "previous": "Previous panel",
+    "next": "Next panel",
+    "drag": "Swipe to explore",
+    "disclaimer": "Illustrative images. Prices and terms on request.",
+    "panels": {
+      "intro": "Overview",
+      "numbers": "In numbers",
+      "leisure": "Leisure and wellbeing",
+      "mall": "Mall",
+      "units": "Unit types",
+      "location": "Location"
+    },
+    "intro": {
+      "tagline": "The mountains on the horizon, life at your own pace.",
+      "text": "In Itaipava, opposite the Municipal Garden, Alverde brings homes, services and hospitality together at a single address. Studios and apartments for those who want to enjoy the mountains calmly, or invest in them.",
+      "cta": "I want to know Alverde",
+      "whatsappText": "Hello! I would like to know more about the Alverde by Locanda launch in Itaipava.",
+      "imageAlt": "Alverde by Locanda façade at dusk, with the Itaipava mountains in the background"
+    },
+    "numbers": {
+      "title": "A complete project, from ground floor to rooftop.",
+      "text": "Two mixed-use buildings combining homes and convenience, with a ground-floor mall for everyday life.",
+      "architect": "Architecture by Guilherme Lima",
+      "units": "studios and apartments",
+      "shops": "shops in the mall",
+      "buildings": "mixed-use buildings"
+    },
+    "leisure": {
+      "title": "Wellbeing with mountain views.",
+      "text": "On the rooftop, a pool facing the Itaipava mountains. The amenities are completed by a spa, gym, restaurant and shared laundry.",
+      "pool": "Rooftop pool",
+      "spa": "Spa",
+      "gym": "Gym",
+      "restaurant": "Restaurant",
+      "laundry": "Shared laundry"
+    },
+    "mall": {
+      "title": "A ground-floor mall.",
+      "text": "40 shops are planned for retail, services and food: convenience for residents and an opportunity for those who want to start a business or invest in rental properties.",
+      "items": "Retail · Services · Food",
+      "imageAlt": "Alverde mall façade, with ground-floor shops"
+    },
+    "units": {
+      "title": "Choose your space.",
+      "studios": {
+        "name": "Studios",
+        "area": "29.94 to 49.17 m²",
+        "text": "For weekends, holidays and seasons. When not in use, they can be let as short stays on platforms such as Airbnb."
+      },
+      "apartment": {
+        "name": "2-suite apartment",
+        "area": "74.96 m²",
+        "text": "Two suites, living room, kitchen, powder room and gourmet balcony."
+      },
+      "shops": {
+        "name": "Shops",
+        "area": "40 units",
+        "text": "On the ground floor, for retail, services and food."
+      }
+    },
+    "location": {
+      "title": "In the heart of Itaipava.",
+      "address": "Estrada União e Indústria, 9,595 · Itaipava, Petrópolis/RJ",
+      "access": "Opposite the Municipal Garden, with access from Estrada União e Indústria and a planned private road to the BR-040 highway.",
+      "nearby": "A few minutes' walk",
+      "minutes": "min",
+      "map": "View on map"
+    }
+  },
+  "developments": {
+    "eyebrow": "Developments and regions",
+    "label": "Featured developments and regions",
+    "items": {
+      "granja-brasil": {
+        "title": "Granja Brasil",
+        "description": "Apartments, studios and other options in the region."
+      },
+      "wall-suites": {
+        "title": "Wall Suites",
+        "description": "Invest in Itaipava. Apartments and investment options in the mountains."
+      },
+      "borgo-del-vino": {
+        "title": "Borgo del Vino",
+        "description": "Land and opportunities across the region."
+      },
+      "quinta-do-lago": {
+        "title": "Quinta do Lago",
+        "description": "One of the most exclusive gated communities in the region."
+      },
+      "vale-do-barao": {
+        "title": "Vale do Barão",
+        "description": "Nature, tranquility and quality of life."
+      }
+    },
+    "cta": "See options",
+    "newTab": "opens the property portal in a new tab"
   },
   "about": {
     "title": "Who we are",
@@ -180,26 +281,49 @@
     "p2": "Discover our approach and talk to the team about what matters to you.",
     "contact": "Talk to the team",
     "profiles": "Meet the profiles",
-    "illustrative": "illustrative profiles",
-    "portrait": "Fictional portrait of",
+    "illustrative": "professionals",
+    "portrait": "Portrait of",
     "instagram": "Instagram for",
     "email": "Email for",
     "phone": "Phone for",
-    "marina": {
-      "role": "Client relationships and service",
-      "biography": "Believes good relationships begin with room to listen. Her approach respects each person's time, expectations and story."
-    },
-    "rafael": {
-      "role": "Advice and support",
-      "biography": "Values conversation and building trust along the way. He organises information and presents possibilities calmly and clearly."
-    },
-    "camila": {
-      "role": "Client experience and relationships",
-      "biography": "Believes in a simple, personal experience. She focuses on the small details that help people feel heard and supported."
-    },
-    "andre": {
-      "role": "Advice and connections",
-      "biography": "Sees every conversation as the beginning of a relationship. He values shared experience, different perspectives and support throughout each decision."
+    "whatsapp": "WhatsApp of",
+    "members": {
+      "bruna-rodrigues": {
+        "role": "Real Estate Agent",
+        "biography": "With extensive experience in sales and customer service, Bruna is communicative, proactive and dedicated to understanding each client's needs. Her ease in dealing with different profiles and her initiative in seeking out opportunities make every service closer, more dynamic and personalized."
+      },
+      "anderson-silva": {
+        "role": "Real Estate Agent | São José do Vale do Rio Preto and Region",
+        "biography": "Proactive and always alert to opportunities, Anderson is our representative in São José do Vale do Rio Preto, Posse, Areal and the surrounding region. With dedication and initiative, he works to bring clients closer to the best real estate opportunities, offering close and committed service at every stage."
+      },
+      "karine-planz": {
+        "role": "Real Estate Agent | Três Rios and Region",
+        "biography": "With experience in sales and online customer service, Karine combines proactivity, communication and dedication to identify opportunities and understand each client's needs. She is our presence in Três Rios, Paraíba do Sul, Sebollas and the surrounding region, offering close and committed service at every stage of the real estate journey."
+      },
+      "juliana-cogliatti": {
+        "role": "Real Estate Agent",
+        "biography": "With experience in administration, communication and team management, Juliana brings organization and proactivity to her work in the real estate market. Communicative and committed, she seeks to understand each client's needs, identify opportunities and handle every service with agility, attention and dedication."
+      },
+      "maicon-goncalves": {
+        "role": "CEO & Founder",
+        "biography": "At the head of Horizonte Global Imóveis, Maicon believes that good business begins with good listening. With a strategic, proactive profile and an eye for opportunities, he conducts every negotiation with kindness, transparency and a focus on building lasting relationships of trust."
+      },
+      "eduardo-tavares": {
+        "role": "Communications Manager",
+        "biography": "Responsible for the communication and positioning of Horizonte Global Imóveis, Eduardo combines strategy, creativity and audiovisual production to strengthen the brand's presence. With a keen eye for trends and the stories behind each property, he turns opportunities into content that connects people, sparks interest and brings clients closer to Horizonte."
+      },
+      "luiza-tavares": {
+        "role": "Paid Traffic, Digital Presence and Web Development",
+        "biography": "Responsible for paid traffic and the digital presence of Horizonte Global Imóveis, Luiza also works as a web developer. She combines data, creativity and technology to bring the right properties to the right people, taking care of every detail of the online experience, from the first ad to the first contact with our team."
+      },
+      "matheus-braga": {
+        "role": "Real Estate Agent",
+        "biography": "Proactive, consistent and determined, Matheus is always looking for new opportunities for his clients. He believes good service goes beyond showing properties: it means being present, listening carefully and following every stage with dedication, offering support and confidence throughout the journey."
+      },
+      "juliano-henrique": {
+        "role": "Real Estate Agent",
+        "biography": "With active listening and service marked by patience and loyalty, Juliano values every stage of the real estate journey. His calm, responsible and detail-oriented approach helps conduct negotiations with security, transparency and respect, always seeking the best path for each client."
+      }
     }
   },
   "seo": {
@@ -210,7 +334,7 @@
     "newsTitle": "News from Itaipava and the mountains | Horizonte Global",
     "newsDescription": "Follow Horizonte Global Imóveis news and discover Studios Locanda in Itaipava. Sign up for our email updates.",
     "teamTitle": "Our team | Horizonte Global",
-    "teamDescription": "Discover the Horizonte Global team's approach to service and relationships. This presentation uses illustrative profiles.",
+    "teamDescription": "Meet the Horizonte Global Imóveis team: agents and professionals serving the mountainous region of Rio de Janeiro, Centro-Sul Fluminense and Portugal.",
     "previewTitle": "Opening scene preview | Horizonte Global",
     "imageAlt": "A home in the mountains — Horizonte Global Imóveis"
   }

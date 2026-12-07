@@ -1,7 +1,7 @@
 ﻿// Structural data only. All visitor-facing copy lives in messages/*.json.
 export const aboutContent = {
   values: [{ icon: 'care' }, { icon: 'region' }, { icon: 'security' }],
-  team: { src: '/images/equipe-horizonte-global.webp', width: 941, height: 1672 },
+  team: { src: '/images/equipe-horizonte-global-2026.webp', width: 1800, height: 1013 },
 } as const;
 
 export const brandContent = {

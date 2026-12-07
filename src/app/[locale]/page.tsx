@@ -1,5 +1,7 @@
 import { Header } from '@/components/sections/header';
 import { Hero } from '@/components/sections/hero';
+import { LaunchShowcase } from '@/components/sections/launch-showcase';
+import { DevelopmentsShowcase } from '@/components/sections/developments-showcase';
 import { BrandCarousel } from '@/components/sections/brand-carousel';
 import { BrandAbout } from '@/components/sections/brand-about';
 import { ContactCta } from '@/components/sections/contact-cta';
@@ -18,6 +20,8 @@ export default async function Home({ params }: LocaleProps) {
     <main id="conteudo">
       <Hero />
       <div className="home-after-hero">
+      <LaunchShowcase />
+      <DevelopmentsShowcase />
       <BrandCarousel />
       <BrandAbout />
       <ContactCta />

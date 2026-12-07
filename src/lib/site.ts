@@ -1,7 +1,7 @@
 const originalUrl = 'https://horizonteglobalnegocios.com.br';
 
-// Keep both on the current portal until the Portugal destination is defined.
-export const propertyDestinations = { brazil: originalUrl, portugal: originalUrl } as const;
+// Brazil: current commercial portal (Loft). Portugal: Maicon's Century 21 page.
+export const propertyDestinations = { brazil: originalUrl, portugal: 'https://maicon.century21.pt/' } as const;
 
 export const site = {
   name: 'Horizonte Global',

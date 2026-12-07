@@ -35,18 +35,15 @@ export default async function TeamPage({ params }: LocaleProps) {
           <ul className="team-grid">
             {teamMembers.map((member, index) => <li key={member.id}>
               <article id={`consultor-${member.id}`} className="team-member" aria-labelledby={`name-${member.id}`} tabIndex={-1}>
-                <div className="team-member__portrait"><Image src={member.image} width={1024} height={1536} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" alt={`${copy.portrait} ${member.name}`} loading={index < 2 ? 'eager' : 'lazy'} /></div>
+                <div className="team-member__portrait"><Image src={member.image} width={960} height={1280} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" alt={`${copy.portrait} ${member.name}`} loading={index < 2 ? 'eager' : 'lazy'} /></div>
                 <div className="team-member__body">
                   <h3 id={`name-${member.id}`}>{member.name}</h3>
-                  <p className="team-member__role">{copy[member.id.split('-')[0] as 'marina' | 'rafael' | 'camila' | 'andre'].role}</p>
-                  <p className="team-member__introduction">{copy[member.id.split('-')[0] as 'marina' | 'rafael' | 'camila' | 'andre'].biography}</p>
-                  <div className="team-member__actions">
-                    <a href={`#consultor-${member.id}`} aria-label={`${copy.instagram} ${member.name}`} title={`${copy.instagram} ${member.name}`}><ConsultantContactIcon name="instagram" /></a>
-                    <div className="team-member__contact-actions">
-                      <a href={`#consultor-${member.id}`} aria-label={`${copy.email} ${member.name}`} title={`${copy.email} ${member.name}`}><ConsultantContactIcon name="email" /></a>
-                      <a href={`#consultor-${member.id}`} aria-label={`${copy.phone} ${member.name}`} title={`${copy.phone} ${member.name}`}><ConsultantContactIcon name="phone" /></a>
-                    </div>
-                  </div>
+                  <p className="team-member__role">{copy.members[member.id].role}</p>
+                  <p className="team-member__introduction">{copy.members[member.id].biography}</p>
+                  {'contacts' in member && <div className="team-member__actions">
+                    <a href={member.contacts.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${copy.instagram} ${member.name}`} title={`${copy.instagram} ${member.name}`}><ConsultantContactIcon name="instagram" /></a>
+                    <a href={member.contacts.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`${copy.whatsapp} ${member.name}`} title={`${copy.whatsapp} ${member.name}`}><ConsultantContactIcon name="whatsapp" /></a>
+                  </div>}
                 </div>
               </article>
             </li>)}

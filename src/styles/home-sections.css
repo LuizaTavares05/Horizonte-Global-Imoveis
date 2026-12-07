@@ -1,0 +1,134 @@
+/* Home: launch showcase (Alverde by Locanda), five development cards and the floating
+   WhatsApp button. Uses only the existing tokens (wine, golds, ivory). */
+
+/* ---------- Launch showcase (horizontal panels) ---------- */
+.launch .section-heading { margin-inline: calc(var(--carousel-control-size) + var(--space-4)); }
+.launch__heading h2 span { font-size: .42em; font-style: italic; letter-spacing: 0; color: var(--color-accent-primary); white-space: nowrap; }
+.launch .launch-track { grid-auto-columns: 88%; }
+.launch-track > li { display: flex; }
+.launch-panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); width: 100%; height: clamp(31rem, 40vw, 36rem); overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-accent-primary) 35%, transparent); border-radius: var(--radius-card); background: var(--color-surface-soft); }
+.launch-panel__media { position: relative; margin: 0; overflow: hidden; background: var(--color-background-elevated); }
+.launch-panel__media img { object-fit: cover; }
+.launch-panel__media figcaption { position: absolute; left: var(--space-4); bottom: var(--space-4); padding: 6px 12px; border-radius: var(--radius-control); background: var(--color-image-caption); color: var(--color-text-on-photo); font-size: .75rem; backdrop-filter: blur(8px); }
+.launch-panel__content { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(1.5rem, 3vw, 3rem); }
+.launch-panel__kicker { margin: 0 0 var(--space-4); font-size: .6875rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent-primary); }
+.launch-panel__title { margin: 0 0 var(--space-5); font-family: var(--font-display); font-size: clamp(2rem, 2.8vw, 2.875rem); font-weight: 500; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+.launch-panel__text { margin: 0; max-width: 32rem; color: var(--color-text-secondary); font-size: .9375rem; line-height: 1.75; }
+.launch-panel__signature { margin: var(--space-5) 0 0; font-size: .8125rem; font-weight: 500; letter-spacing: .04em; color: var(--color-accent-light); }
+.launch-panel__cta, .launch-panel__actions { margin-top: var(--space-8); }
+.launch-panel__cta { align-self: flex-start; }
+.launch-panel__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.launch-panel__address { margin: 0 0 var(--space-3); font-style: normal; font-size: 1rem; font-weight: 600; color: var(--color-text-primary); }
+/* Numbers */
+.launch-panel--numbers, .launch-panel--units { grid-template-columns: 1fr; background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--color-accent-primary) 14%, transparent), transparent 55%), var(--color-surface-soft); }
+.launch-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-4) 0 var(--space-8); padding: var(--space-8) 0; list-style: none; border-block: 1px solid var(--color-border-subtle); }
+.launch-stats li { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.launch-stats strong { font-family: var(--font-display); font-size: clamp(3.5rem, 6vw, 6rem); font-weight: 500; line-height: .9; color: var(--color-accent-light); }
+.launch-stats span { font-size: .875rem; color: var(--color-text-secondary); }
+/* Leisure thumbnails */
+.launch-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.launch-thumbs figure { margin: 0; }
+.launch-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.launch-thumbs figcaption { margin-top: var(--space-1); font-size: .6875rem; line-height: 1.3; color: var(--color-text-secondary); }
+/* Unit types */
+.launch-units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.launch-units li { display: flex; flex-direction: column; padding: var(--space-6); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); background: rgb(0 0 0 / 10%); }
+.launch-units h4 { margin: 0 0 var(--space-2); font-size: 1rem; font-weight: 600; }
+.launch-units strong { margin-bottom: var(--space-4); font-family: var(--font-display); font-size: clamp(1.5rem, 2vw, 2rem); font-weight: 500; line-height: 1.05; white-space: nowrap; color: var(--color-accent-light); }
+.launch-units p { margin: 0; font-size: .875rem; line-height: 1.7; color: var(--color-text-secondary); }
+/* Location */
+.launch-panel--location { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.launch-nearby { border-left: 1px solid var(--color-border-subtle); background: rgb(0 0 0 / 8%); }
+.launch-nearby h4 { margin: 0 0 var(--space-4); font-size: .6875rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent-primary); }
+.launch-nearby ul { margin: 0; padding: 0; list-style: none; }
+.launch-nearby li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--color-border-subtle); font-size: .9375rem; }
+.launch-nearby li strong { flex-shrink: 0; font-weight: 600; color: var(--color-accent-light); }
+.launch__disclaimer { display: block; margin-top: var(--space-1); font-size: .6875rem; color: var(--color-text-secondary); opacity: .8; }
+
+@media (max-width: 1100px) {
+  .launch-panel { height: auto; min-height: 31rem; }
+  .launch-units { grid-template-columns: 1fr; gap: var(--space-3); }
+  .launch-units li { padding: var(--space-4) var(--space-5); }
+}
+@media (max-width: 900px) {
+  .launch .launch-track { grid-auto-columns: 92%; }
+  .launch-panel, .launch-panel--location { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
+  .launch-panel--numbers, .launch-panel--units { grid-template-rows: 1fr; }
+  .launch-panel__media { aspect-ratio: 16 / 10; }
+  .launch-nearby { border-left: 0; border-top: 1px solid var(--color-border-subtle); }
+  .launch-stats { gap: var(--space-3); padding: var(--space-6) 0; }
+  .launch-stats strong { font-size: 3rem; }
+  .launch-stats span { font-size: .75rem; }
+  .launch-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .launch-thumbs img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 700px) {
+  .launch .section-heading { margin-inline: 0; }
+  /* Same pattern as desktop: every panel has the same height (the track row
+     stretches them) and content stays vertically centred. The two farthest
+     nearby places are hidden so the location panel does not set an excessive height. */
+  .launch-nearby li:nth-child(n + 5) { display: none; }
+  .launch-panel__content { padding: var(--space-6) var(--space-5); }
+  .launch-panel__title { font-size: 1.875rem; }
+  .launch-panel__text { font-size: .875rem; }
+  .launch-panel__cta { align-self: stretch; }
+  .launch-panel__actions .button { flex: 1 1 100%; }
+}
+
+/* ---------- Five development cards ---------- */
+.developments > .developments__container { width: min(calc(100% - var(--carousel-gutter) * 2), var(--carousel-max-width)); }
+.developments .developments__heading { margin-bottom: var(--space-6); }
+.developments .developments__heading h2.eyebrow { margin: 0; font-family: var(--font-body); font-size: .6875rem; font-weight: 500; line-height: 1.5; letter-spacing: .19em; color: var(--color-accent-primary); }
+.developments__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.developments__grid > li { display: flex; min-width: 0; }
+.development-card-reveal { display: flex; width: 100%; }
+.development-card { display: flex; flex-direction: column; width: 100%; min-height: 12rem; padding: var(--space-6) var(--space-5); overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-accent-primary) 70%, transparent); border-radius: 1rem; background: var(--color-text-on-dark); color: var(--color-background-primary); box-shadow: 0 10px 30px rgb(0 0 0 / 12%); transition: transform var(--duration-fast), box-shadow var(--duration-fast); }
+.development-card:is(:hover, :focus-visible) { transform: translateY(-3px); box-shadow: 0 16px 36px rgb(0 0 0 / 18%); }
+.development-card:focus-visible { outline-color: var(--color-accent-light); outline-offset: 4px; }
+.development-card__more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: auto; padding-top: var(--space-4); font-size: .8125rem; font-weight: 600; color: var(--color-accent-muted); }
+.development-card__more .arrow { width: 16px; height: 16px; }
+.development-card:hover .development-card__more .arrow { transform: translate(2px, -2px); }
+.development-card__icon { display: inline-grid; flex-shrink: 0; place-items: center; width: 40px; height: 40px; margin-bottom: var(--space-4); border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-accent-muted) 55%, transparent); color: var(--color-accent-muted); }
+.development-card__icon svg { width: 20px; height: 20px; }
+.development-card h3 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: 1.625rem; font-weight: 500; line-height: 1.05; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.development-card p { margin: 0; font-size: .875rem; line-height: 1.6; color: color-mix(in srgb, var(--color-background-primary) 78%, var(--color-text-on-dark)); }
+
+@media (max-width: 1200px) {
+  .developments__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); }
+  .developments__grid > li { grid-column: span 2; }
+  .developments__grid > li:nth-child(4) { grid-column: 2 / 4; }
+  .developments__grid > li:nth-child(5) { grid-column: 4 / 6; }
+}
+@media (max-width: 900px) {
+  .launch-highlight__inner { grid-template-columns: 1fr; }
+  .developments__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .developments__grid > li, .developments__grid > li:nth-child(4) { grid-column: auto; }
+  .developments__grid > li:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--space-5) / 2); }
+}
+@media (max-width: 700px) {
+  .launch-highlight__content { text-align: center; }
+  .launch-highlight__slot--text { margin-inline: auto; justify-items: center; }
+  .launch-highlight__slot--text span { width: 100%; }
+  .launch-highlight__slot--text span:last-child { width: 62%; }
+  .launch-highlight__cta { margin-inline: auto; }
+  .launch-highlight__facts { gap: var(--space-3); }
+  .developments__grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: var(--space-4); }
+  .developments__grid > li:nth-child(5) { grid-column: auto; width: 100%; }
+  .development-card { min-height: 0; padding: var(--space-5); }
+}
+
+/* ---------- Floating WhatsApp button ---------- */
+.whatsapp-float { position: fixed; right: var(--space-6); bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); z-index: 30; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; border: 1px solid rgb(240 208 149 / 70%); background: linear-gradient(135deg, #7e9a4f, #a39a4a 55%, #c2a45c); color: #fffaf0; box-shadow: 0 10px 28px rgb(0 0 0 / 28%); transition: transform var(--duration-fast), box-shadow var(--duration-fast), bottom var(--duration-fast); }
+.whatsapp-float svg { width: 32px; height: 32px; }
+/* Hover moves by whole pixels only (no scale/filter) so the icon stays crisp and centred. */
+.whatsapp-float:is(:hover, :focus-visible) { transform: translateY(-3px); background: linear-gradient(135deg, #8aa75a, #b0a656 55%, #cfb26a); box-shadow: 0 14px 34px rgb(0 0 0 / 32%); }
+/* On the home the ambient-sound control owns the corner: stack above it. */
+body:has(.intro-sound-control) .whatsapp-float { bottom: calc(var(--space-6) + 46px + var(--space-3) + env(safe-area-inset-bottom, 0px)); }
+/* Keep the footer's last line clear of the button. */
+.site-footer__bottom { padding-inline-end: max(0px, calc(var(--space-6) + 66px + var(--space-4) - var(--page-gutter))); }
+@media (max-width: 700px) {
+  .whatsapp-float { right: var(--space-4); bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; }
+  .whatsapp-float svg { width: 30px; height: 30px; }
+  body:has(.intro-sound-control) .whatsapp-float { bottom: calc(var(--space-4) + 46px + var(--space-3) + env(safe-area-inset-bottom, 0px)); }
+  .site-footer .site-footer__bottom { padding-inline-end: 0; padding-bottom: calc(var(--space-3) + 72px); }
+}

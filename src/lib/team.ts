@@ -1,24 +1,26 @@
-// Fictional presentation profiles. Replace these records with approved team
-// information and portraits before using them as real professional profiles.
+import { site } from './site';
+
+// Real team profiles. Portraits are optimized copies of public/images/corretores
+// (see docs/team-page.md). Visitor-facing role and biography live in
+// messages/*.json under team.members.<id>.
 export const teamMembers = [
   {
-    id: 'marina-duarte', name: 'Marina Duarte', role: 'Relacionamento e atendimento',
-    image: '/images/team/marina-duarte.png',
-    biography: 'Acredita que um bom relacionamento começa quando há espaço para ouvir. Sua forma de atender valoriza o tempo, as expectativas e a história de cada pessoa.',
+    id: 'maicon-goncalves', name: 'Maicon Gonçalves', image: '/images/team/maicon-goncalves.webp',
+    // Only this card shows contact buttons. CONFIRMAR: troque pelos canais
+    // pessoais do Maicon, se forem diferentes dos canais oficiais da empresa.
+    contacts: {
+      instagram: 'https://www.instagram.com/horizonteglobalimoveis/',
+      whatsapp: site.contact,
+    },
   },
-  {
-    id: 'rafael-costa', name: 'Rafael Costa', role: 'Consultoria e acompanhamento',
-    image: '/images/team/rafael-costa.png',
-    biography: 'Valoriza o diálogo e a construção de confiança ao longo do caminho. Gosta de organizar as informações e apresentar possibilidades com tranquilidade e clareza.',
-  },
-  {
-    id: 'camila-rocha', name: 'Camila Rocha', role: 'Experiência e relacionamento',
-    image: '/images/team/camila-rocha.png',
-    biography: 'Acredita na importância de uma experiência simples e humana. Sua atenção está nos pequenos detalhes que fazem cada pessoa se sentir ouvida e bem acompanhada.',
-  },
-  {
-    id: 'andre-martins', name: 'André Martins', role: 'Consultoria e conexões',
-    image: '/images/team/andre-martins.png',
-    biography: 'Enxerga cada conversa como o início de uma relação. Valoriza a troca de experiências, o respeito às diferentes histórias e a presença ao longo de cada decisão.',
-  },
+  { id: 'eduardo-tavares', name: 'Eduardo Tavares', image: '/images/team/eduardo-tavares.webp' },
+  { id: 'luiza-tavares', name: 'Luiza Tavares', image: '/images/team/luiza-tavares.webp' },
+  { id: 'bruna-rodrigues', name: 'Bruna Rodrigues', image: '/images/team/bruna-rodrigues.webp' },
+  { id: 'anderson-silva', name: 'Anderson Silva', image: '/images/team/anderson-silva.webp' },
+  { id: 'karine-planz', name: 'Karine Planz', image: '/images/team/karine-planz.webp' },
+  { id: 'juliana-cogliatti', name: 'Juliana Cogliatti', image: '/images/team/juliana-cogliatti.webp' },
+  { id: 'matheus-braga', name: 'Matheus Braga', image: '/images/team/matheus-braga.webp' },
+  { id: 'juliano-henrique', name: 'Juliano Henrique', image: '/images/team/juliano-henrique.webp' },
 ] as const;
+
+export type TeamMemberId = typeof teamMembers[number]['id'];

@@ -47,10 +47,9 @@
   .carousel-footer { gap: var(--space-2); }
   .carousel-footer > p { font-size: .625rem; }
   .carousel-count { min-width: 48px; font-size: .6875rem; }
+  /* On phones the carousels are swiped; side arrows would cover the cards. */
   .carousel-stage { --carousel-control-size: 48px; display: block; }
-  .carousel-stage > .carousel-side { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; background: var(--color-header); }
-  .carousel-side--previous { left: 0; }
-  .carousel-side--next { right: 0; }
+  .carousel-stage > .carousel-side { display: none; }
   .round-button { width: 44px; height: 44px; }
   .contact-cta h2 { font-size: 3.25rem; }
   .site-footer__bottom { flex-direction: column; align-items: start; gap: 0; overflow-wrap: anywhere; }

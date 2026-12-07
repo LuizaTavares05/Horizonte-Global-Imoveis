@@ -10,7 +10,8 @@
     "previous": "Anterior",
     "next": "Próximo",
     "of": "de",
-    "emptyTrap": "Deixe este campo vazio"
+    "emptyTrap": "Deixe este campo vazio",
+    "whatsappFloat": "Conversar com a Horizonte Global pelo WhatsApp"
   },
   "header": {
     "home": "Home",
@@ -45,11 +46,111 @@
   },
   "hero": {
     "eyebrow": "Horizonte Global · Imobiliária na Região Serrana do Rio de Janeiro",
-    "regions": "Região Serrana do Rio de Janeiro · Portugal",
+    "regions": "Região Serrana do Rio de Janeiro · Centro-Sul Fluminense · Portugal",
     "title": "Seu novo horizonte\ncomeça aqui.",
     "description": "Comprar, vender ou alugar um imóvel na serra.\nConte com uma equipe que conhece a região e escuta você.",
     "contact": "Converse com a equipe",
     "properties": "Encontre seu imóvel"
+  },
+  "launches": {
+    "eyebrow": "Lançamento em destaque",
+    "label": "Apresentação do lançamento Alverde",
+    "previous": "Painel anterior",
+    "next": "Próximo painel",
+    "drag": "Arraste para conhecer",
+    "disclaimer": "Imagens ilustrativas. Valores e condições sob consulta.",
+    "panels": {
+      "intro": "Apresentação",
+      "numbers": "Em números",
+      "leisure": "Lazer e bem-estar",
+      "mall": "Mall",
+      "units": "Tipologias",
+      "location": "Localização"
+    },
+    "intro": {
+      "tagline": "A serra no horizonte, a vida no seu ritmo.",
+      "text": "Em Itaipava, em frente ao Horto Municipal, o Alverde reúne moradia, serviços e hospitalidade em um só endereço. Studios e apartamentos para quem quer viver a serra com calma, ou investir nela.",
+      "cta": "Quero conhecer o Alverde",
+      "whatsappText": "Olá! Quero saber mais sobre o lançamento Alverde by Locanda, em Itaipava.",
+      "imageAlt": "Fachada do Alverde by Locanda ao entardecer, com as montanhas de Itaipava ao fundo"
+    },
+    "numbers": {
+      "title": "Um projeto completo, do térreo à cobertura.",
+      "text": "Dois prédios de uso misto que unem moradia e conveniência, com um mall no térreo para o dia a dia.",
+      "architect": "Arquitetura assinada por Guilherme Lima",
+      "units": "studios e apartamentos",
+      "shops": "lojas no mall",
+      "buildings": "prédios de uso misto"
+    },
+    "leisure": {
+      "title": "Bem-estar com vista para a serra.",
+      "text": "Na cobertura, uma piscina voltada para as montanhas de Itaipava. A estrutura se completa com SPA, academia, restaurante e lavanderia compartilhada.",
+      "pool": "Piscina na cobertura",
+      "spa": "SPA",
+      "gym": "Academia",
+      "restaurant": "Restaurante",
+      "laundry": "Lavanderia compartilhada"
+    },
+    "mall": {
+      "title": "Um mall no térreo.",
+      "text": "São 40 lojas previstas para comércio, serviços e gastronomia: conveniência para quem mora e uma oportunidade para quem quer empreender ou investir em imóveis para locação.",
+      "items": "Comércio · Serviços · Gastronomia",
+      "imageAlt": "Fachada do mall do Alverde, com lojas no térreo"
+    },
+    "units": {
+      "title": "Escolha o seu espaço.",
+      "studios": {
+        "name": "Studios",
+        "area": "29,94 a 49,17 m²",
+        "text": "Para aproveitar fins de semana, feriados e temporadas. Quando estiver livre, pode ser alugado por temporada em plataformas como o Airbnb."
+      },
+      "apartment": {
+        "name": "Apartamento 2 suítes",
+        "area": "74,96 m²",
+        "text": "Duas suítes, sala, cozinha, lavabo e varanda gourmet."
+      },
+      "shops": {
+        "name": "Lojas",
+        "area": "40 unidades",
+        "text": "No térreo, para comércio, serviços e gastronomia."
+      }
+    },
+    "location": {
+      "title": "No coração de Itaipava.",
+      "address": "Estrada União e Indústria, 9.595 · Itaipava, Petrópolis/RJ",
+      "access": "Em frente ao Horto Municipal, com acesso pela Estrada União e Indústria e uma via exclusiva prevista até a BR-040.",
+      "nearby": "A poucos minutos a pé",
+      "minutes": "min",
+      "map": "Ver no mapa"
+    }
+  },
+  "developments": {
+    "eyebrow": "Empreendimentos e regiões",
+    "label": "Empreendimentos e regiões em destaque",
+    "items": {
+      "granja-brasil": {
+        "title": "Granja Brasil",
+        "description": "Apartamentos, studios e outras opções na região."
+      },
+      "wall-suites": {
+        "title": "Wall Suites",
+        "description": "Invista em Itaipava. Apartamentos e opções de investimento na serra."
+      },
+      "borgo-del-vino": {
+        "title": "Borgo del Vino",
+        "description": "Terrenos e oportunidades em toda a região."
+      },
+      "quinta-do-lago": {
+        "title": "Quinta do Lago",
+        "description": "Um dos condomínios mais exclusivos da região."
+      },
+      "vale-do-barao": {
+        "title": "Vale do Barão",
+        "description": "Natureza, tranquilidade e qualidade de vida."
+      }
+    },
+    "cta": "Ver opções",
+    "newTab": "abre o portal de imóveis em nova aba"
   },
   "about": {
     "title": "Quem nós somos",
@@ -180,26 +281,49 @@
     "p2": "Conheça o nosso jeito de atender e converse com a equipe sobre o que faz sentido para você.",
     "contact": "Fale com a equipe",
     "profiles": "Conheça os perfis",
-    "illustrative": "perfis ilustrativos",
-    "portrait": "Retrato fictício de",
+    "illustrative": "profissionais",
+    "portrait": "Retrato de",
     "instagram": "Instagram de",
     "email": "Email de",
     "phone": "Telefone de",
-    "marina": {
-      "role": "Relacionamento e atendimento",
-      "biography": "Acredita que um bom relacionamento começa quando há espaço para ouvir. Sua forma de atender valoriza o tempo, as expectativas e a história de cada pessoa."
-    },
-    "rafael": {
-      "role": "Consultoria e acompanhamento",
-      "biography": "Valoriza o diálogo e a construção de confiança ao longo do caminho. Gosta de organizar as informações e apresentar possibilidades com tranquilidade e clareza."
-    },
-    "camila": {
-      "role": "Experiência e relacionamento",
-      "biography": "Acredita na importância de uma experiência simples e humana. Sua atenção está nos pequenos detalhes que fazem cada pessoa se sentir ouvida e bem acompanhada."
-    },
-    "andre": {
-      "role": "Consultoria e conexões",
-      "biography": "Enxerga cada conversa como o início de uma relação. Valoriza a troca de experiências, o respeito às diferentes histórias e a presença ao longo de cada decisão."
+    "whatsapp": "WhatsApp de",
+    "members": {
+      "bruna-rodrigues": {
+        "role": "Corretora de Imóveis",
+        "biography": "Com ampla experiência em vendas e atendimento ao público, Bruna é comunicativa, proativa e dedicada a compreender as necessidades de cada cliente. Sua facilidade em lidar com diferentes perfis e sua iniciativa na busca por oportunidades tornam cada atendimento mais próximo, dinâmico e personalizado."
+      },
+      "anderson-silva": {
+        "role": "Corretor de Imóveis | São José do Vale do Rio Preto e Região",
+        "biography": "Proativo e sempre atento às oportunidades, Anderson é o nosso representante em São José do Vale do Rio Preto, Posse, Areal e região. Com dedicação e iniciativa, atua para aproximar clientes das melhores oportunidades imobiliárias, oferecendo um atendimento próximo e comprometido em cada etapa."
+      },
+      "karine-planz": {
+        "role": "Corretora de Imóveis | Três Rios e Região",
+        "biography": "Com experiência em vendas e atendimento online, Karine une proatividade, comunicação e dedicação para identificar oportunidades e compreender as necessidades de cada cliente. É o nosso braço em Três Rios, Paraíba do Sul, Sebollas e região, oferecendo um atendimento próximo e comprometido em cada etapa da jornada imobiliária."
+      },
+      "juliana-cogliatti": {
+        "role": "Corretora de Imóveis",
+        "biography": "Com experiência em administração, comunicação e gestão de equipes, Juliana une organização e proatividade em sua atuação no mercado imobiliário. Comunicativa e comprometida, busca compreender as necessidades de cada cliente, identificar oportunidades e conduzir cada atendimento com agilidade, atenção e dedicação."
+      },
+      "maicon-goncalves": {
+        "role": "CEO & Founder",
+        "biography": "À frente da Horizonte Global Imóveis, Maicon acredita que bons negócios começam com uma boa escuta. Com perfil estratégico, proativo e atento às oportunidades, conduz cada negociação com gentileza, transparência e foco em construir relações de confiança duradouras."
+      },
+      "eduardo-tavares": {
+        "role": "Gerente de Comunicação",
+        "biography": "Responsável pela comunicação e posicionamento da Horizonte Global Imóveis, Eduardo une estratégia, criatividade e produção audiovisual para fortalecer a presença da marca. Com olhar atento às tendências e às histórias por trás de cada imóvel, transforma oportunidades em conteúdos que conectam pessoas, despertam interesse e aproximam clientes da Horizonte."
+      },
+      "luiza-tavares": {
+        "role": "Tráfego Pago, Presença Digital e Desenvolvimento Web",
+        "biography": "Responsável pelo tráfego pago e pela presença digital da Horizonte Global Imóveis, Luiza também atua como desenvolvedora web. Une dados, criatividade e tecnologia para levar os imóveis certos às pessoas certas, cuidando de cada detalhe da experiência on-line, do primeiro anúncio ao primeiro contato com a nossa equipe."
+      },
+      "matheus-braga": {
+        "role": "Corretor de Imóveis",
+        "biography": "Proativo, constante e determinado, Matheus está sempre em busca de novas oportunidades para seus clientes. Acredita que um bom atendimento vai além de apresentar imóveis: é estar presente, ouvir com atenção e acompanhar cada etapa com dedicação, oferecendo suporte e confiança durante toda a jornada."
+      },
+      "juliano-henrique": {
+        "role": "Corretor de Imóveis",
+        "biography": "Com uma escuta ativa e um atendimento marcado pela paciência e lealdade, Juliano valoriza cada etapa da jornada imobiliária. Sua postura tranquila, responsável e atenta aos detalhes contribui para conduzir negociações com segurança, transparência e respeito, sempre buscando o melhor caminho para cada cliente."
+      }
     }
   },
   "seo": {
@@ -210,7 +334,7 @@
     "newsTitle": "Novidades em Itaipava e na serra | Horizonte Global",
     "newsDescription": "Acompanhe as novidades da Horizonte Global Imóveis e conheça o lançamento Studios Locanda em Itaipava. Cadastre seu email para receber novidades.",
     "teamTitle": "Equipe | Horizonte Global",
-    "teamDescription": "Conheça a proposta de atendimento e relacionamento da equipe Horizonte Global. Página de apresentação com perfis ilustrativos.",
+    "teamDescription": "Conheça a equipe da Horizonte Global Imóveis: corretores e profissionais que atendem a Região Serrana do Rio de Janeiro, o Centro-Sul Fluminense e Portugal.",
     "previewTitle": "Prévia da cena de entrada | Horizonte Global",
     "imageAlt": "Casa na serra — Horizonte Global Imóveis"
   }

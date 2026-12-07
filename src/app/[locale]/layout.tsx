@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { locales } from '@/i18n/routing';
 import { initLocale, localeCopy, type LocaleProps } from '@/i18n/server';
 import { LeadAttribution } from '@/components/analytics/lead-attribution';
+import { WhatsAppFloat } from '@/components/ui/whatsapp-float';
 import '@/styles/globals.css';
 
 const displayFont = Cormorant_Garamond({
@@ -30,5 +31,5 @@ export function generateStaticParams() { return locales.map(locale => ({ locale 
 export default async function RootLayout({ children, params }: Readonly<{ children: React.ReactNode }> & LocaleProps) {
   const locale = await initLocale(params);
   const messages = await localeCopy(locale);
-  return <html lang={locale} className={`${displayFont.variable} ${bodyFont.variable}`}><body><NextIntlClientProvider locale={locale} messages={messages} timeZone="America/Sao_Paulo"><Suspense fallback={null}><LeadAttribution /></Suspense><a className="skip-link" href="#conteudo">{messages.common.skip}</a>{children}</NextIntlClientProvider></body></html>;
+  return <html lang={locale} className={`${displayFont.variable} ${bodyFont.variable}`}><body><NextIntlClientProvider locale={locale} messages={messages} timeZone="America/Sao_Paulo"><Suspense fallback={null}><LeadAttribution /></Suspense><a className="skip-link" href="#conteudo">{messages.common.skip}</a>{children}<WhatsAppFloat label={messages.common.whatsappFloat} /></NextIntlClientProvider></body></html>;
 }
