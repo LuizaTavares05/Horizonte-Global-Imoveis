@@ -20,12 +20,12 @@ npm start
 
 | Caminho | Comportamento |
 | --- | --- |
-| `/` | Landing institucional com intro cinematográfica, diferenciais e apresentação da marca |
+| `/` | Landing institucional com hero fotográfico (zoom suave), lançamentos, diferenciais e apresentação da marca |
 | `/#sobre-nos`, `/#diferenciais` | Seções da landing |
 | `/equipe` | Perfis ilustrativos, que precisam de aprovação antes de representar pessoas reais |
 | `/contato` | Formulário de contato |
 | `/novidades` | Newsletter integrada ao Apps Script por `NEXT_PUBLIC_LEADS_URL` |
-| `/previa-intro` | Prévia sem indexação da cena de entrada |
+| `/previa-intro` | Prévia sem indexação da foto do hero |
 | `/sobre` | Redireciona para `/#sobre-nos` |
 | `/imoveis`, `/busca`, `/imoveis/[slug]` | Redirecionam ao catálogo do portal original |
 | `/anuncie` | Redireciona à página de anúncio do portal original |

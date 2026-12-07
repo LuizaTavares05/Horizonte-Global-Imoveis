@@ -8,8 +8,9 @@ import { InternalTheme } from '@/components/theme/internal-theme';
 import { ButtonLink } from '@/components/ui/button-link';
 import { ConsultantContactIcon } from '@/components/ui/consultant-contact-icon';
 import { teamMembers } from '@/lib/team';
+import { placeholderFor } from '@/lib/image-placeholders';
 
-export async function generateMetadata({ params }: LocaleProps) { return { ...await localizedMetadata(params, 'team', '/equipe'), robots: { index: false, follow: true } }; }
+export async function generateMetadata({ params }: LocaleProps) { return localizedMetadata(params, 'team', '/equipe'); }
 
 export default async function TeamPage({ params }: LocaleProps) {
   const locale = await initLocale(params);
@@ -35,7 +36,7 @@ export default async function TeamPage({ params }: LocaleProps) {
           <ul className="team-grid">
             {teamMembers.map((member, index) => <li key={member.id}>
               <article id={`consultor-${member.id}`} className="team-member" aria-labelledby={`name-${member.id}`} tabIndex={-1}>
-                <div className="team-member__portrait"><Image src={member.image} width={960} height={1280} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" alt={`${copy.portrait} ${member.name}`} loading={index < 2 ? 'eager' : 'lazy'} /></div>
+                <div className="team-member__portrait"><Image src={member.image} width={960} height={1280} placeholder={placeholderFor(member.image) ? 'blur' : 'empty'} blurDataURL={placeholderFor(member.image)} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" alt={`${copy.portrait} ${member.name}`} loading={index < 2 ? 'eager' : 'lazy'} /></div>
                 <div className="team-member__body">
                   <h3 id={`name-${member.id}`}>{member.name}</h3>
                   <p className="team-member__role">{copy.members[member.id].role}</p>

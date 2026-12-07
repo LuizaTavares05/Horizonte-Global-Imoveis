@@ -11,6 +11,7 @@ import { HomeTheme } from '@/components/theme/home-theme';
 import { BusinessSchema } from '@/components/sections/business-schema';
 import { initLocale, localizedMetadata, type LocaleProps } from '@/i18n/server';
 
+
 export async function generateMetadata({ params }: LocaleProps) { return localizedMetadata(params, 'home', '/'); }
 export default async function Home({ params }: LocaleProps) {
   await initLocale(params);

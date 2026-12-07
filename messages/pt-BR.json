@@ -31,12 +31,6 @@
     "en": "English"
   },
   "intro": {
-    "eyebrow": "Um lugar. Um novo começo.",
-    "title": "Entre no seu\nnovo horizonte.",
-    "description": "Deixe a paisagem se revelar.",
-    "enter": "Venha viver essa experiência",
-    "loading": "Preparando a paisagem…",
-    "imageError": "A paisagem não carregou. Continue para acessar a home.",
     "soundOn": "Ativar som ambiente",
     "soundOff": "Desativar som ambiente",
     "soundPaused": "Som pausado durante a rolagem",
@@ -327,13 +321,13 @@
     }
   },
   "seo": {
-    "homeTitle": "Imobiliária em Petrópolis e Itaipava | Horizonte Global",
-    "homeDescription": "Conheça a Horizonte Global Imóveis, com atuação em Petrópolis, Itaipava e Araras. Atendimento próximo para comprar, vender ou alugar. Converse com a equipe.",
-    "contactTitle": "Contato com a imobiliária | Horizonte Global",
-    "contactDescription": "Fale com a Horizonte Global Imóveis sobre compra, venda e locação em Petrópolis, Itaipava e Araras. Atendimento por WhatsApp, telefone ou email.",
+    "homeTitle": "Imobiliária em Itaipava e Petrópolis | Horizonte Global",
+    "homeDescription": "Imobiliária em Itaipava, Petrópolis: compra, venda e locação na Região Serrana, no Centro-Sul Fluminense e em Portugal. Conheça o lançamento Alverde.",
+    "contactTitle": "Contato | Imobiliária em Itaipava | Horizonte Global",
+    "contactDescription": "Fale com a Horizonte Global Imóveis sobre compra, venda e locação em Itaipava, Petrópolis e região. Atendimento por WhatsApp, telefone ou email.",
     "newsTitle": "Novidades em Itaipava e na serra | Horizonte Global",
-    "newsDescription": "Acompanhe as novidades da Horizonte Global Imóveis e conheça o lançamento Studios Locanda em Itaipava. Cadastre seu email para receber novidades.",
-    "teamTitle": "Equipe | Horizonte Global",
+    "newsDescription": "Acompanhe as novidades da Horizonte Global Imóveis e conheça o lançamento Alverde by Locanda, em Itaipava. Cadastre seu email para receber novidades.",
+    "teamTitle": "Corretores em Itaipava e Região Serrana | Horizonte Global",
     "teamDescription": "Conheça a equipe da Horizonte Global Imóveis: corretores e profissionais que atendem a Região Serrana do Rio de Janeiro, o Centro-Sul Fluminense e Portugal.",
     "previewTitle": "Prévia da cena de entrada | Horizonte Global",
     "imageAlt": "Casa na serra — Horizonte Global Imóveis"

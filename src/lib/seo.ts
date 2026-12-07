@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { site } from './site';
 import { locales, localizedHref, type Locale } from '@/i18n/routing';
 
-// One public origin for canonical, social metadata and sitemap.
-// A stale SITE_URL in hosting must not override the domain in site.ts.
+// One public origin for canonical, social metadata and sitemap (site.url, set by
+// NEXT_PUBLIC_SITE_URL). The old SITE_URL variable is intentionally not read.
 export const seo = {
   origin: site.url,
   indexable: process.env.NODE_ENV === 'production' && process.env.SEO_INDEXABLE === 'true',
 };
 
-export const publicPages = ['/', '/contato', '/novidades'] as const;
+export const publicPages = ['/', '/equipe', '/contato', '/novidades'] as const;
 const image = { url: '/images/casa-serra-1672.webp', width: 1672, height: 941, alt: 'Casa na serra — Horizonte Global Imóveis' };
 const openGraphLocales = { 'pt-BR': 'pt_BR', 'pt-PT': 'pt_PT', en: 'en_GB' } as const;
 

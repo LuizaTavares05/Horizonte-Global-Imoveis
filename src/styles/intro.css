@@ -1,10 +1,6 @@
 .home-experience { position: relative; isolation: isolate; max-width: 100%; overflow-x: clip; background: var(--color-hero-background); }
 .home-experience { --home-hero-min-height: 820px; }
-/* While scrolling is locked, body gets padding-right equal to the scrollbar width.
-   Extend this box into that padding (content width unchanged) so the photograph
-   is not clipped short and no strip of the page background shows on the right. */
-.home-experience[data-intro-locked] { max-width: none; margin-right: calc(-1 * var(--intro-scrollbar-width, 0px)); padding-right: var(--intro-scrollbar-width, 0px); }
-/* Keep viewport width when scrolling unlocks: 100% would shrink by the scrollbar. */
+/* Keep viewport width: 100% would shrink by the scrollbar. */
 .home-experience > .home-intro-scene { position: absolute; z-index: -1; width: 100vw; height: var(--home-hero-height, max(var(--home-hero-min-height), 100svh)); right: auto; bottom: auto; container-type: size; }
 /* Match the camera geometry before hydration, rather than resizing a painted image. */
 .home-experience .home-intro-scene__image {
@@ -24,34 +20,28 @@
 .home-intro-scene__edge-blur { position: absolute; inset: 0; background: transparent; backdrop-filter: blur(var(--hero-blur)); mask-image: linear-gradient(90deg, black 0%, transparent 24%, transparent 76%, black 100%), linear-gradient(transparent var(--header-height), black calc(var(--header-height) + 88px)); mask-composite: intersect; pointer-events: none; }
 .home-experience .header--solid { backdrop-filter: none; }
 .home-experience__content { position: relative; }
-.home-experience[data-intro-phase='boot'] .home-intro-scene__image,
-.home-experience[data-intro-phase='entry'] .home-intro-scene__image { filter: blur(var(--intro-initial-blur, 14px)); }
-/* Keep the server's first frame at introConfig.breathScale until GSAP takes over. */
-@media (prefers-reduced-motion: no-preference) {
-  .home-experience[data-intro-phase='boot'] .home-intro-scene__image,
-  .home-experience[data-intro-phase='entry'] .home-intro-scene__image { transform: scale(1.02); }
+/* Hero reveal, first frame = GSAP's starting point (introConfig.startScale), so
+   nothing jumps when the animation takes over. No animated filter: blurring a
+   full-screen image every frame is what made the transition stutter. */
+.home-experience[data-intro-ready='false'] .home-intro-scene__image { transform: scale(var(--intro-start-scale, 1.02)); }
+@media (prefers-reduced-motion: reduce) {
+  .home-experience .home-intro-scene__image { transform: scale(var(--zoom, 1.08)); }
 }
-/* The fixed header keeps its width while the intro locks and unlocks scrolling. */
-.home-experience .header { right: auto; width: calc(100vw - var(--intro-scrollbar-width, 0px)); }
-.home-experience[data-intro-phase='boot'] .home-experience__content,
-.home-experience[data-intro-phase='entry'] .home-experience__content { opacity: 0; visibility: hidden; }
+/* Tiny blurred preview, visible from the first paint. The sharp photo loads
+   underneath; fading this layer out reads as the photo coming into focus
+   (opacity only, composited) and it never paints in strips. It does not move,
+   so its static blur is rasterized once; inset -32px hides the blur's soft edges. */
+.home-experience .home-intro-scene__preview { position: absolute; inset: -32px; background: var(--intro-placeholder) 50% 55% / cover no-repeat; filter: blur(16px); transition: opacity var(--intro-focus, 1800ms) cubic-bezier(.45, 0, .2, 1); will-change: opacity; pointer-events: none; }
+.home-experience[data-intro-ready='true'] .home-intro-scene__preview { opacity: 0; }
+@media (max-width: 700px) { .home-experience .home-intro-scene__preview { background-position: 57% 55%; } }
+/* The edge blur (backdrop-filter) would be recomputed every frame while the photo
+   zooms underneath; it fades in once the movement has settled. */
+.home-experience .home-intro-scene__edge-blur { opacity: 0; transition: opacity 700ms var(--ease-out); }
+.home-experience[data-intro-settled='true'] .home-intro-scene__edge-blur { opacity: 1; }
+/* The hero copy stays still; only the background photo animates. */
 .home-experience .hero--cinematic { background: transparent; }
 .home-experience .hero--cinematic .hero__actions { animation: none; }
 .home-after-hero, .home-experience .site-footer { background: var(--color-background-primary); }
-.home-intro-entry { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--space-6); overflow-y: auto; overscroll-behavior: contain; background: var(--color-intro-entry-shade); }
-.home-experience[data-intro-phase='boot'] .home-intro-entry { visibility: hidden; }
-.home-intro-entry__panel { text-align: center; width: 100%; max-width: 52rem; padding-block: var(--space-6); }
-.home-experience[data-intro-phase='entry'][data-intro-ready='false'] .home-intro-entry__panel { visibility: hidden; }
-.home-intro-entry__logo { display: block; width: clamp(280px, 42vw, 500px); max-width: 100%; height: auto; margin: 0 auto var(--space-8); }
-.home-intro-entry__languages { display: flex; justify-content: center; gap: var(--space-4); }
-.home-intro-entry__languages .button { width: auto; min-height: 48px; padding: 12px 22px; font-size: 1rem; font-weight: 600; background: color-mix(in srgb, var(--color-accent-primary) 20%, transparent); color: var(--color-accent-light); border: 1px solid var(--color-accent-deep); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background-color var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast); }
-.home-intro-entry__languages .button:is(:hover, :focus-visible):not(:disabled) { background: var(--color-accent-light); color: #3C0009; border-color: var(--color-accent-light); box-shadow: 0 0 20px rgb(240 208 149 / 40%), inset 0 1px 0 rgb(255 255 255 / 50%); }
-.home-intro-entry .eyebrow { margin-bottom: var(--space-5); }
-.home-intro-entry h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.5rem, 6.5vw, 6.5rem); line-height: .98; letter-spacing: -.025em; margin: 0; }
-.home-intro-entry__description { margin: var(--space-6) auto var(--space-8); font-size: 1rem; line-height: 1.7; }
-.home-intro-entry .button { cursor: pointer; }
-.home-intro-entry .button:disabled { cursor: wait; opacity: .65; }
-.home-intro-entry__error, .home-intro-entry__status { margin-top: var(--space-4); font-size: .75rem; }
 .intro-sound-control { position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 25; display: flex; align-items: center; flex-direction: row-reverse; gap: var(--space-3); max-width: calc(100vw - 3rem); }
 .intro-sound-control__button { width: 46px; height: 46px; flex: 0 0 46px; border: 1px solid var(--color-border-subtle); border-radius: 50%; display: grid; place-items: center; color: var(--color-text-primary); background: var(--color-image-caption); backdrop-filter: blur(12px); cursor: pointer; transition: background-color var(--duration-fast), border-color var(--duration-fast); }
 .intro-sound-control__button svg { width: 20px; height: 20px; }
@@ -60,15 +50,5 @@
 .intro-sound-control__status { font-size: .6875rem; max-width: 220px; padding: 8px 12px; border-radius: var(--radius-card); background: var(--color-image-caption); }
 .intro-sound-control__status:empty { display: none; }
 @media (max-width: 700px) {
-  .home-intro-entry { padding-inline: var(--space-5); }
-  .home-intro-entry__languages { margin-inline: auto; }
-  .home-intro-entry h2 { font-size: clamp(3.25rem, 12.5vw, 4.75rem); }
-  .home-intro-entry__description { font-size: .875rem; }
   .intro-sound-control { right: var(--space-4); bottom: var(--space-4); }
-}
-@media (max-height: 650px) {
-  .home-intro-entry { place-items: center; }
-  .home-intro-entry__logo { width: min(340px, 45vh); margin-bottom: var(--space-5); }
-  .home-intro-entry h2 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
-  .home-intro-entry__description { margin-block: var(--space-4); }
 }

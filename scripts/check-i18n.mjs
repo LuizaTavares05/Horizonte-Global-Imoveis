@@ -38,19 +38,19 @@ for (const locale of locales) {
     assert.equal(meta(html, 'description'), copy[locale].seo[`${type}Description`]);
     assert.equal(meta(html, 'og:locale'), { 'pt-BR': 'pt_BR', 'pt-PT': 'pt_PT', en: 'en_GB' }[locale]);
     assert.ok(html.includes(`href="/flags/${locale === 'pt-BR' ? 'br' : locale === 'pt-PT' ? 'pt' : 'gb'}.svg"`) || html.includes(`src="/flags/${locale === 'pt-BR' ? 'br' : locale === 'pt-PT' ? 'pt' : 'gb'}.svg"`));
-    if (index < 3) {
+    {
       for (const language of locales) {
         assert.equal(new URL(tags(html).find(tag => tag.hreflang === language)?.href).href, new URL(routes[language][index], origin).href);
       }
       if (indexable === undefined) indexable = !/noindex/.test(meta(html, 'robots'));
       assert.equal(!/noindex/.test(meta(html, 'robots')), indexable);
-    } else assert.match(meta(html, 'robots'), /noindex/);
+    }
     console.log(`OK ${path}: idioma, HTML, SEO e canonical.`);
   }
 }
 const { html: sitemap } = await get('/sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort();
-assert.deepEqual(urls, indexable ? locales.flatMap(locale => routes[locale].slice(0, 3).map(path => new URL(path, origin).href)).sort() : []);
+assert.deepEqual(urls, indexable ? locales.flatMap(locale => routes[locale].map(path => new URL(path, origin).href)).sort() : []);
 assert.equal((await get('/api/contact')).response.status, 405);
 assert.equal((await get('/es/contact')).response.status, 404);
 for (const [path, target] of [['/sobre', '/#sobre-nos'], ['/en/about', '/en#sobre-nos'], ['/pt-PT/sobre', '/pt-PT#sobre-nos']]) {

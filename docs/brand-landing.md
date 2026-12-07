@@ -8,15 +8,15 @@ Decisões confirmadas: reunir apenas Sobre nós na home, manter Contato como pá
 
 ## Estrutura preservada
 
-- `HomeIntro`, fotografia, áudio, animação GSAP, sessão, Escape e movimento reduzido permanecem com a implementação existente.
+- `HomeIntro` (dez/2026): sem tela de entrada. Hero visível desde o primeiro quadro; a foto aparece com prévia borrada e se revela com zoom suave e foco (GSAP, `introConfig.timing.zoom`). Som ambiente opcional pelo botão abaixo do WhatsApp; movimento reduzido mostra o quadro final.
 - Hero, carrossel horizontal, seção editorial clara, bloco de texto em duas colunas, CTA e footer mantêm a ordem e os estilos base.
-- `HomeTheme` mantém o fundo vinho fixo. Não há observadores de seção ou mudança de tema ao rolar ou focar elementos. A abertura cinematográfica e o áudio permanecem no `HomeIntro`.
+- `HomeTheme` mantém o fundo vinho fixo. Não há observadores de seção ou mudança de tema ao rolar ou focar elementos.
 - As seções após o hero alternam uma camada vinho translúcida nas posições pares. Hoje, Diferenciais e o CTA ficam normais, e Sobre nós recebe a camada. O efeito é um pseudo-elemento isolado atrás do conteúdo, sem alterar o fundo da página, a opacidade de textos/fotos ou as interações. A intensidade fica em `--home-section-overlay`, em `brand-landing.css`.
 - O header é independente do fundo da página: use `<Header surface="dark" />` ou `<Header surface="light" />`. Suas cores ficam em `src/styles/header.css`, sem consumir os contextos de página. A home e Contato escolhem `dark`; Equipe escolhe `light`.
 - O carrossel apresenta quatro diferenciais reais de atendimento no lugar do catálogo fictício. Mantém scroll-snap, botões, teclado e contador.
 - Sobre nós apresenta título, textos, valores e história expansível na coluna esquerda, com a foto original na direita. No celular, o conteúdo passa para uma coluna. A decoração de montanhas foi removida da landing.
 - Contato preserva o formulário que prepara a mensagem para revisão e envio manual pelo WhatsApp, com assuntos institucionais.
-- Uma primeira entrada por link direto para uma seção abre o conteúdo solicitado sem a tela de introdução. Entradas normais pela home preservam a experiência cinematográfica original.
+- Links diretos para seções abrem o conteúdo solicitado normalmente (não há tela de entrada).
 - O footer compartilhado ocupa toda a largura. Usa `public/brand/footer-pattern-escuro.svg` em fundos escuros e `public/brand/footer-pattern-claro (1).svg` no contexto `light`, em repetição de 280 px. O copyright fica em uma faixa sólida. Os padrões do usuário foram preservados.
 
 ## Conteúdo e manutenção

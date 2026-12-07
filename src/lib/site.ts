@@ -3,10 +3,21 @@ const originalUrl = 'https://horizonteglobalnegocios.com.br';
 // Brazil: current commercial portal (Loft). Portugal: Maicon's Century 21 page.
 export const propertyDestinations = { brazil: originalUrl, portugal: 'https://maicon.century21.pt/' } as const;
 
+// Public origin of this landing (canonical, sitemap, social cards). Set
+// NEXT_PUBLIC_SITE_URL in the hosting when the definitive domain exists, e.g.
+// https://www.exemplo.com.br, and redeploy. Invalid values fall back safely.
+const fallbackUrl = 'https://horizonte-global-imoveis.vercel.app';
+function publicOrigin(value: string | undefined) {
+  try {
+    const url = new URL(value ?? '');
+    return url.protocol === 'https:' && url.pathname === '/' && !url.search && !url.hash ? url.origin : fallbackUrl;
+  } catch { return fallbackUrl; }
+}
+
 export const site = {
   name: 'Horizonte Global',
-  url: 'https://horizonte-global-imoveis.vercel.app',
-  description: 'Conheça a Horizonte Global Imóveis, com atuação em Petrópolis, Itaipava e Araras. Atendimento próximo para comprar, vender ou alugar. Converse com a equipe.',
+  url: publicOrigin(process.env.NEXT_PUBLIC_SITE_URL),
+  description: 'Imobiliária em Itaipava, Petrópolis: compra, venda e locação na Região Serrana, no Centro-Sul Fluminense e em Portugal. Conheça o lançamento Alverde.',
   originalUrl,
   contact: 'https://wa.me/5524993292162',
   catalog: `${originalUrl}/busca`,

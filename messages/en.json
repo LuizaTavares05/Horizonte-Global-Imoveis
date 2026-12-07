@@ -31,12 +31,6 @@
     "en": "English"
   },
   "intro": {
-    "eyebrow": "A place. A new beginning.",
-    "title": "Step into your\nnew horizon.",
-    "description": "Let the landscape unfold.",
-    "enter": "Experience a new horizon",
-    "loading": "Preparing the landscape…",
-    "imageError": "The landscape could not load. Continue to the home page.",
     "soundOn": "Enable ambient sound",
     "soundOff": "Mute ambient sound",
     "soundPaused": "Sound paused while scrolling",
@@ -327,13 +321,13 @@
     }
   },
   "seo": {
-    "homeTitle": "Real estate in Petrópolis and Itaipava | Horizonte Global",
-    "homeDescription": "Meet Horizonte Global Imóveis in Petrópolis, Itaipava and Araras. Personal support to buy, sell or rent a property. Talk to our team.",
-    "contactTitle": "Contact our real estate team | Horizonte Global",
-    "contactDescription": "Contact Horizonte Global Imóveis about buying, selling or renting in Petrópolis, Itaipava and Araras. Reach us by WhatsApp, phone or email.",
+    "homeTitle": "Real estate agency in Itaipava, Petrópolis | Horizonte Global",
+    "homeDescription": "Real estate agency in Itaipava, Petrópolis: buy, sell or rent in the mountains of Rio de Janeiro, Centro-Sul Fluminense and Portugal. Discover Alverde.",
+    "contactTitle": "Contact | Real estate in Itaipava | Horizonte Global",
+    "contactDescription": "Contact Horizonte Global Imóveis about buying, selling or renting in Itaipava, Petrópolis and the region. Reach us by WhatsApp, phone or email.",
     "newsTitle": "News from Itaipava and the mountains | Horizonte Global",
-    "newsDescription": "Follow Horizonte Global Imóveis news and discover Studios Locanda in Itaipava. Sign up for our email updates.",
-    "teamTitle": "Our team | Horizonte Global",
+    "newsDescription": "Follow Horizonte Global Imóveis news and discover the Alverde by Locanda launch in Itaipava. Sign up for our email updates.",
+    "teamTitle": "Real estate agents in Itaipava | Horizonte Global",
     "teamDescription": "Meet the Horizonte Global Imóveis team: agents and professionals serving the mountainous region of Rio de Janeiro, Centro-Sul Fluminense and Portugal.",
     "previewTitle": "Opening scene preview | Horizonte Global",
     "imageAlt": "A home in the mountains — Horizonte Global Imóveis"

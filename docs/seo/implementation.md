@@ -24,7 +24,7 @@ Decisões: preservar o título criativo, explicar serviço e região no texto vi
 - `SEO_INDEXABLE=true`: libera indexação somente em build de produção e com `SITE_URL` preenchida. O padrão continua sendo revisão com `noindex, follow`.
 - `robots.txt` permite rastreamento para que mecanismos consigam ler `noindex`. Em revisão não anuncia sitemap; em produção indexável anuncia o sitemap do domínio configurado.
 - Sitemap contém somente `/`, `/contato` e `/novidades`, quando a indexação está habilitada. Sem datas de alteração inventadas, filtros, redirects, prévia ou perfis fictícios.
-- `/equipe` permanece `noindex` por conter perfis ilustrativos, mesmo em produção indexável. `/previa-intro` mantém sua exclusão.
+- `/equipe` é indexável desde dez/2026 (perfis reais). `/previa-intro` mantém sua exclusão.
 - JSON-LD na home descreve `Organization` e `WebSite`, com telefone e email já públicos. Endereço omitido porque a auditoria anterior encontrou divergência nas páginas antigas; confirmar antes de usar `RealEstateAgent` com endereço. Sem avaliações, imóveis ou pessoas fictícias no schema.
 - Hero e apresentação institucional esclarecem compra, venda e locação em Petrópolis, Itaipava e Araras. Não foram criadas páginas regionais artificiais.
 - Contato permite WhatsApp direto sem formulário. No formulário, nome, email, telefone e interesse são obrigatórios. A mensagem continua sendo revisada e enviada manualmente pelo visitante, sem envio automático.
@@ -82,3 +82,13 @@ GA4 não foi instalado. A integração de newsletter e a atribuição UTM existe
 LCP, INP, CLS e tráfego orgânico não foram medidos. Não há score ou promessa de posições. A intro ainda merece avaliação de abandono e acessibilidade de entrada em rede lenta; mudar o fluxo visual aprovado exige uma revisão própria.
 
 Fontes oficiais: [Títulos descritivos](https://developers.google.com/search/docs/appearance/title-link), [Dados estruturados locais](https://developers.google.com/search/docs/appearance/structured-data/local-business).
+
+## Atualização — camada 1 (dez/2026)
+
+- **Domínio por variável:** `NEXT_PUBLIC_SITE_URL` (Vercel, ambiente Production) define a origem de canonical, sitemap, Open Graph e dados estruturados. Vazio ou inválido = `https://horizonte-global-imoveis.vercel.app`. Após trocar, fazer redeploy. A antiga `SITE_URL` não é lida.
+- **Indexação:** continua exigindo `SEO_INDEXABLE` = `true` (sem aspas) em Production. Recomendado só após o domínio definitivo.
+- **Tela de entrada removida (dez/2026):** o hero e todo o conteúdo ficam visíveis desde o primeiro quadro; a foto se revela com zoom e foco sem bloquear (melhor LCP e sem interstitial). Som ambiente só pelo botão, abaixo do WhatsApp. `scripts/check-intro.mjs` e `scripts/check-home-layout.mjs` foram reescritos para esse comportamento (aceitam `CHROME_PATH`).
+- **Equipe indexável:** `/equipe` (e versões pt-PT/en) entrou em `publicPages`, sitemap e hreflang.
+- **Dados estruturados:** `RealEstateAgent` com CRECI, telefone, email, área atendida (Itaipava, Região Serrana, Centro-Sul Fluminense, Portugal), idiomas e perfis. Endereço fica fora até confirmação e deve ser idêntico ao Google Business Profile.
+- **Títulos e descrições:** foco em Itaipava/Petrópolis, Centro-Sul Fluminense, Portugal e lançamento Alverde, nos três idiomas (títulos até ~60 caracteres, descrições até ~160).
+- **Verificação:** `scripts/check-seo.mjs` e `scripts/check-i18n.mjs` atualizados e aprovados nos modos revisão, indexável (vercel.app) e indexável com domínio de teste. `scripts/check-intro.mjs` já estava desatualizado em relação à tela de entrada atual (espera um botão único antigo).
