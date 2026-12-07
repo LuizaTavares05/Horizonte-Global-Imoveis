@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useId } from 'react';
+import { useEffect, useId, useLayoutEffect, useState } from 'react';
 import { Arrow } from '@/components/ui/arrow';
 import { Reveal } from '@/components/ui/reveal';
 import { useSnapTrack } from '@/hooks/use-snap-track';
@@ -17,7 +17,19 @@ const blur = (src: string) => placeholderFor(src) ? { placeholder: 'blur' as con
 // the hero. Same scroll-snap pattern as BrandCarousel; one panel per topic.
 export function LaunchShowcase() {
   const { launches: copy, common } = useCopy();
-  const { track, position, move, onKeyDown } = useSnapTrack<HTMLUListElement>();
+  const { track, position, move, onKeyDown } = useSnapTrack<HTMLUListElement>({ loop: launchPanels.length });
+  // Infinite loop: clones (one set before, one after) are added only in the browser,
+  // so the server HTML keeps each panel once (no duplicated content for search).
+  const [cloned, setCloned] = useState(false);
+  useEffect(() => { setCloned(true); }, []);
+  // Start centered on the first real panel (Apresentação), in the middle set.
+  useLayoutEffect(() => {
+    const element = track.current;
+    const first = element?.firstElementChild as HTMLElement | null;
+    if (!cloned || !element || !first) return;
+    element.scrollLeft = launchPanels.length * (first.offsetWidth + parseFloat(getComputedStyle(element).columnGap));
+  }, [cloned, track]);
+  const sets = cloned ? [0, 1, 2] : [1];
   const id = useId();
   const whatsapp = `${site.contact}?text=${encodeURIComponent(copy.intro.whatsappText)}`;
   const img = launch.images;
@@ -93,7 +105,9 @@ export function LaunchShowcase() {
       <div className="carousel-stage">
         <button type="button" className="round-button round-button--previous carousel-side carousel-side--previous" aria-label={copy.previous} aria-controls={id} disabled={position.start} onClick={() => move(-1)}><Arrow /></button>
         <ul ref={track} id={id} className="property-track launch-track" tabIndex={0} aria-label={copy.label} onKeyDown={onKeyDown}>
-          {launchPanels.map((panel, index) => <li key={panel} aria-label={`${index + 1} ${common.of} ${launchPanels.length}: ${copy.panels[panel]}`}>{panels[panel]}</li>)}
+          {sets.flatMap(set => launchPanels.map((panel, index) => set === 1
+            ? <li key={`${set}-${panel}`} aria-label={`${index + 1} ${common.of} ${launchPanels.length}: ${copy.panels[panel]}`}>{panels[panel]}</li>
+            : <li key={`${set}-${panel}`} aria-hidden="true" inert>{panels[panel]}</li>))}
         </ul>
         <button type="button" className="round-button carousel-side carousel-side--next" aria-label={copy.next} aria-controls={id} disabled={position.end} onClick={() => move(1)}><Arrow /></button>
       </div>

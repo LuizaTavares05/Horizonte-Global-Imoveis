@@ -2,7 +2,6 @@
 
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { gsap } from 'gsap';
-import { HomeIntroScene } from './home-intro-scene';
 import { useAmbientAudio } from '@/hooks/use-ambient-audio';
 import { introConfig } from '@/lib/intro-config';
 import { useCopy } from '@/i18n/copy';
@@ -14,34 +13,24 @@ import { useCopy } from '@/i18n/copy';
 export function HomeIntro({ children }: { children: ReactNode }) {
   const copy = useCopy().intro;
   const rootRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-  const vignetteRef = useRef<HTMLDivElement>(null);
   const readyRef = useRef(false);
   const [ready, setReady] = useState(false);
   const sound = useAmbientAudio(() => {
     if (!readyRef.current || window.scrollY > 0) return false;
-    const bounds = sceneRef.current?.getBoundingClientRect();
+    const bounds = rootRef.current?.querySelector('.home-intro-scene')?.getBoundingClientRect();
     return !!bounds && bounds.top <= 1 && bounds.bottom >= Math.min(innerHeight, window.visualViewport?.height ?? innerHeight) - 1;
   });
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    const image = imageRef.current;
+    // The scene is rendered by Hero (inside the hero section); animate it from here.
+    const image = root?.querySelector<HTMLElement>('.home-intro-scene__image');
+    const preview = root?.querySelector<HTMLElement>('.home-intro-scene__preview');
     if (!root || !image) return;
+    const layers = [image, preview].filter(Boolean) as HTMLElement[];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const context = gsap.context(() => {}, root);
     let disposed = false;
-
-    // The photograph covers exactly the hero, whatever its final height.
-    const fitScene = () => {
-      const heroHeight = root.querySelector<HTMLElement>('#home-hero')?.offsetHeight ?? window.innerHeight;
-      root.style.setProperty('--home-hero-height', `${heroHeight}px`);
-    };
-    fitScene();
-    const heroObserver = new ResizeObserver(fitScene);
-    const hero = root.querySelector<HTMLElement>('#home-hero');
-    if (hero) heroObserver.observe(hero);
 
     const reveal = () => {
       if (disposed) return;
@@ -49,9 +38,10 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       setReady(true);
       context.add(() => {
         const settle = () => { root.dataset.introSettled = 'true'; };
-        if (reduced.matches) { gsap.set(image, { scale: introConfig.zoom }); settle(); return; }
-        // Transform only (GPU-composited). The focus is the CSS cross-fade of the preview layer.
-        gsap.fromTo(image,
+        if (reduced.matches) { gsap.set(layers, { scale: introConfig.zoom }); settle(); return; }
+        // Transform only (GPU-composited). Photo and preview share geometry and scale,
+        // so the cross-fade (focus) never shifts the picture.
+        gsap.fromTo(layers,
           { scale: introConfig.startScale, force3D: true, willChange: 'transform' },
           { scale: introConfig.zoom, duration: introConfig.timing.zoom, ease: 'sine.inOut', clearProps: 'willChange', onComplete: settle });
       });
@@ -65,15 +55,12 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       disposed = true;
       photo.onload = null;
       photo.onerror = null;
-      heroObserver.disconnect();
       context.revert();
-      root.style.removeProperty('--home-hero-height');
       delete root.dataset.introSettled;
     };
   }, []);
 
   return <div ref={rootRef} className="home-experience" data-intro-ready={ready} style={{ '--zoom': introConfig.zoom, '--intro-start-scale': introConfig.startScale, '--intro-focus': `${introConfig.timing.focus * 1000}ms` } as CSSProperties}>
-    <HomeIntroScene sceneRef={sceneRef} imageRef={imageRef} vignetteRef={vignetteRef} />
     <div className="home-experience__content">{children}</div>
     <audio ref={sound.audioRef} src={introConfig.audio} preload="none" loop />
     <div className="intro-sound-control"><button type="button" className="intro-sound-control__button" disabled={!ready} aria-pressed={!sound.muted} aria-label={sound.muted ? copy.soundOn : copy.soundOff} title={sound.muted ? copy.soundOn : sound.playing ? copy.soundOff : copy.soundPaused} onClick={() => { if (sound.muted) window.scrollTo({ top: 0, behavior: 'instant' }); sound.setMuted(!sound.muted); }}><SoundIcon active={sound.playing} /></button><span role="status" className="intro-sound-control__status">{sound.error ? copy.soundError : sound.loading ? copy.soundLoading : ''}</span></div>

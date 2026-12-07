@@ -1,9 +1,10 @@
 .home-experience { position: relative; isolation: isolate; max-width: 100%; overflow-x: clip; background: var(--color-hero-background); }
-.home-experience { --home-hero-min-height: 820px; }
-/* Keep viewport width: 100% would shrink by the scrollbar. */
-.home-experience > .home-intro-scene { position: absolute; z-index: -1; width: 100vw; height: var(--home-hero-height, max(var(--home-hero-min-height), 100svh)); right: auto; bottom: auto; container-type: size; }
-/* Match the camera geometry before hydration, rather than resizing a painted image. */
-.home-experience .home-intro-scene__image {
+/* The photo is the hero's own background layer: inset 0 inside the hero, so its
+   size is final from the first paint (no measurement, no resize after hydration). */
+.hero > .home-intro-scene { position: absolute; inset: 0; z-index: -1; container-type: size; }
+/* Same camera geometry for the sharp photo and its blurred preview, so the
+   cross-fade between them never moves the picture. */
+.home-experience :is(.home-intro-scene__image, .home-intro-scene__preview) {
   --photo-width: max(100cqw, calc(100cqh * 1672 / 941));
   --photo-height: max(100cqh, calc(100cqw * 941 / 1672));
   --photo-x: .5;
@@ -11,10 +12,8 @@
   left: calc((100cqw - var(--photo-width)) * var(--photo-x));
   top: calc((100cqh - var(--photo-height)) * .55); right: auto; bottom: auto;
 }
-@media (max-width: 900px) { .home-experience { --home-hero-min-height: 760px; } }
 @media (max-width: 700px) {
-  .home-experience { --home-hero-min-height: 780px; }
-  .home-experience .home-intro-scene__image { --photo-x: .57; }
+  .home-experience :is(.home-intro-scene__image, .home-intro-scene__preview) { --photo-x: .57; }
 }
 .home-experience .home-intro-scene__vignette { background: linear-gradient(180deg, var(--color-hero-shade-edge) 0%, var(--color-hero-shade) 35%, var(--color-hero-shade-soft) 65%, var(--color-hero-background) 100%); }
 .home-intro-scene__edge-blur { position: absolute; inset: 0; background: transparent; backdrop-filter: blur(var(--hero-blur)); mask-image: linear-gradient(90deg, black 0%, transparent 24%, transparent 76%, black 100%), linear-gradient(transparent var(--header-height), black calc(var(--header-height) + 88px)); mask-composite: intersect; pointer-events: none; }
@@ -23,17 +22,16 @@
 /* Hero reveal, first frame = GSAP's starting point (introConfig.startScale), so
    nothing jumps when the animation takes over. No animated filter: blurring a
    full-screen image every frame is what made the transition stutter. */
-.home-experience[data-intro-ready='false'] .home-intro-scene__image { transform: scale(var(--intro-start-scale, 1.02)); }
+.home-experience[data-intro-ready='false'] :is(.home-intro-scene__image, .home-intro-scene__preview) { transform: scale(var(--intro-start-scale, 1.02)); }
 @media (prefers-reduced-motion: reduce) {
-  .home-experience .home-intro-scene__image { transform: scale(var(--zoom, 1.08)); }
+  .home-experience :is(.home-intro-scene__image, .home-intro-scene__preview) { transform: scale(var(--zoom, 1.08)); }
 }
 /* Tiny blurred preview, visible from the first paint. The sharp photo loads
    underneath; fading this layer out reads as the photo coming into focus
-   (opacity only, composited) and it never paints in strips. It does not move,
-   so its static blur is rasterized once; inset -32px hides the blur's soft edges. */
-.home-experience .home-intro-scene__preview { position: absolute; inset: -32px; background: var(--intro-placeholder) 50% 55% / cover no-repeat; filter: blur(16px); transition: opacity var(--intro-focus, 1800ms) cubic-bezier(.45, 0, .2, 1); will-change: opacity; pointer-events: none; }
+   (opacity only, composited) and it never paints in strips. The tiny image is
+   upscaled smoothly by the browser, so no CSS filter is needed. */
+.home-experience .home-intro-scene__preview { position: absolute; background: var(--intro-placeholder) center / 100% 100% no-repeat; transform-origin: 50% 50%; transition: opacity var(--intro-focus, 1800ms) cubic-bezier(.45, 0, .2, 1); will-change: opacity; pointer-events: none; }
 .home-experience[data-intro-ready='true'] .home-intro-scene__preview { opacity: 0; }
-@media (max-width: 700px) { .home-experience .home-intro-scene__preview { background-position: 57% 55%; } }
 /* The edge blur (backdrop-filter) would be recomputed every frame while the photo
    zooms underneath; it fades in once the movement has settled. */
 .home-experience .home-intro-scene__edge-blur { opacity: 0; transition: opacity 700ms var(--ease-out); }

@@ -7,15 +7,20 @@ import sharp from 'sharp';
 const groups = [
   { dir: 'public/images/team', width: 12 },
   { dir: 'public/images/alverde', width: 16 },
+  { dir: 'public/images/condominios', width: 16, pattern: /-card\.webp$/i },
   { files: ['public/images/equipe-horizonte-global-2026.webp'], width: 16 },
-  { files: ['public/images/casa-serra-1672.webp'], width: 48 },
+  // Hero photo: larger preview with the blur baked in, so it upscales smoothly
+  // (no CSS filter on a layer that animates).
+  { files: ['public/images/casa-serra-1672.webp'], width: 64, blur: 1.6 },
 ];
 
 const entries = {};
 for (const group of groups) {
-  const files = group.files ?? (await readdir(group.dir)).filter(name => /\.webp$/i.test(name)).map(name => `${group.dir}/${name}`);
+  const files = group.files ?? (await readdir(group.dir)).filter(name => (group.pattern ?? /\.webp$/i).test(name)).map(name => `${group.dir}/${name}`);
   for (const file of files.sort()) {
-    const buffer = await sharp(file).resize({ width: group.width }).webp({ quality: 45 }).toBuffer();
+    let image = sharp(file).resize({ width: group.width });
+    if (group.blur) image = image.blur(group.blur);
+    const buffer = await image.webp({ quality: group.blur ? 60 : 45 }).toBuffer();
     entries[file.replace(/^public/, '')] = `data:image/webp;base64,${buffer.toString('base64')}`;
   }
 }

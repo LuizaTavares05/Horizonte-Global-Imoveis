@@ -109,3 +109,23 @@
   .header__actions { display: flex; gap: 6px; margin-left: auto; }
   .header .brand { flex-shrink: 0; }
 }
+/* Imóveis Brasil / Portugal under the hero copy: the same buttons and colors as
+   the dark header (same variables), scaled up and on frosted glass so they stand
+   out over the photograph. */
+.hero__property-buttons {
+  --header-text: #F9EBDA;
+  --header-cta-background: rgb(249 235 218 / 8%);
+  --header-cta-hover: rgb(249 235 218 / 16%);
+  --header-cta-border: #CCA260;
+  --header-active-text: #F0D095;
+  justify-content: center; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8);
+}
+.hero__property-buttons .header-property-button { width: 214px; flex: 0 0 214px; min-height: 56px; gap: 12px; padding: 9px 18px; font-size: .9375rem; font-weight: 600; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgb(0 0 0 / 28%), inset 0 1px 0 rgb(240 208 149 / 18%); }
+.hero__property-buttons .header-property-button:is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: 0 14px 34px rgb(0 0 0 / 34%), 0 0 0 1px rgb(240 208 149 / 35%); }
+.hero__property-buttons .header-property-button img { width: 26px; flex-basis: 26px; max-height: 32px; }
+.hero__property-buttons .header-property-divider { height: 28px; }
+.hero__property-buttons .header-property-button:focus-visible { outline-color: #F9EBDA; }
+@media (max-width: 700px) {
+  .hero__property-buttons { flex-direction: column; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+  .hero__property-buttons .header-property-button { width: min(100%, 17.5rem); flex-basis: auto; }
+}

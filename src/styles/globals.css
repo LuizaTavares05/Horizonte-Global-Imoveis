@@ -74,7 +74,7 @@ a:hover > .arrow { transform: translateX(3px); }
   .hero { min-height: max(760px, 100svh); }
 }
 @media (min-width: 701px) and (max-width: 1200px) {
-  .desktop-nav, .header-property-buttons, .header__contact { display: none; }
+  .desktop-nav, .header .header-property-buttons, .header__contact { display: none; }
 }
 @media (max-width: 1200px) {
   .mobile-menu { display: block; }

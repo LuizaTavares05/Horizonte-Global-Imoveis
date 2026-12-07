@@ -4,8 +4,18 @@
 /* ---------- Launch showcase (horizontal panels) ---------- */
 .launch .section-heading { margin-inline: calc(var(--carousel-control-size) + var(--space-4)); }
 .launch__heading h2 span { font-size: .42em; font-style: italic; letter-spacing: 0; color: var(--color-accent-primary); white-space: nowrap; }
-.launch .launch-track { grid-auto-columns: 88%; }
-.launch-track > li { display: flex; }
+/* Centered carousel: the active panel sits in the middle with the edges of the
+   previous and next panels visible. --launch-track is the track's real width
+   (container width minus the side arrows); padding lets first/last panels center. */
+.launch > .container { container-type: inline-size; }
+.launch .launch-track {
+  --launch-track: calc(100cqw - 2 * (var(--carousel-control-size) + var(--space-4)));
+  --launch-panel: calc(var(--launch-track) * .8);
+  grid-auto-columns: var(--launch-panel);
+  padding-inline: calc((var(--launch-track) - var(--launch-panel)) / 2);
+  scroll-padding-inline: calc((var(--launch-track) - var(--launch-panel)) / 2);
+}
+.launch-track > li { display: flex; scroll-snap-align: center; }
 .launch-panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); width: 100%; height: clamp(31rem, 40vw, 36rem); overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-accent-primary) 35%, transparent); border-radius: var(--radius-card); background: var(--color-surface-soft); }
 .launch-panel__media { position: relative; margin: 0; overflow: hidden; background: var(--color-background-elevated); }
 .launch-panel__media img { object-fit: cover; }
@@ -51,7 +61,6 @@
   .launch-units li { padding: var(--space-4) var(--space-5); }
 }
 @media (max-width: 900px) {
-  .launch .launch-track { grid-auto-columns: 92%; }
   .launch-panel, .launch-panel--location { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
   .launch-panel--numbers, .launch-panel--units { grid-template-rows: 1fr; }
   .launch-panel__media { aspect-ratio: 16 / 10; }
@@ -64,6 +73,8 @@
 }
 @media (max-width: 700px) {
   .launch .section-heading { margin-inline: 0; }
+  /* Phones: no side arrows, the track takes the full width. */
+  .launch .launch-track { --launch-track: 100cqw; }
   /* Same pattern as desktop: every panel has the same height (the track row
      stretches them) and content stays vertically centred. The two farthest
      nearby places are hidden so the location panel does not set an excessive height. */
@@ -82,26 +93,31 @@
 .developments__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .developments__grid > li { display: flex; min-width: 0; }
 .development-card-reveal { display: flex; width: 100%; }
-.development-card { display: flex; flex-direction: column; width: 100%; min-height: 12rem; padding: var(--space-6) var(--space-5); overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-accent-primary) 70%, transparent); border-radius: 1rem; background: var(--color-text-on-dark); color: var(--color-background-primary); box-shadow: 0 10px 30px rgb(0 0 0 / 12%); transition: transform var(--duration-fast), box-shadow var(--duration-fast); }
+.development-card { display: flex; flex-direction: column; width: 100%; min-height: 12rem; padding: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-accent-primary) 70%, transparent); border-radius: 1rem; background: var(--color-text-on-dark); color: var(--color-background-primary); box-shadow: 0 10px 30px rgb(0 0 0 / 12%); transition: transform var(--duration-fast), box-shadow var(--duration-fast); }
 .development-card:is(:hover, :focus-visible) { transform: translateY(-3px); box-shadow: 0 16px 36px rgb(0 0 0 / 18%); }
 .development-card:focus-visible { outline-color: var(--color-accent-light); outline-offset: 4px; }
 .development-card__more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: auto; padding-top: var(--space-4); font-size: .8125rem; font-weight: 600; color: var(--color-accent-muted); }
 .development-card__more .arrow { width: 16px; height: 16px; }
 .development-card:hover .development-card__more .arrow { transform: translate(2px, -2px); }
+/* Photo on top (desktop/tablet), on the left on phones; text keeps its padding. */
+.development-card__photo { display: block; position: relative; flex-shrink: 0; aspect-ratio: 16 / 10; margin: 6px 6px 0; overflow: hidden; border-radius: .7rem; background: #efdcc4; }
+.development-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.development-card:hover .development-card__photo img { transform: scale(1.04); }
+.development-card__body { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: var(--space-5) var(--space-5) var(--space-6); }
 .development-card__icon { display: inline-grid; flex-shrink: 0; place-items: center; width: 40px; height: 40px; margin-bottom: var(--space-4); border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-accent-muted) 55%, transparent); color: var(--color-accent-muted); }
 .development-card__icon svg { width: 20px; height: 20px; }
 .development-card h3 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: 1.625rem; font-weight: 500; line-height: 1.05; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .development-card p { margin: 0; font-size: .875rem; line-height: 1.6; color: color-mix(in srgb, var(--color-background-primary) 78%, var(--color-text-on-dark)); }
 
 @media (max-width: 1200px) {
-  .developments__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); }
+  .developments__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--space-5); }
   .developments__grid > li { grid-column: span 2; }
   .developments__grid > li:nth-child(4) { grid-column: 2 / 4; }
   .developments__grid > li:nth-child(5) { grid-column: 4 / 6; }
 }
 @media (max-width: 900px) {
   .launch-highlight__inner { grid-template-columns: 1fr; }
-  .developments__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .developments__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
   .developments__grid > li, .developments__grid > li:nth-child(4) { grid-column: auto; }
   .developments__grid > li:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--space-5) / 2); }
 }
@@ -114,7 +130,13 @@
   .launch-highlight__facts { gap: var(--space-3); }
   .developments__grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: var(--space-4); }
   .developments__grid > li:nth-child(5) { grid-column: auto; width: 100%; }
-  .development-card { min-height: 0; padding: var(--space-5); }
+  .development-card { flex-direction: row; min-height: 0; }
+  .development-card__photo { width: 38%; aspect-ratio: auto; margin: 6px 0 6px 6px; }
+  .development-card__body { padding: var(--space-4) var(--space-4) var(--space-4) var(--space-4); }
+  .development-card__icon { width: 34px; height: 34px; margin-bottom: var(--space-2); }
+  .development-card__icon svg { width: 18px; height: 18px; }
+  .development-card h3 { font-size: 1.375rem; margin-bottom: var(--space-2); }
+  .development-card__more { padding-top: var(--space-2); }
 }
 
 /* ---------- Floating WhatsApp button ---------- */

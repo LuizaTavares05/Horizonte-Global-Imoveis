@@ -14,9 +14,10 @@ function PropertyLink({ country, label, href }: { country: 'brazil' | 'portugal'
   </a>;
 }
 
-export function PropertyButtons() {
+// Same buttons that used to sit in the header; now shown under the hero copy.
+export function PropertyButtons({ className = '' }: { className?: string }) {
   const copy = useCopy().header;
-  return <nav className="header-property-buttons" aria-label={copy.properties}>
+  return <nav className={`header-property-buttons ${className}`.trim()} aria-label={copy.properties}>
     <a className="header-property-button" href={propertyDestinations.brazil} target="_blank" rel="noopener noreferrer">
       {/* eslint-disable-next-line @next/next/no-img-element */}<img src={brazilOutline.src} width="22" height="28" alt="" aria-hidden="true" /><span className="header-property-divider" aria-hidden="true" /><span>{copy.propertiesBrazil}</span>
     </a>
