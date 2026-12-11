@@ -2,7 +2,7 @@ import type { DevelopmentIconName } from '@/components/ui/development-icon';
 
 // Five cards between the launch showcase and "O nosso jeito de ser".
 // Titles and descriptions live in messages/*.json under developments.items.<id>.
-// Photos: optimized copies (*-card.webp) of the files in public/images/condominios.
+// Photos: optimized *-card.webp files in public/images/condominios (originals kept in Git history).
 export type DevelopmentId = 'granja-brasil' | 'vila-dom-carlo' | 'borgo-del-vino' | 'quinta-do-lago' | 'vale-do-barao';
 const photo = (id: DevelopmentId, width: number, height: number) => ({ src: `/images/condominios/${id}-card.webp`, width, height });
 

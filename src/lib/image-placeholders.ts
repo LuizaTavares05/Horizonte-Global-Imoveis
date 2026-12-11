@@ -9,6 +9,7 @@ export const imagePlaceholders: Record<string, string> = {
   '/images/team/luiza-tavares.webp': 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoMABAAAwBSJZgCdAD8LN8tBBAAAP5nReKmzyo9DKh0BtepcvGMwfc1Fdi6hLdDolBVtehsvzjWJjQpPdeUGvdgegH3O2G0DncWguODZHCWU9mvsN+AAA==',
   '/images/team/maicon-goncalves.webp': 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAAwBSJZgCdAD8LT+g6DvxgAD7nvns3LDmP3NVlvBurpK+HaMvIO7SRAfF7gkD1qp9qsJG7q+hx+kqJ56iRG4sSzQkUqhHwbG9HNms9UAA',
   '/images/team/matheus-braga.webp': 'data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoMABAAAwBSJZgCdADWjZXk20AA/fAF5xAsyYSCGS7Qf6dCyb+Oij+XIHuRCIaXKc3zBAxjML5KtXSYpjTmy6y950sokDregUNj+EAAAAA=',
+  '/images/team/paula-letiere.webp': 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoMABAAAwBSJZACdAEQdspe8vMWsAD9aotfhP+oAD88I6UWQdyY2Vy870bvn7TB8a4xEou9aLZ8s0fjaMeMplu6coc4myKbdxjJBORhLOCMHQ6mVP8AAA==',
   '/images/alverde/academia.webp': 'data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAgAAwBSJagCdAEVa2U5NGogAM3zE6PhB8eloHi6v/jEWqrTBhO5odTlDW8vwqhqjHMx3RKUQhXF3BRGrq1iFZCHLDXWgCYAAA==',
   '/images/alverde/alverde_principal.webp': 'data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAA0AAwBSJaACdH8AGAoChABcAAD+MZPdpxQI5KK/vLUj9DdyUTbqt8ZJ9Vqqc/bioDK75GIPTDxOaYh4uVXfiXABtvEaQy2d2XcAAAA=',
   '/images/alverde/lavanderia.webp': 'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQAA8AAwBSJZACdADvD912zUAA9dJBWFKrsY2kqh8gjwus0Nk7DeNn+zN7yMjyVtRe7gMc3KN8oZsVGCPlvfXnopvXU+cWiVmq19o8NgEs/VR2W+4h+Wf5UgAAAA==',

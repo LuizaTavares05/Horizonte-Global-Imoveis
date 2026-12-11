@@ -15,7 +15,7 @@ Ordem da home: Hero → Lançamentos (`LaunchShowcase`) → Empreendimentos e re
 
 - Componente: `src/components/sections/developments-showcase.tsx`; dados: `src/lib/developments.ts`; ícones: `src/components/ui/development-icon.tsx`; textos: `messages/*.json` → `developments`.
 - Desktop: 5 cards lado a lado (foto à esquerda, ícone/nome/descrição à direita). Até 1200 px: 3 + 2 centralizados. Até 900 px: 2 colunas. Até 700 px: 1 coluna, mantendo foto à esquerda. Sem carrossel.
-- Fotos: `public/images/condominios/<id>-card.webp` (versões otimizadas dos arquivos enviados; `Vila-Dom-Carlo.jpeg` → card Vila Dom Carlo, id `vila-dom-carlo`). Ao trocar uma foto, gerar a versão `-card.webp` e rodar `npm run placeholders`.
+- Fotos: `public/images/condominios/<id>-card.webp` (versões otimizadas; os originais foram removidos da pasta em 11/12/2026 e continuam no histórico do Git). Ao trocar uma foto, gerar a versão `-card.webp` e rodar `npm run placeholders`.
 
 ## Botão flutuante do WhatsApp
 
